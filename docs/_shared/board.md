@@ -1,6 +1,14 @@
 ## ESP32-S3 CAM N16R8 and GC0308 user manual
 
-![Supplied ESP32-S3 CAM board](../../_static/images/board.jpg)
+
+```{figure} ../../_static/approved/kit3/12_ESP32S3_CAM_Development_Board.png
+:alt: ESP32-S3 CAM N16R8 development board with GC0308.
+:width: 760px
+:align: center
+
+ESP32-S3 CAM N16R8 development board with GC0308.
+```
+
 
 ### Mainboard specifications
 
@@ -35,6 +43,15 @@ Use a known data cable, identify the CH343 serial port in Device Manager and ins
 | JPEG | GC0308 is used in RGB565 mode here; JPEG is produced in software when needed |
 
 These operating modes come from the supplied code. They are not a guarantee that any camera with a similar ribbon connector is interchangeable. Lens field of view, focus distance and complete sensor electrical limits are not specified in the supplied board material and are not invented here. For chip-level electrical limits use the [ESP32-S3 datasheet](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf); camera support is documented by the [Espressif camera driver](https://components.espressif.com/components/espressif/esp32-camera/versions/2.1.8/readme).
+
+
+```{figure} ../../_static/approved/kit3/ESP32-S3_完整丝印_俯视图.png
+:alt: Mainboard silkscreen reference: locate the buttons, USB ports and header labels.
+:width: 760px
+:align: center
+
+Mainboard silkscreen reference: locate the buttons, USB ports and header labels.
+```
 
 ### Camera pin map
 

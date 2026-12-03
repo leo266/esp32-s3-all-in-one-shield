@@ -1,7 +1,7 @@
-project = 'ESP32-S3 All-in-One Shield Kits'
-author = 'Gotry Studio'
-copyright = '2026, Gotry Studio'
-release = '1.0'
+project = 'opendot ESP32-S3 CAM Kits'
+author = 'opendot'
+copyright = '2026, opendot'
+release = '1.1'
 extensions = ['myst_parser', 'sphinx_design']
 source_suffix = {'.md': 'markdown'}
 root_doc = 'index'
@@ -14,4 +14,4 @@ html_theme_options = {'navigation_depth': 3, 'collapse_navigation': False, 'styl
 html_context = {'display_github': True, 'github_user': 'leo266', 'github_repo': 'esp32-s3-all-in-one-shield', 'github_version': 'main', 'conf_py_path': '/docs/'}
 myst_enable_extensions = ['colon_fence', 'deflist']
 nitpicky = True
-html_title = 'ESP32-S3 CAM Kit Tutorials'
+html_title = 'opendot ESP32-S3 CAM Kit Tutorials'

@@ -4,7 +4,18 @@
 
 Identify the boards, assemble the mainboard on the Shield and establish a reliable USB download connection. A display, audio modules and sensors are not included in this kit.
 
+
+```{figure} ../../_static/approved/kit3/11_GPIO_Sensor_Expansion.png
+:alt: Identify Signal / 3.3 V / GND before adding any external module. Many camera pins are already occupied.
+:width: 760px
+:align: center
+
+Identify Signal / 3.3 V / GND before adding any external module. Many camera pins are already occupied.
+```
+
 ## First power-on
+
+Follow the illustrated [assembly and USB steps](../../guides/assembly.md), then make these checks:
 
 1. Read the power and orientation sections of the [hardware manual](hardware.md).
 2. With power off, insert the mainboard into the matching Shield sockets and check both rows.
@@ -14,7 +25,11 @@ Identify the boards, assemble the mainboard on the Shield and establish a reliab
 
 The factory behavior of a 3-item kit depends on its supplied application. The 4-item live-preview image requires a display, and the XiaoZhi image requires audio and a display; use those images after fitting their required hardware.
 
-## Prepare for programming
+## Online installer and optional extensions
+
+[Open the 3-item selection](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit3). This basic kit has no LCD or audio modules, so the site directs you to the hardware lesson. Add the matching display for the live-preview demo, or the full audio/display assembly for the assistant demo. The installer does not treat an unsupported combination as a working demonstration.
+
+## Prepare for source development
 
 Install [ESP-IDF 6.1 for ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/get-started/index.html). Open its activated terminal and check:
 

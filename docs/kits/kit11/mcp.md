@@ -1,6 +1,15 @@
 # Connect and control all four AIoT peripherals
 
-This lesson uses the **gotry-shield-aiot11** firmware, built specifically for the 11-item kit. It preserves the microphone, amplifier, camera and LCD wiring. All four extra peripherals have device-side MCP tools. You need extra hookup wires, an appropriate regulated 5 V supply and level-conversion parts in addition to the pictured kit.
+This lesson uses the **AIoT11** firmware (`gotry-shield-aiot11` source variant), built specifically for the 11-item kit. It preserves the microphone, amplifier, camera and LCD wiring. All four extra peripherals have device-side MCP tools. You need extra hookup wires, an appropriate regulated 5 V supply and level-conversion parts in addition to the pictured kit.
+
+
+```{figure} ../../_static/approved/kit11/11_GPIO_Sensor_Expansion.png
+:alt: Peripheral expansion reference. Use the unified pin allocation below rather than inferred artwork wire positions.
+:width: 760px
+:align: center
+
+Peripheral expansion reference. Use the unified pin allocation below rather than inferred artwork wire positions.
+```
 
 ## 1. Use the unified pin allocation
 
@@ -28,7 +37,15 @@ GPIO43 normally transmits UART0 logs to the CH343. In this variant it becomes HC
 
 Disconnect all power. Read the module's **+ / OUT / −** or **VCC / DATA / GND** labels. Connect VCC to 3.3 V, DATA to GPIO3 and GND to GND. The three-pin carrier normally includes a DATA pull-up; verify it. If absent, add approximately 4.7–10 kΩ from DATA to 3.3 V. Do not pull DATA to 5 V.
 
-![Supplied DHT11 carrier reference](../../_static/images/dht11.jpg)
+
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
+:alt: Illustrated temperature/humidity and servo use. Use the pin table above for actual connections.
+:width: 760px
+:align: center
+
+Illustrated temperature/humidity and servo use. Use the pin table above for actual connections.
+```
+
 
 GPIO3 is a strapping-related pin. The DHT pull-up can affect the JTAG source selection, so this allocation is for the supplied application, not a promise of simultaneous external JTAG use. The firmware waits at startup, samples every three seconds, checks all 40 bits and the checksum, and reports errors instead of a fabricated value.
 
@@ -36,13 +53,15 @@ GPIO3 is a strapping-related pin. The DHT pull-up can affect the JTAG source sel
 
 Connect VCC to regulated 5 V, GND to common GND and TRIG to GPIO43. A classic HC-SR04 ECHO is a 5 V output and must not be connected directly to the ESP32 input.
 
-```text
-HC-SR04 ECHO ── 1 kΩ ──┬── GPIO46
-                       │
-                      2 kΩ
-                       │
-                      GND
+
+```{figure} ../../_static/diagrams/echo-divider.svg
+:alt: Connect the 1 kΩ upper resistor and 2 kΩ lower resistor as shown. All grounds join.
+:width: 760px
+:align: center
+
+Connect the 1 kΩ upper resistor and 2 kΩ lower resistor as shown. All grounds join.
 ```
+
 
 This divider gives approximately 3.33 V from a 5 V ECHO. Place the lower resistor between the junction and ground. Use a level shifter instead if preferred. If a particular module does not accept 3.3 V on TRIG, use a suitable 3.3 V → 5 V logic buffer there too.
 
@@ -62,11 +81,13 @@ Exactly eight pixels are configured, in GRB wire order. The public tool argument
 
 ## 6. Flash and activate
 
-Download the **AIoT 11-item** merged BIN and full source from [Downloads](../../downloads.md). Check its hash, flash at **0x0** and reset. Do not use the older v2.5.3 peripheral-control image for this lesson; it lacks DHT11, HC-SR04 and external strip tools.
+Open [opendot Web Flasher — 11-item AIoT](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11), read its engineering-build notice and follow the [online installation steps](../../guides/web-flash.md). The site checks the firmware hash before installation. Reset when installation completes. The matching merged BIN and complete source are also in [Downloads](../../downloads.md). Do not use the older v2.5.3 peripheral-control image for this lesson; it lacks DHT11, HC-SR04 and external strip tools.
 
 Complete [XiaoZhi registration and binding](../../guides/xiaozhi.md), then test a greeting and [camera conversation](../../guides/vision.md). These are device-side tools carried through the existing XiaoZhi connection. You do not need to register a separate internet MCP endpoint or paste an external MCP access token for the supplied peripherals.
 
 ## 7. Try one tool at a time
+
+Start with the dedicated [servo](servo.md), [temperature/humidity](environment.md), [distance](distance.md) and [RGB](rgb.md) lessons. These are four demonstrations in the same AIoT11 image, so you do not reflash between them. Then try the [combined lesson](combined.md).
 
 | Ask the assistant | Device tool | Expected observation |
 |---|---|---|
@@ -98,7 +119,7 @@ The canonical variant command is:
 python scripts/build.py gotry-shield-aiot11 --name gotry-shield-aiot11 --language en-US --wake-word hiesp
 ```
 
-The new board is in `main/boards/gotry-shield-aiot11/`. `config.h` owns the pin map; `aiot_peripherals.h` owns sensor sampling and the new MCP tools; `sensor_decode.h` holds checksum/range/brightness logic. `compact_wifi_board_s3cam.cc` preserves camera, display and audio and retains the servo tools. The original board implementation remains available separately.
+The new board is in `main/boards/gotry-shield-aiot11/`. `config.h` owns the pin map; `aiot_peripherals.h/.cc` own sensor sampling and the new MCP tools; `sensor_decode.h` holds checksum/range/brightness logic. `compact_wifi_board_s3cam.cc` preserves camera, display and audio and retains the servo tools. The original board implementation remains available separately.
 
 ## Acceptance and release scope
 

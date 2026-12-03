@@ -1,12 +1,21 @@
-# ESP32-S3 All-in-One Shield · four kit tutorials
+# opendot ESP32-S3 All-in-One Shield · four kit tutorials
 
 English Sphinx / Read the Docs documentation for the 3-, 4-, 7- and 11-item ESP32-S3 N16R8 + GC0308 kits. The front page has four clickable product-image cards; each kit includes complete Shield and mainboard manuals and its own application lesson.
+
+Tutorial: https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/
+
+Online installer: https://leo266.github.io/opendot-web-flasher/ · source: https://github.com/leo266/opendot-web-flasher
+
+The illustrated edition follows hardware identification/assembly → online installation → practical demonstrations. Approved high-resolution kit PNGs are retained under `docs/_static/approved`. Original public-interface captures are under `screenshots`; arrow overlays are SVGs under `annotated`. Run `python tools/annotate_guides.py` to regenerate those overlays without altering the source PNGs. The eleven-item kit has separate servo, room-sensor, distance, RGB and combined-use lessons, all using the same firmware.
+
+Real web-flashing, local Wi-Fi setup and authenticated console screenshots remain pending. See `docs/validation.md` for that capture status and the separate physical acceptance scope of the engineering firmware.
 
 ## Local build
 
 ```text
 python -m pip install -r docs/requirements.txt
 python -m sphinx -b html -n -W --keep-going docs docs/_build/html
+python tools/check_html.py docs/_build/html
 ```
 
 Open `docs/_build/html/index.html`. Downloadable firmware and source are listed in `docs/downloads.md` with SHA-256 hashes.

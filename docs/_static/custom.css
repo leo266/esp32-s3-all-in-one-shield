@@ -11,3 +11,10 @@
 .rst-content table.docutils td {white-space:normal;vertical-align:top;}
 .rst-content .admonition {border-radius:6px;}
 @media(max-width:768px){.wy-nav-content{padding:1.4em}.sd-card-title{font-size:1rem}}
+
+.rst-content figure {margin:1.8rem auto 2.1rem;max-width:100%;text-align:center;}
+.rst-content figure img {height:auto;max-width:100%;border-radius:10px;}
+.rst-content figure figcaption {font-size:.93rem;line-height:1.5;color:#496269;margin:0.7rem auto 0;max-width:760px;text-align:left;}
+.rst-content h2 {margin-top:2.2rem;}
+.rst-content p,.rst-content li {line-height:1.7;}
+.rst-content a {overflow-wrap:anywhere;}

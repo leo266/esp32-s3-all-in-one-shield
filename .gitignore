@@ -14,3 +14,4 @@ tools/create_docs.py
 tools/finish_docs.py
 tools/package_delivery.py
 tools/diagnose_host_tests.py
+tools/revise_tutorials.py

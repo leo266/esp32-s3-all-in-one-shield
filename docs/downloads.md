@@ -1,6 +1,6 @@
 # Firmware and complete source downloads
 
-Use the files for your exact application. Every listed BIN is a **merged image at 0x0** for ESP32-S3 N16R8. Firmware packages include resources but no customer Wi-Fi or account backup. Read the [flashing guide](guides/flash.md) first.
+Use the files for your exact application. Every listed BIN is a **merged image at 0x0** for ESP32-S3 N16R8. Firmware packages include resources but no customer Wi-Fi or account backup. For customer installation, use [opendot Web Flasher](https://leo266.github.io/opendot-web-flasher/) and its [step-by-step guide](guides/web-flash.md). The downloads below support offline flashing and source development.
 
 | Kit / application | Firmware | Complete standalone source |
 |---|---|---|
@@ -19,3 +19,5 @@ Compare the entire hash. The source packages include fixed local project depende
 The 3-item kit's first lessons need no firmware download. Add the required display/audio before using their respective images.
 
 [Validation and hardware acceptance scope](validation.md) · [All GitHub release assets](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/tag/v1.0.0)
+
+The reusable online installer has its own [GitHub source repository](https://github.com/leo266/opendot-web-flasher). The firmware and source archives keep their existing upstream project names so they remain reproducible.

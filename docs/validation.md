@@ -19,3 +19,9 @@ The dedicated AIoT11 variant adds all four peripheral tool families. Its source 
 | Recovery | Restart reconnects; disconnected sensors do not block normal conversation |
 
 Do not replace pending physical checks with “all passed” merely because compilation succeeds.
+
+## Illustrated edition and online installer
+
+The approved original PNGs replace the earlier low-resolution kit and assembly photos in the customer lessons. Public XiaoZhi homepage/login screenshots have arrow overlays. Account-only console, device-hotspot and real web-installation screenshots remain to be captured. The installation instructions describe the actual component flow, but no simulated successful flash is presented as a real test.
+
+The opendot catalog validator checks product/demo references, local asset paths, ESP32-S3 manifests, merged offset 0, image size and SHA-256. Its production build and GitHub Pages workflow are checked separately from physical USB flashing. Read-only chip identification confirmed an ESP32-S3 on the development computer's COM9; this is not a firmware-write acceptance test.

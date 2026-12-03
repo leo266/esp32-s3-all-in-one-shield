@@ -1,4 +1,6 @@
-# Flash and restore firmware
+# Offline flashing and source compilation
+
+For the normal customer installation, start with [opendot Web Flasher](web-flash.md). The methods below are alternatives for offline recovery and development.
 
 First choose the correct application in [Downloads](../downloads.md). Flashing replaces the running application. If changing flash layouts, old settings may be lost or invalid; record any settings you need before proceeding. Never flash an unknown board's NVS dump.
 

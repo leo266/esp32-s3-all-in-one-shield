@@ -1,6 +1,6 @@
 # Sources, provenance and limits
 
-The instructions are based on local engineering files and rewritten for this hardware. Product cards use the supplied product images; some product artwork was AI-assisted and is not an electrical wiring authority. Use the pin tables and source configuration for wiring.
+The instructions are based on local engineering files and rewritten for this hardware. Product cards and illustrated lessons use the user-approved high-resolution kit image set; some product artwork was AI-assisted and is not an electrical wiring authority. Use the pin tables and source configuration for wiring.
 
 | Source | Use |
 |---|---|
@@ -25,3 +25,11 @@ Primary online references:
 The [KS5028 setup guide](https://docs.keyestudio.com/projects/KS5028/en/latest/index.html) was consulted at the user's request for Wi-Fi, console and device-binding sequence. Its breadboard wiring, firmware links and product claims are not substituted for the Shield's engineering files. Its prose and screenshots have not been copied into this project.
 
 Firmware source packages preserve upstream licenses, third-party notices and component licenses. The new code does not embed customer Wi-Fi credentials, activation codes or device NVS backups.
+
+## Illustrated tutorial and web installer edition
+
+The [desktop robot introduction](https://lafvin-desktop-ai-gimbal-robot.readthedocs.io/en/latest/Introduction.html) and its [XiaoZhi setup sequence](https://lafvin-desktop-ai-gimbal-robot.readthedocs.io/en/latest/ConfigureXiaozhi.html) were consulted at the user's request for customer flow and public-backend onboarding. Instructions are rewritten for this hardware. Third-party product photos, authenticated console screenshots and prose have not been copied.
+
+The [official XiaoZhi Wi-Fi/binding guide](https://docs.xiaozhi.me/en/getting-started/wifi-and-binding.html) and [console guide](https://docs.xiaozhi.me/en/console/) were used to check the sequence. Public homepage/login screenshots were captured directly; arrows are editable SVG overlays over the unchanged captures. Application scenes in the approved product art are illustrations, not proof of firmware acceptance or actual sensor measurements.
+
+The opendot installer is based on [ESP Web Tools](https://esphome.github.io/esp-web-tools/) 10.5.2 and preserves its Apache-2.0 notices. It is built and hosted from [leo266/opendot-web-flasher](https://github.com/leo266/opendot-web-flasher). Catalog entries use matching local firmware images and SHA-256 values. GitHub Pages serves the published HTTPS application; Read the Docs serves this tutorial.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-label="HC-SR04 ECHO voltage divider">
+<rect width="1000" height="430" rx="20" fill="#f5faf9"/><g font-family="Arial,sans-serif" fill="#123c45"><text x="40" y="55" font-size="28" font-weight="700">HC-SR04 ECHO → ESP32-S3 GPIO46</text><text x="40" y="95" font-size="20">Power off before wiring. Use a common ground.</text>
+<text x="40" y="177" font-size="23">ECHO (5 V)</text><text x="740" y="177" font-size="23">GPIO46 (≈3.33 V)</text><text x="315" y="145" font-size="22">1 kΩ</text><text x="560" y="285" font-size="22">2 kΩ</text><text x="440" y="385" font-size="22">Common GND</text>
+<text x="40" y="410" font-size="17">Divider junction goes to GPIO46; the 2 kΩ lower resistor goes to ground.</text></g>
+<g stroke="#157c82" stroke-width="5" fill="none"><path d="M185 170H285M385 170H730M510 170V230M510 320V350"/><rect x="285" y="155" width="100" height="30" fill="white"/><rect x="495" y="230" width="30" height="90" fill="white"/><path d="M470 350H550M480 361H540M490 372H530"/></g><circle cx="510" cy="170" r="7" fill="#d93232"/>
+</svg>

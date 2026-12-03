@@ -1,16 +1,26 @@
 # 3-item CAM Starter Kit
 
-![CAM Starter Kit](../../_static/images/kit3.jpg)
+Assemble the boards, identify the connectors and establish a USB data connection.
 
-**In the box:** Shield, ESP32-S3 CAM with GC0308, and black USB-C data cable. Camera and mainboard are counted as one supplied assembly. Component pigtails are part of their modules. Additional hookup wires, a regulated external 5 V supply and level-conversion parts may be needed for the lessons; they are not added to the pictured item count.
+```{figure} ../../_static/approved/kit3/主图.png
+:alt: The 3-item kit: check these parts against your package.
+:width: 760px
+:align: center
 
-Start with the full hardware manual, then follow the application lesson. You do not need to buy the earlier kits separately.
+The 3-item kit: check these parts against your package.
+```
 
+**In the box:** Shield, ESP32-S3 CAM with GC0308, and USB-C data cable.
+
+The camera and mainboard count as one assembly. Module pigtails belong to their modules. The picture defines the kit contents; extra jumper wires, a separate regulated 5 V supply and level-conversion parts for external loads may be required. You do not need to buy the smaller kits separately.
+
+1. [Read the complete hardware manual](hardware.md).
+2. [Assemble and connect your kit](basics.md).
 ```{toctree}
-:maxdepth: 2
+:maxdepth: 1
 
 hardware
 basics
 ```
 
-[Firmware and complete source downloads](../../downloads.md) · [Flashing guide](../../guides/flash.md) · [Troubleshooting](../../guides/troubleshooting.md)
+[Complete source and firmware](../../downloads.md) · [Help with a problem](../../guides/troubleshooting.md)

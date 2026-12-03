@@ -1,0 +1,16 @@
+docs/_build/
+__pycache__/
+*.pyc
+*.exe
+*.obj
+.venv/
+firmware-projects/
+release-assets/
+tools/github_publish.py
+tools/prepare_aiot.py
+tools/upload_release.py
+
+tools/create_docs.py
+tools/finish_docs.py
+tools/package_delivery.py
+tools/diagnose_host_tests.py

@@ -1,0 +1,13 @@
+:root { --kit-green:#458224; }
+.wy-nav-content {max-width:1120px;}
+.wy-side-nav-search {background:#132c35;}
+.wy-menu-vertical a:hover {background:#264550;}
+.kit-intro {font-size:1.16rem;color:#40565d;line-height:1.7;}
+.sd-card {border-radius:12px;border:1px solid #dfe8df;overflow:hidden;box-shadow:0 4px 16px #132c350a;}
+.sd-card:hover {border-color:#74a747;box-shadow:0 6px 24px #132c3518;}
+.sd-card-img-top {aspect-ratio:1/1;object-fit:contain;background:white;}
+.sd-card-header {font-weight:700;color:#132c35;}
+.sd-card-title {font-size:1.14rem;}
+.rst-content table.docutils td {white-space:normal;vertical-align:top;}
+.rst-content .admonition {border-radius:6px;}
+@media(max-width:768px){.wy-nav-content{padding:1.4em}.sd-card-title{font-size:1rem}}

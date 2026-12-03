@@ -1,0 +1,27 @@
+# Sources, provenance and limits
+
+The instructions are based on local engineering files and rewritten for this hardware. Product cards use the supplied product images; some product artwork was AI-assisted and is not an electrical wiring authority. Use the pin tables and source configuration for wiring.
+
+| Source | Use |
+|---|---|
+| Local Shield schematic preview, BOM and approved specification notes | Connector nets, regulator identities, 92 × 60 × 13 mm, approved 7–12 V DC input |
+| Local mainboard specification and photos | N16R8, CH343, power rails and actual board identity |
+| ESP32S3_Camera_Live_Preview v1.0.0 main/main.cc | Camera/LCD pins, RGB565 240 × 240, byte-swap key, SPI settings and counters |
+| ESP32S3_Xiaozhi_MCP_Control v2.5.3 | GC0308 voice/vision, English resources, Hi ESP, audio pins and existing servo control |
+| New gotry-shield-aiot11 board | Unified peripheral pin plan, DHT11, HC-SR04 and external WS2812 tools |
+
+The old schematic preview contains a “6–9 V to 5 V” block title. The later approved product notes specify 7–12 V DC, which this manual follows. They do not establish a universal barrel connector size, polarity or board continuous-current rating.
+
+Primary online references:
+
+- [Espressif ESP32-S3 datasheet](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
+- [Espressif camera driver 2.1.8, including GC0308 format/resolution table](https://components.espressif.com/components/espressif/esp32-camera/versions/2.1.8/readme)
+- [ESP-IDF 6.1 installation](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/get-started/index.html)
+- [esptool flash commands](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/basic-commands.html)
+- [XiaoZhi upstream source and license](https://github.com/78/xiaozhi-esp32)
+- [XiaoZhi MCP usage](https://github.com/78/xiaozhi-esp32/blob/main/docs/mcp-usage.md)
+- [Read the Docs configuration v2](https://docs.readthedocs.com/platform/stable/config-file/v2.html)
+
+The [KS5028 setup guide](https://docs.keyestudio.com/projects/KS5028/en/latest/index.html) was consulted at the user's request for Wi-Fi, console and device-binding sequence. Its breadboard wiring, firmware links and product claims are not substituted for the Shield's engineering files. Its prose and screenshots have not been copied into this project.
+
+Firmware source packages preserve upstream licenses, third-party notices and component licenses. The new code does not embed customer Wi-Fi credentials, activation codes or device NVS backups.

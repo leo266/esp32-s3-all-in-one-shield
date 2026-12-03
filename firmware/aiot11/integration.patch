@@ -1,0 +1,96 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -22,5 +22,5 @@
+ # "Trim" the build. Include the minimal set of components, main, and anything it depends on.
+ idf_build_set_property(MINIMAL_BUILD ON)
+ 
+-set(PROJECT_VER "2.5.3")
++set(PROJECT_VER "2.5.3-aiot11.1")
+ project(xiaozhi)
+--- a/main/CMakeLists.txt
++++ b/main/CMakeLists.txt
+@@ -820,6 +820,11 @@
+     set(BUILTIN_TEXT_FONT font_noto_sans_basic_20_4)
+     set(BUILTIN_ICON_FONT font_material_symbols_20_4)
+     set(DEFAULT_EMOJI_COLLECTION otto-gif)
++elseif(CONFIG_BOARD_TYPE_GOTRY_SHIELD_AIOT11)
++    set(BOARD_DIR "gotry-shield-aiot11")
++    set(BUILTIN_TEXT_FONT font_noto_sans_basic_16_4)
++    set(BUILTIN_ICON_FONT font_material_symbols_16_4)
++    set(DEFAULT_EMOJI_COLLECTION noto-color-emoji_64)
+ elseif(CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_CAM)
+     set(BOARD_DIR "bread-compact-wifi-s3cam")
+     set(BUILTIN_TEXT_FONT font_noto_sans_basic_16_4)
+@@ -1215,6 +1220,7 @@
+ add_custom_target(lang_header ALL
+     DEPENDS ${LANG_HEADER}
+ )
++add_dependencies(${COMPONENT_LIB} lang_header)
+ 
+ # Find ESP-SR component dynamically
+ find_component_by_pattern("espressif__esp-sr" ESP_SR_COMPONENT ESP_SR_COMPONENT_PATH)
+--- a/main/Kconfig.projbuild
++++ b/main/Kconfig.projbuild
+@@ -260,6 +260,10 @@
+     config BOARD_TYPE_GENJUTECH_S3_1_54TFT
+         bool "GenjuTech ESP32-S3 1.54-inch TFT (亘具科技)"
+         depends on IDF_TARGET_ESP32S3
++    config BOARD_TYPE_GOTRY_SHIELD_AIOT11
++        bool "Gotry Shield AIoT 11-item GC0308"
++        depends on IDF_TARGET_ESP32S3
++
+     config BOARD_TYPE_GUITION_JC4827W543
+         bool "Guition JC4827W543 4.3-inch ESP32-S3"
+         depends on IDF_TARGET_ESP32S3
+@@ -753,7 +757,7 @@
+ 
+ 
+ choice DISPLAY_LCD_TYPE
+-    depends on BOARD_TYPE_BREAD_COMPACT_WIFI_LCD || BOARD_TYPE_BREAD_COMPACT_ESP32_LCD || BOARD_TYPE_WDMOMO_CGC || BOARD_TYPE_BREAD_COMPACT_WIFI_CAM || (BOARD_TYPE_WK_ESP32S3_DEV && WK_ESP32S3_DEV_DISPLAY_LCD)
++    depends on BOARD_TYPE_GOTRY_SHIELD_AIOT11 || BOARD_TYPE_BREAD_COMPACT_WIFI_LCD || BOARD_TYPE_BREAD_COMPACT_ESP32_LCD || BOARD_TYPE_WDMOMO_CGC || BOARD_TYPE_BREAD_COMPACT_WIFI_CAM || (BOARD_TYPE_WK_ESP32S3_DEV && WK_ESP32S3_DEV_DISPLAY_LCD)
+     prompt "LCD Type"
+     default LCD_ST7789_240X320
+     help
+--- a/build.ps1
++++ b/build.ps1
+@@ -10,7 +10,7 @@
+ }
+ Push-Location -LiteralPath $PSScriptRoot
+ try {
+-    & $idf.Python (Join-Path $PSScriptRoot 'scripts\build.py') bread-compact-wifi-s3cam --name xiaozhi-peripheral-control --language en-US --wake-word hiesp
++    & $idf.Python (Join-Path $PSScriptRoot 'scripts\build.py') gotry-shield-aiot11 --name gotry-shield-aiot11 --language en-US --wake-word hiesp
+     if ($LASTEXITCODE -ne 0) { throw "Canonical XiaoZhi build failed: $LASTEXITCODE" }
+ 
+     $buildPath = Join-Path $PSScriptRoot 'build'
+@@ -22,17 +22,17 @@
+         'ota_data_initial.bin' = 'ota_data_initial.bin'
+         'xiaozhi.bin' = 'xiaozhi.bin'
+         'generated_assets.bin' = 'assets.bin'
+-        'merged-binary.bin' = 'xiaozhi-peripheral-control.bin'
++        'merged-binary.bin' = 'gotry-shield-aiot11.bin'
+     }
+     foreach ($image in $images.GetEnumerator()) {
+         Copy-Item -LiteralPath (Join-Path $buildPath $image.Key) -Destination (Join-Path $firmwarePath $image.Value) -Force
+     }
+-    Copy-Item -LiteralPath (Join-Path $firmwarePath 'xiaozhi-peripheral-control.bin') -Destination (Join-Path $PSScriptRoot 'xiaozhi-peripheral-control.bin') -Force
++    Copy-Item -LiteralPath (Join-Path $firmwarePath 'gotry-shield-aiot11.bin') -Destination (Join-Path $PSScriptRoot 'gotry-shield-aiot11.bin') -Force
+     $checksums = foreach ($name in $images.Values) {
+         '{0}  {1}' -f (Get-DeliverySha256 -Path (Join-Path $firmwarePath $name)), $name
+     }
+     $checksums | Set-Content -LiteralPath (Join-Path $firmwarePath 'SHA256SUMS.txt') -Encoding ASCII
+-    Write-Host "Build complete. Merged BIN at 0x0: $PSScriptRoot\xiaozhi-peripheral-control.bin"
++    Write-Host "Build complete. Merged BIN at 0x0: $PSScriptRoot\gotry-shield-aiot11.bin"
+ } finally {
+     Pop-Location
+ }
+--- a/tools/run_host_tests.py
++++ b/tools/run_host_tests.py
+@@ -65,6 +65,8 @@
+     with tempfile.TemporaryDirectory(prefix="xiaozhi-test-git-") as config_directory:
+         os.environ["GIT_CONFIG_GLOBAL"] = str(Path(config_directory) / "gitconfig")
+         os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
++        # Isolate disposable local test repositories from session Git overlays.
++        os.environ["GIT_CONFIG_COUNT"] = "0"
+         result = unittest.TextTestRunner(verbosity=2).run(suite)
+     return 0 if result.wasSuccessful() else 1
+ 

@@ -1,0 +1,17 @@
+project = 'ESP32-S3 All-in-One Shield Kits'
+author = 'Gotry Studio'
+copyright = '2026, Gotry Studio'
+release = '1.0'
+extensions = ['myst_parser', 'sphinx_design']
+source_suffix = {'.md': 'markdown'}
+root_doc = 'index'
+language = 'en'
+exclude_patterns = ['_build', '_shared/**']
+html_theme = 'sphinx_rtd_theme'
+html_static_path = ['_static']
+html_css_files = ['custom.css']
+html_theme_options = {'navigation_depth': 3, 'collapse_navigation': False, 'style_nav_header_background': '#132c35'}
+html_context = {'display_github': True, 'github_user': 'leo266', 'github_repo': 'esp32-s3-all-in-one-shield', 'github_version': 'main', 'conf_py_path': '/docs/'}
+myst_enable_extensions = ['colon_fence', 'deflist']
+nitpicky = True
+html_title = 'ESP32-S3 CAM Kit Tutorials'

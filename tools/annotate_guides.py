@@ -18,4 +18,9 @@ annotate(S/'xiaozhi-login.png','xiaozhi-login.svg',[('Read the terms',78,320,460
 base=D/'_static/approved/kit3/ESP32S3CAM_Shield_实物参考修复.png'
 annotate(base,'hardware-connect.svg',[('Use CH343 USB-C',55,1110,580,985),('RESET',45,780,380,850),('BOOT',695,725,632,850),('LCD2: BL38',670,32,515,187)])
 annotate(D/'_static/approved/kit7/04_Audio_Display.png','audio-headers.svg',[('Microphone',15,125,150,350),('Amplifier',715,480,506,340),('Use LCD2 / BL38',650,1050,320,290)])
+R=D/'_static/reference/xiaozhi'
+if R.exists():
+ annotate(R/'step-04.png','reference-profile.svg',[('Complete required fields',20,170,555,390),('Confirm your profile',770,565,555,545)])
+ annotate(R/'step-08.png','reference-password.svg',[('Enter your own password',15,220,555,375),('Confirm it, then submit',775,555,735,505)])
+ annotate(R/'step-16.png','reference-role.svg',[('Choose English',20,300,355,360),('Choose a voice',750,290,730,360),('Write the agent role',485,565,540,465)])
 print('Created screenshot and hardware arrow overlays:',len(list(A.glob('*.svg'))))

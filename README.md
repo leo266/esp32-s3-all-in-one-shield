@@ -8,7 +8,7 @@ Online installer: https://leo266.github.io/opendot-web-flasher/ · source: https
 
 The illustrated edition follows hardware identification/assembly → online installation → practical demonstrations. Approved high-resolution kit PNGs are retained under `docs/_static/approved`. Original public-interface captures are under `screenshots`; arrow overlays are SVGs under `annotated`. Run `python tools/annotate_guides.py` to regenerate those overlays without altering the source PNGs. The eleven-item kit has separate servo, room-sensor, distance, RGB and combined-use lessons, all using the same firmware.
 
-Real web-flashing, local Wi-Fi setup and authenticated console screenshots remain pending. See `docs/validation.md` for that capture status and the separate physical acceptance scope of the engineering firmware.
+XiaoZhi registration, local Wi-Fi, binding and role screenshots reuse the selected reference tutorial as requested, with source attribution. Real opendot web-flashing screenshots remain pending. See `docs/validation.md` for capture status and the separate physical acceptance scope of the engineering firmware. The Read the Docs GitHub incoming webhook is configured for automatic updates.
 
 ## Local build
 

@@ -12,6 +12,10 @@ Approved high-resolution kit PNGs are retained under `docs/_static/approved`. Or
 
 XiaoZhi registration, local Wi-Fi, binding and role screenshots reuse the selected reference tutorial as requested, with source attribution. See `docs/validation.md` for capture status and the separate physical acceptance scope of the engineering firmware. The Read the Docs GitHub incoming webhook is configured for automatic updates.
 
+Kit 11 Step 2 now includes six wiring illustrations: physical header locations, a complete signal overview, and one full connection diagram each for DHT11, SG90, HC-SR04 and the RGB strip. The page identifies the blue signal column, red 3.3 V column and black ground column; explains TX0 breakout access; and shows the ECHO divider and external 5 V/common-ground connections. Customer pages use PNGs for faster loading and provide the editable SVGs for enlargement/printing.
+
+To regenerate this optional diagram artwork, install Pillow and the local renderer (`npm install --prefix release-assets/svg-review @resvg/resvg-js@2.6.2`), then run `python tools/draw_kit11_wiring.py` and `node tools/render_kit11_wiring.cjs`. The generator reads the GPIO definitions from the tracked AIoT11 `config.h`. These tools are not required by the ordinary RTD build because the rendered assets are committed.
+
 ## Local build
 
 ```text

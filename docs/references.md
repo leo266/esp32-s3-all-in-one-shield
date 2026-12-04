@@ -21,6 +21,7 @@ Primary online references:
 - [XiaoZhi upstream source and license](https://github.com/78/xiaozhi-esp32)
 - [XiaoZhi MCP usage](https://github.com/78/xiaozhi-esp32/blob/main/docs/mcp-usage.md)
 - [Read the Docs configuration v2](https://docs.readthedocs.com/platform/stable/config-file/v2.html)
+- [TI SN74AHCT125 buffer information and datasheet](https://www.ti.com/product/SN74AHCT125), for the optional strip-data buffer's direction and active-low output enable
 
 The [KS5028 setup guide](https://docs.keyestudio.com/projects/KS5028/en/latest/index.html) was consulted at the user's request for Wi-Fi, console and device-binding sequence. Its breadboard wiring, firmware links and product claims are not substituted for the Shield's engineering files. Its prose and screenshots have not been copied into this project.
 
@@ -35,3 +36,5 @@ The [official XiaoZhi Wi-Fi/binding guide](https://docs.xiaozhi.me/en/getting-st
 The current opendot installer uses [Espressif esptool-js](https://github.com/espressif/esptool-js) 0.7.1 and noble-hashes 2.0.1 with their license notices. Its interface is independently implemented around the device / firmware / version and shared-actions layout of the [selected reference installer](https://lafvintech.github.io/Lafvin_Web_Flasher/). It is hosted from [leo266/opendot-web-flasher](https://github.com/leo266/opendot-web-flasher). Catalog entries use matching local firmware images and SHA-256 values. GitHub Pages serves the HTTPS application; Read the Docs serves this tutorial.
 
 The offline instructions were checked against [Espressif's ESP32-S3 Flash Download Tool guide](https://docs.espressif.com/projects/esp-test-tools/en/latest/esp32s3/production_stage/tools/flash_download_tool.html). Configuration screenshots were captured from the vendor's official Windows tool, version 3.9.11, with the actual kit BIN names at merged address 0x0. The screenshots show setup before writing and do not represent a successful local flash. New opendot interface captures are from the published installer. Browser chrome and unrelated desktop content are excluded from published images.
+
+The six Kit 11 wiring figures are code-drawn diagrams. GPIO14/3/43/46/48 are checked against `firmware/aiot11/gotry-shield-aiot11/config.h`. Header locations and the side-bank G/3V3/S order are cross-checked with the local Shield silkscreen inspection notes. The approved board/product images are embedded as identification references, with the source PNGs preserved. Named terminal positions in the connection diagrams are symbolic; customers must read the actual module labels. The optional buffer is shown as a functional block, rather than an assumed physical IC pin order. These diagrams do not constitute new physical acceptance evidence.

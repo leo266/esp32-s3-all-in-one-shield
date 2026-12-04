@@ -2,6 +2,8 @@
 
 **The 11-item kit ships with its matched firmware already installed. Use the factory application after Step 2; flashing is not the first-use step.** If no application starts after checking the wiring and power, [go to Step 4](firmware.md) to restore it, then return here.
 
+Before the peripheral cases, use {ref}`this kit's illustrated GPIO and wiring instructions <kit11-peripheral-wiring>`. They show the exact header positions and separate power/ground connections for every module.
+
 ## 3.1 Connect Wi-Fi and activate the factory application
 
 The assistant firmware is preinstalled. Complete the following account, network and binding actions inside this kit tutorial. If no assistant application starts after the Step 2 wiring checks, go to [Step 4](firmware.md), restore the matched image, then return here.

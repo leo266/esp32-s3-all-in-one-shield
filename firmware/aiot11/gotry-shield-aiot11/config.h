@@ -28,6 +28,7 @@
 #endif
 
 #define BUILTIN_LED_GPIO GPIO_NUM_48
+// GPIO0 remains dedicated to BOOT / click-to-talk in both peripheral profiles.
 #define BOOT_BUTTON_GPIO GPIO_NUM_0
 #define TOUCH_BUTTON_GPIO GPIO_NUM_NC
 #define VOLUME_UP_BUTTON_GPIO GPIO_NUM_NC
@@ -300,8 +301,22 @@
 
 #define SERVO_GPIO GPIO_NUM_14
 #define AIOT_DHT_GPIO GPIO_NUM_3
-#define AIOT_TRIG_GPIO GPIO_NUM_43
+#if defined(CONFIG_AIOT11_PROFILE_ULTRASONIC)
+#define AIOT_PROFILE_NAME "ultrasonic"
+#define AIOT_HAS_ULTRASONIC 1
+#define AIOT_HAS_STRIP 0
+#define AIOT_TRIG_GPIO GPIO_NUM_48
 #define AIOT_ECHO_GPIO GPIO_NUM_46
+#define AIOT_STRIP_GPIO GPIO_NUM_NC
+#elif defined(CONFIG_AIOT11_PROFILE_RGB)
+#define AIOT_PROFILE_NAME "rgb"
+#define AIOT_HAS_ULTRASONIC 0
+#define AIOT_HAS_STRIP 1
+#define AIOT_TRIG_GPIO GPIO_NUM_NC
+#define AIOT_ECHO_GPIO GPIO_NUM_NC
 #define AIOT_STRIP_GPIO GPIO_NUM_48
+#else
+#error "Select exactly one AIoT11 peripheral profile in sdkconfig"
+#endif
 
 #endif  // _BOARD_CONFIG_H_

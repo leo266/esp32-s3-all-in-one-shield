@@ -12,10 +12,12 @@ void IRAM_ATTR AiotPeripherals::DhtEdge(void* arg) {
         self->edge_count_ = n + 1;
     }
 }
+#if AIOT_HAS_ULTRASONIC
 void IRAM_ATTR AiotPeripherals::EchoEdge(void* arg) {
     auto* self = static_cast<AiotPeripherals*>(arg);
     if (!self->echo_active_)
         return;
+    self->echo_edges_ = self->echo_edges_ + 1;
     if (gpio_ll_get_level(&GPIO, AIOT_ECHO_GPIO))
         self->echo_start_ = esp_timer_get_time();
     else if (self->echo_start_ > 0) {
@@ -27,3 +29,4 @@ void IRAM_ATTR AiotPeripherals::EchoEdge(void* arg) {
             portYIELD_FROM_ISR();
     }
 }
+#endif

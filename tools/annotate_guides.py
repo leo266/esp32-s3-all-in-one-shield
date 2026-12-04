@@ -19,7 +19,7 @@ if (S/'esp-tool-chip.png').exists():
   ('ChipType: ESP32-S3',280,10,202,56,17),
   ('WorkMode: Develop',280,88,202,96,17),
   ('LoadMode: UART',280,165,202,138,17)],canvas_size=(650,240))
- for n,file in [(4,'camera-live-preview.bin'),(7,'xiaozhi-peripheral-control.bin'),(11,'gotry-shield-aiot11.bin')]:
+ for n,file in [(4,'camera-live-preview.bin'),(7,'xiaozhi-peripheral-control.bin')]:
   annotate(S/f'esp-tool-kit{n}.png',f'esp-tool-kit{n}.svg',[
    ('Check this file row',470,40,24,108,17,[(445,85),(24,85)]),
    (file.replace('-peripheral-','-\nperipheral-'),470,115,280,113,17),
@@ -31,9 +31,9 @@ if (S/'esp-tool-chip.png').exists():
   if (S/'opendot-device.png').exists():
    annotate(S/'opendot-device.png',f'opendot-device-kit{n}.svg',[
     (f'Choose the {n}-item package',360,500,tx,438,20)],canvas_size=(1121,570))
-  if (S/f'opendot-kit{n}.png').exists():
-   label={4:'Camera live preview',7:'XiaoZhi voice & vision',11:'Voice, vision &\nfour peripherals'}.get(n,'Hardware starter')
-   version={4:'1.0.0',7:'2.5.3',11:'2.5.3-aiot11.1'}.get(n,'No firmware')
+  if n != 11 and (S/f'opendot-kit{n}.png').exists():
+   label={4:'Camera live preview',7:'XiaoZhi voice & vision'}.get(n,'Hardware starter')
+   version={4:'1.0.0',7:'2.5.3'}.get(n,'No firmware')
    annotate(S/f'opendot-kit{n}.png',f'opendot-firmware-kit{n}.svg',[
     (f'Device: {n}-item kit',20,440,220,244,18),
     (label,440,440,640,244,18),

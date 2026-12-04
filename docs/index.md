@@ -42,7 +42,7 @@ Open the 7-item tutorial →
 :link-type: doc
 :img-top: _static/approved/kit11/主图.png
 
-Use voice commands to move the servo, read two sensors and control eight RGB pixels.
+Use voice and camera conversation with either RGB + servo + DHT11 or ultrasonic + servo + DHT11 firmware.
 +++
 Open the 11-item tutorial →
 :::
@@ -55,11 +55,11 @@ Open the 11-item tutorial →
 | Camera live view on ST7789 | Add a display | Yes | Separate preview firmware | Separate preview firmware |
 | Microphone, amplifier and speaker | — | — | Yes | Yes |
 | Cloud conversation and camera questions | — | — | Yes | Yes |
-| Servo, temperature/humidity, distance and RGB tools | — | — | — | Yes |
+| Servo, temperature/humidity, distance and RGB tools | — | — | — | Two selectable peripheral firmwares |
 
 Each kit includes its own online/offline flashing instructions and matched source downloads in Step 4. Select the package above and follow that tutorial in order.
 
-The live-preview and cloud-assistant programs are separate applications. Installing one replaces the other. In the assistant, a camera question takes a still image for analysis; the assistant screen does not continuously show the preview application.
+The 11-item kit uses two peripheral profiles because GPIO48 connects to the strip DIN or ultrasonic TRIG. BOOT remains available in both. The live-preview and cloud-assistant programs are separate applications. Installing one replaces the other. In the assistant, a camera question takes a still image for analysis; the assistant screen does not continuously show the preview application.
 
 ```{toctree}
 :maxdepth: 2

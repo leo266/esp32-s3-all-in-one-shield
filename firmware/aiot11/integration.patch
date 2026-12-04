@@ -5,7 +5,7 @@
  idf_build_set_property(MINIMAL_BUILD ON)
  
 -set(PROJECT_VER "2.5.3")
-+set(PROJECT_VER "2.5.3-aiot11.1")
++set(PROJECT_VER "2.5.3-aiot11.3")
  project(xiaozhi)
 --- a/main/CMakeLists.txt
 +++ b/main/CMakeLists.txt
@@ -51,38 +51,120 @@
      prompt "LCD Type"
      default LCD_ST7789_240X320
      help
+@@ -1174,3 +1178,5 @@
+ endmenu
+ 
+ endmenu
++
++rsource "boards/gotry-shield-aiot11/Kconfig.projbuild"
 --- a/build.ps1
 +++ b/build.ps1
-@@ -10,7 +10,7 @@
- }
+@@ -1,20 +1,17 @@
++param([ValidateSet('rgb','ultrasonic')][string]$Variant = 'rgb')
+ $ErrorActionPreference = 'Stop'
+ . (Join-Path $PSScriptRoot 'tools\idf_common.ps1')
+ $idf = Get-DeliveryIdf
+ $env:IDF_COMPONENT_CACHE_PATH = Join-Path $PSScriptRoot '.idf-component-cache'
+-if ([string]::IsNullOrWhiteSpace($env:IDF_PY_BUILD_JOBS)) {
+-    $env:IDF_PY_BUILD_JOBS = '2'
+-}
+-if ([string]::IsNullOrWhiteSpace($env:CCACHE_DIR)) {
+-    $env:CCACHE_DIR = Join-Path $PSScriptRoot '.ccache'
+-}
++if ([string]::IsNullOrWhiteSpace($env:IDF_PY_BUILD_JOBS)) { $env:IDF_PY_BUILD_JOBS = '2' }
++if ([string]::IsNullOrWhiteSpace($env:CCACHE_DIR)) { $env:CCACHE_DIR = Join-Path $PSScriptRoot '.ccache' }
  Push-Location -LiteralPath $PSScriptRoot
  try {
 -    & $idf.Python (Join-Path $PSScriptRoot 'scripts\build.py') bread-compact-wifi-s3cam --name xiaozhi-peripheral-control --language en-US --wake-word hiesp
-+    & $idf.Python (Join-Path $PSScriptRoot 'scripts\build.py') gotry-shield-aiot11 --name gotry-shield-aiot11 --language en-US --wake-word hiesp
-     if ($LASTEXITCODE -ne 0) { throw "Canonical XiaoZhi build failed: $LASTEXITCODE" }
- 
+-    if ($LASTEXITCODE -ne 0) { throw "Canonical XiaoZhi build failed: $LASTEXITCODE" }
+-
++    $boardName = "gotry-shield-aiot11-$Variant"
++    & $idf.Python (Join-Path $PSScriptRoot 'scripts\build.py') gotry-shield-aiot11 --name $boardName --language en-US --wake-word hiesp
++    if ($LASTEXITCODE -ne 0) { throw "XiaoZhi $Variant build failed: $LASTEXITCODE" }
      $buildPath = Join-Path $PSScriptRoot 'build'
-@@ -22,17 +22,17 @@
+-    $firmwarePath = Join-Path $PSScriptRoot 'firmware'
++    $firmwarePath = Join-Path $PSScriptRoot "firmware\$Variant"
+     New-Item -ItemType Directory -Path $firmwarePath -Force | Out-Null
+     $images = [ordered]@{
+         'bootloader\bootloader.bin' = 'bootloader.bin'
+@@ -22,17 +19,14 @@
          'ota_data_initial.bin' = 'ota_data_initial.bin'
          'xiaozhi.bin' = 'xiaozhi.bin'
          'generated_assets.bin' = 'assets.bin'
 -        'merged-binary.bin' = 'xiaozhi-peripheral-control.bin'
-+        'merged-binary.bin' = 'gotry-shield-aiot11.bin'
++        'merged-binary.bin' = "opendot-aiot11-$Variant.bin"
      }
-     foreach ($image in $images.GetEnumerator()) {
-         Copy-Item -LiteralPath (Join-Path $buildPath $image.Key) -Destination (Join-Path $firmwarePath $image.Value) -Force
+-    foreach ($image in $images.GetEnumerator()) {
+-        Copy-Item -LiteralPath (Join-Path $buildPath $image.Key) -Destination (Join-Path $firmwarePath $image.Value) -Force
++    foreach ($item in $images.GetEnumerator()) {
++        Copy-Item -LiteralPath (Join-Path $buildPath $item.Key) -Destination (Join-Path $firmwarePath $item.Value) -Force
      }
 -    Copy-Item -LiteralPath (Join-Path $firmwarePath 'xiaozhi-peripheral-control.bin') -Destination (Join-Path $PSScriptRoot 'xiaozhi-peripheral-control.bin') -Force
-+    Copy-Item -LiteralPath (Join-Path $firmwarePath 'gotry-shield-aiot11.bin') -Destination (Join-Path $PSScriptRoot 'gotry-shield-aiot11.bin') -Force
      $checksums = foreach ($name in $images.Values) {
          '{0}  {1}' -f (Get-DeliverySha256 -Path (Join-Path $firmwarePath $name)), $name
      }
      $checksums | Set-Content -LiteralPath (Join-Path $firmwarePath 'SHA256SUMS.txt') -Encoding ASCII
 -    Write-Host "Build complete. Merged BIN at 0x0: $PSScriptRoot\xiaozhi-peripheral-control.bin"
-+    Write-Host "Build complete. Merged BIN at 0x0: $PSScriptRoot\gotry-shield-aiot11.bin"
- } finally {
-     Pop-Location
- }
+-} finally {
+-    Pop-Location
+-}
++    Write-Host "Build complete: firmware\$Variant\opendot-aiot11-$Variant.bin at 0x0"
++} finally { Pop-Location }
+--- a/build.cmd
++++ b/build.cmd
+@@ -1,4 +1,4 @@
+ @echo off
+ setlocal
+-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0build.ps1"
++powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0build.ps1" %*
+ exit /b %errorlevel%
+--- a/flash.ps1
++++ b/flash.ps1
+@@ -1,21 +1,16 @@
+ param(
+-    [Parameter(Mandatory = $true)]
+-    [ValidatePattern('^COM[0-9]+$')]
+-    [string]$Port,
+-    [ValidateRange(9600, 2000000)]
+-    [int]$Baud = 460800
++    [Parameter(Mandatory=$true)][ValidatePattern('^COM[0-9]+$')][string]$Port,
++    [ValidateSet('rgb','ultrasonic')][string]$Variant='rgb',
++    [ValidateRange(9600,2000000)][int]$Baud=460800
+ )
+-
+-$ErrorActionPreference = 'Stop'
+-& (Join-Path $PSScriptRoot 'build.ps1')
++$ErrorActionPreference='Stop'
++& (Join-Path $PSScriptRoot 'build.ps1') -Variant $Variant
+ . (Join-Path $PSScriptRoot 'tools\idf_common.ps1')
+-$idf = Get-DeliveryIdf
++$idf=Get-DeliveryIdf
+ Push-Location -LiteralPath $PSScriptRoot
+ try {
+-    # Write the generated partition images, including models/assets.
+-    # Do not erase the entire chip or write blank NVS from a merged image.
+-    Invoke-DeliveryIdf -Idf $idf -IdfArguments @('-B', 'build', '-p', $Port, '-b', "$Baud", 'flash')
+-    Write-Host "Flashed successfully to $Port. Device reset complete."
+-} finally {
+-    Pop-Location
+-}
++    # IDF writes the selected profile's program, partitions and shared assets.
++    # Saved NVS is outside these ranges; no full-chip erase is requested.
++    Invoke-DeliveryIdf -Idf $idf -IdfArguments @('-B','build','-p',$Port,'-b',"$Baud",'flash')
++    Write-Host "Flashed $Variant to $Port. Release BOOT, then press RESET if needed."
++} finally { Pop-Location }
+--- a/flash.cmd
++++ b/flash.cmd
+@@ -1,8 +1,4 @@
+ @echo off
+ setlocal
+-if "%~1"=="" (
+-    echo Usage: flash.cmd COM9
+-    exit /b 2
+-)
+-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0flash.ps1" -Port "%~1"
++powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0flash.ps1" %*
+ exit /b %errorlevel%
 --- a/tools/run_host_tests.py
 +++ b/tools/run_host_tests.py
 @@ -65,6 +65,8 @@

@@ -13,12 +13,19 @@
 #include <driver/i2c_master.h>
 #include <driver/mcpwm_prelude.h>
 #include <driver/spi_common.h>
+#include <driver/uart.h>
+#include <esp_app_desc.h>
 #include <esp_lcd_panel_io.h>
 #include <esp_lcd_panel_ops.h>
 #include <esp_lcd_panel_vendor.h>
 #include <esp_log.h>
+#include <esp_random.h>
+#include <esp_system.h>
 
 #include <algorithm>
+#include <atomic>
+#include <cstdio>
+#include <cstring>
 
 #if defined(LCD_TYPE_ILI9341_SERIAL)
 #include "esp_lcd_ili9341.h"
@@ -131,6 +138,7 @@ private:
     ServoController servo_;
 
     AiotPeripherals peripherals_;
+    std::atomic<unsigned> boot_click_count_{0};
 
     void InitializeTools() {
         auto& mcp_server = McpServer::GetInstance();
@@ -141,8 +149,8 @@ private:
                            [this](const PropertyList& properties) -> ReturnValue {
                                int angle = properties["angle"].value<int>();
                                servo_.SetAngle(angle);
-                               return std::string("Servo moved to ") + std::to_string(angle) +
-                                      " degrees.";
+                               return std::string("Servo commanded to ") + std::to_string(angle) +
+                                      " degrees; shaft position is not measured.";
                            });
 
         mcp_server.AddTool(
@@ -241,6 +249,7 @@ private:
 
     void InitializeButtons() {
         boot_button_.OnClick([this]() {
+            ++boot_click_count_;
             auto& app = Application::GetInstance();
             if (app.GetDeviceState() == kDeviceStateStarting) {
                 EnterWifiConfigMode();
@@ -248,6 +257,119 @@ private:
             }
             app.ToggleChatState();
         });
+    }
+
+    // A physical UART test interface exercises the same sensor cache, servo and
+    // strip methods as the MCP tools. It never assumes a command proves motion,
+    // illumination or a particular supply voltage. Unprefixed input is ignored.
+    uint32_t diagnostic_boot_id_ = esp_random();
+    void DiagnosticReply(int id, const std::string& data) {
+        printf("@OPENDOT {\"id\":%d,\"data\":%s}\n", id, data.c_str());
+        fflush(stdout);
+    }
+    void DiagnosticCommand(const char* line) {
+        int id = 0, a = 0, b = 0, c = 0, d = 0;
+        char command[24] = {}, extra = 0;
+        const int count = sscanf(line, "opendot:test %d %23s %d %d %d %d %c", &id, command, &a, &b,
+                                 &c, &d, &extra);
+        if (count < 2)
+            return;
+#if AIOT_HAS_STRIP
+        const auto rgb = [](int value) { return value >= 0 && value <= 255; };
+#endif
+        if (!strcmp(command, "status") && count == 2) {
+            char prefix[600];
+            const char* pins =
+                AIOT_HAS_STRIP ? "{\"rgb\":48,\"servo\":14,\"dht\":3,\"trig\":null,\"echo\":null}"
+                               : "{\"rgb\":null,\"servo\":14,\"dht\":3,\"trig\":48,\"echo\":46}";
+            snprintf(prefix, sizeof(prefix),
+                     "{\"version\":\"%s\",\"profile\":\"%s\",\"pins\":%s,\"boot_button_enabled\":"
+                     "true,\"boot_clicks\":%u,\"state\":\"%s\",\"boot_id\":%u,\"uptime_ms\":%lld,"
+                     "\"heap_free\":%u,\"reset_reason\":%d,\"display_ready\":%s,\"sensors\":",
+                     esp_app_get_description()->version, AIOT_PROFILE_NAME, pins,
+                     boot_click_count_.load(),
+                     DeviceStateMachine::GetStateName(Application::GetInstance().GetDeviceState()),
+                     static_cast<unsigned>(diagnostic_boot_id_), esp_timer_get_time() / 1000,
+                     static_cast<unsigned>(esp_get_free_heap_size()), int(esp_reset_reason()),
+                     display_->IsSetupUICalled() ? "true" : "false");
+            DiagnosticReply(id, std::string(prefix) + peripherals_.DiagnosticSnapshot() + "}");
+        } else if (!strcmp(command, "servo") && count == 3 && a >= 60 && a <= 120) {
+            Application::GetInstance().Schedule([this, id, a]() {
+                servo_.SetAngle(a);
+                DiagnosticReply(id, "{\"commanded_angle\":" + std::to_string(servo_.GetAngle()) +
+                                        ",\"motion_verified\":false}");
+            });
+#if AIOT_HAS_STRIP
+        } else if (!strcmp(command, "strip") && count == 5 && rgb(a) && rgb(b) && rgb(c)) {
+            peripherals_.SetStripColor(a, b, c);
+            DiagnosticReply(id, "{\"write_ok\":true,\"physical_leds_verified\":false}");
+        } else if (!strcmp(command, "pixel") && count == 6 && a >= 0 && a < 8 && rgb(b) && rgb(c) &&
+                   rgb(d)) {
+            peripherals_.SetStripPixel(a, b, c, d);
+            DiagnosticReply(id, "{\"write_ok\":true,\"physical_leds_verified\":false}");
+        } else if (!strcmp(command, "off") && count == 2) {
+            peripherals_.StripOff();
+            DiagnosticReply(id, "{\"write_ok\":true}");
+#endif
+        } else if (!strcmp(command, "camera") && count == 2) {
+            Application::GetInstance().Schedule([this, id]() {
+                const bool ok = camera_ && camera_->Capture();
+                DiagnosticReply(id, ok ? "{\"capture_ok\":true}" : "{\"capture_ok\":false}");
+            });
+        } else if (!strcmp(command, "lcd") && count == 2) {
+            Application::GetInstance().Schedule([this, id]() {
+                display_->ShowNotification(std::string("opendot ") + AIOT_PROFILE_NAME + " test",
+                                           10000);
+                DiagnosticReply(id,
+                                "{\"draw_requested\":true,\"visual_confirmation_required\":true}");
+            });
+        } else if (!strcmp(command, "chat") && count == 2) {
+            Application::GetInstance().Schedule([this, id]() {
+                Application::GetInstance().ToggleChatState();
+                DiagnosticReply(id, "{\"chat_toggle_requested\":true}");
+            });
+        } else if (!strcmp(command, "restart") && count == 2) {
+            DiagnosticReply(id, "{\"software_restart_requested\":true}");
+            vTaskDelay(pdMS_TO_TICKS(100));
+            esp_restart();
+        } else if (!strcmp(command, "wifi") && count == 2) {
+            Application::GetInstance().Schedule([this, id]() {
+                DiagnosticReply(id, "{\"wifi_config_requested\":true}");
+                EnterWifiConfigMode();
+            });
+        } else {
+            DiagnosticReply(id, "{\"error\":\"invalid_command_or_argument\"}");
+        }
+    }
+    static void DiagnosticTask(void* arg) {
+        auto* self = static_cast<GotryShieldAiot11*>(arg);
+        char line[128];
+        size_t used = 0;
+        bool discard = false;
+        for (;;) {
+            uint8_t value = 0;
+            if (uart_read_bytes(UART_NUM_0, &value, 1, pdMS_TO_TICKS(100)) != 1)
+                continue;
+            if (value == '\r')
+                continue;
+            if (value == '\n') {
+                if (!discard) {
+                    line[used] = 0;
+                    self->DiagnosticCommand(line);
+                }
+                used = 0;
+                discard = false;
+            } else if (used < sizeof(line) - 1)
+                line[used++] = char(value);
+            else
+                discard = true;
+        }
+    }
+    void InitializeDiagnostics() {
+        if (!uart_is_driver_installed(UART_NUM_0))
+            ESP_ERROR_CHECK(uart_driver_install(UART_NUM_0, 2048, 0, 0, nullptr, 0));
+        if (xTaskCreate(DiagnosticTask, "opendot-diag", 8192, this, 1, nullptr) != pdPASS)
+            abort();
     }
 
 public:
@@ -261,6 +383,7 @@ public:
         if (DISPLAY_BACKLIGHT_PIN != GPIO_NUM_NC) {
             GetBacklight()->RestoreBrightness();
         }
+        InitializeDiagnostics();
     }
 
     virtual Led* GetLed() override {

@@ -1,39 +1,50 @@
-# Validation and physical acceptance
+# Validation and physical test record
 
-The four-item v1.0.0 and seven-item v2.5.3 packages preserve historical local validation records dated 2026-11-07. Those records are included with their source archives. They are not new tests of the eleven-item variant.
+## Two 11-item firmwares, 2026-12-04–05
 
-The dedicated AIoT11 variant adds all four peripheral tool families. Its source retains the existing LCD, audio and camera pins and has its own board identity. Decoder assertions check a valid DHT11 reading, a corrupted checksum, an incomplete frame, invalid pulse widths, distance conversion, timeout/out-of-range values and the strip brightness cap. The full ESP-IDF 6.1 build completed successfully, producing the merged 0x0 image, application and speech/UI assets. The upstream host suite reported **127 tests, OK, with 10 skips** (missing host C++ execution and optional image-tool prerequisites). Skips are not passes. Decoder compile-time assertions also passed with the ESP32-S3 compiler. The Sphinx build uses warnings as errors and local HTML destinations are checked before publication.
+Version **2.5.3-aiot11.3** provides two separate peripheral configurations. Both preserve the display, microphone, amplifier, camera and physical BOOT click-to-talk button. GPIO0 is dedicated to BOOT.
 
-**Physical acceptance of the new eleven-item combination remains pending.** This documentation build cannot verify your sensor wiring, supply, servo motion, audio, camera, cloud binding or simultaneous operation. Treat the new image as an engineering build until the following checks have been completed with the exact production hardware.
+| Configuration | Tested peripheral signals | Supply used |
+|---|---|---|
+| RGB | Strip DIN48, servo14, DHT11 DATA3 | Shield 3V3 and common GND |
+| Ultrasonic | TRIG48, ECHO46, servo14, DHT11 DATA3; strip disconnected | Shield 3V3 and common GND |
 
-| Test | Expected result |
+The product owner confirmed the ultrasonic module is a 3.3–5 V-compatible variant, wired directly without an ECHO divider at 3.3 V. These results apply to the supplied hardware and this setup.
+
+The ESP32-S3 was physically connected through CH343 on the development computer's **COM9**. Each application's write completed with esptool hash verification. The development procedure preserved this device's private NVS locally; public merged BINs have blank NVS and contain no Wi-Fi credentials or activation data.
+
+| Check | Evidence and result |
 |---|---|
-| Power/reset with all peripherals | Normal screen startup and Wi-Fi/activation/standby; no repeated resets |
-| Voice and wake | Hi ESP and BOOT conversation work, clear microphone and speaker |
-| Vision | New photo of a real object is used in an answer |
-| SG90 | Unloaded 60/90/120 degree moves; last-command query matches commands |
-| DHT11 | Plausible temperature/humidity, age reported; disconnect produces an error |
-| HC-SR04 | Compare flat targets at known distances; no target/disconnected ECHO yields an error |
-| Strip | Eight LEDs all-color, single pixel 0 and 7, off; onboard RGB mirrors pixel 0 |
-| Simultaneous operation | Repeat sensor queries while speaking, moving servo and changing strip colors |
-| Recovery | Restart reconnects; disconnected sensors do not block normal conversation |
+| BOOT conversation | Both profiles recorded a real physical BOOT click followed by `listening`. The owner confirmed normal listening and conversation in both. |
+| Audio | Real speech recognition and `speaking` states were observed; the owner confirmed conversation. This is a functional check, not an acoustic benchmark. |
+| Camera | Two actual captures returned success in each profile; the display initialized after each controlled reset. Cloud vision accuracy is a separate model/service question. |
+| Servo | 60° → 90° → 120° → 90° commands were exercised in each profile, with an unloaded servo. The owner confirmed movement. The reported angle is a command, not shaft feedback. |
+| RGB strip | Red, green and blue on all eight pixels, off, and endpoint pixels 0 and 7 were exercised. The owner confirmed the lights and servo behaved correctly. |
+| DHT11 | Successful samples were about 26.8–27.1°C and 68–69% RH. RGB idle/actuator tests had no failed samples in the recorded interval. Some reads failed during longer voice tests; the firmware reports unavailable and supports retry instead of inventing a value. No calibrated reference comparison was supplied. |
+| Ultrasonic | Actual pulses produced changing distances, including a stable approximately 49.4 cm interval. Out-of-range approximately 47 ms pulses were rejected. The owner confirmed operation; no ruler value was recorded, so this is not a calibrated full-range accuracy claim. |
+| Restart recovery | **Five controlled CH343/EN resets per profile** produced five distinct boot IDs. The application and sensor reading recovered, with no panic/brownout events detected in these controlled reset records. |
+| Exclusive GPIO48 ownership | The RGB image registers strip tools and no ultrasonic tool. The ultrasonic image registers the distance tool and no strip tools; strip commands are unavailable in that profile. Both expose servo and DHT11 tools. |
 
-Do not replace pending physical checks with “all passed” merely because compilation succeeds.
+Local physical tests used the UART diagnostic interface to exercise the same sensor cache and actuator methods used by the registered MCP tools. The owner also confirmed the voice path. A separately recorded cloud round trip for every individual MCP command was not collected; follow each illustrated function test with your selected account and role. A local command acknowledgment alone is not proof of visible motion or light, which is why operator observations are listed separately.
 
-## Illustrated edition and online installer
+## Source and build checks
 
-The approved original PNGs replace the earlier low-resolution kit and assembly photos. The XiaoZhi account, Wi-Fi, binding and role steps reuse the existing reference screenshots at the product owner's request. These are labeled reference captures and do not claim new local device activation.
+Both named variants build through the canonical XiaoZhi board entry with ESP-IDF **6.1.x**, English UI and **Hi ESP** wake word. Their board identities are `gotry-shield-aiot11-rgb` and `gotry-shield-aiot11-ultrasonic`.
 
-The four kit tutorials each contain their full hardware manual, connections, function tests and online/offline restoration instructions. Kits 4, 7 and 11 are described as factory programmed, as confirmed by the product owner. The firmware restoration section is fourth in the customer path. The 11-item instructions repeat all voice/vision setup and conversation tests before the MCP cases.
+The host suite reported **127 tests, OK, with 10 skips**. Skips cover missing executable host C++ toolchains and optional prerequisites; they are not passes. ESP32-S3 compile-time decoder checks cover a valid DHT11 frame, checksum failure, incomplete/invalid pulses, distance conversion, timeout/range rejection and the strip brightness cap. Compile-time pin checks reject overlap with BOOT, LCD, audio, camera, PSRAM or UART and enforce one owner for GPIO48. Touched C/C++ files use the repository's clang-format rules.
 
-On 2026-12-04, actual opendot device-picture, per-kit firmware/version and action-panel screenshots were captured. Espressif Flash Download Tool 3.9.11 was opened locally, ESP32-S3 / Develop / UART selected, and each merged BIN configured at 0x0 with 460800 baud. Those captures stop before writing. At capture time both the browser serial picker and offline COM list had no detected port. The empty browser picker is included only as a troubleshooting example, with its message explained in English. A successful connection, write-progress or completion screenshot remains pending; no simulated successful flash is presented as a real test.
+The 4-item v1.0.0 and 7-item v2.5.3 source packages retain their historical 2026-11-07 records. Those records are not substituted for the new 11-item tests.
 
-The annotation generator checks all 64 arrow paths in 22 SVG illustrations against their text-card rectangles. Paths are routed around cards and rendered beneath the opaque label layer. The resulting images were visually reviewed, including the corrected LCD2 backlight target at GPIO38.
+## Illustrations and publishing checks
 
-The Kit 11 connection revision adds six separately rendered wiring figures. Its generator asserts that the five signal GPIO values match the tracked AIoT11 configuration, and all six resulting images were visually inspected for pin targets, terminal labels, common-ground junctions, the 1 kΩ/2 kΩ divider and unobstructed text. The page contains both compact PNG illustrations and downloadable SVG originals. No firmware bytes changed and no additional physical acceptance is claimed by this documentation revision.
+Each of the four kit tutorials contains its own hardware manual, connections, factory function tests and online/offline firmware restoration steps. Kits 4, 7 and 11 are described as factory programmed, as confirmed by the product owner. The account and binding pictures reuse the reference tutorial selected by the owner, with source attribution; product scenes remain illustrations rather than measurement evidence.
 
-The opendot catalog validator checks product/demo references, local asset paths, ESP32-S3 manifests, merged offset 0, image size and SHA-256. Its production build and GitHub Pages workflow are checked separately from physical USB flashing. Read-only chip identification confirmed an ESP32-S3 on the development computer's COM9; this is not a firmware-write acceptance test.
+Seven new Kit 11 wiring figures cover physical header locations, separate RGB/ultrasonic maps and individual DHT11, servo, strip and ultrasonic connections. Source photos are preserved. Figures are rendered from SVG to PNG and visually reviewed for pin targets, voltage labels and unobstructed text. The earlier annotation generator checks its arrow routes against text-card rectangles.
 
-The reference-layout installer uses direct esptool-js with separate Connect and Flash actions. Ten software tests cover release compatibility, grouped versions, chip/capacity rejection before write, verification failure without false completion, reset recovery, idle monitor cancellation and concurrent-operation guards. Controlled serial substitutes are used in these tests; they are not physical flashing results.
+Documentation is built with Sphinx warnings treated as errors and checked for local HTML destinations. The opendot catalog validator checks kit/demo references, firmware paths, ESP32-S3 manifests, merged offset 0, byte counts and SHA-256. Installer tests use controlled serial substitutes to verify chip/capacity checks, failed-write handling, data verification, reset recovery and operation locking. They complement the physical record above.
 
-No successful web firmware write is claimed for this illustration session. Read the Docs uses the configured GitHub incoming webhook so subsequent documentation pushes rebuild automatically. CI builds and published documentation verify the files and navigation; physical peripheral acceptance remains a separate check.
+Online/offline software screenshots are labeled according to the state actually captured. Configuration screenshots alone do not establish a successful firmware write.
+
+The published opendot website physically wrote and verified three applications on COM9: 4-item camera preview v1.0.0, 7-item voice/vision v2.5.3, and 11-item RGB v2.5.3-aiot11.3. Matched completion screenshots show each selected application and its verified result. The 67% progress detail is a real RGB transfer, cropped to the common progress area. The ultrasonic selection screenshot is a configuration example; no ultrasonic web write was attempted with RGB wiring connected. The ultrasonic image had already passed the separate physical application-write and functional checks above.
+
+The official offline tool v3.9.11 was configured for all four downloadable images, using merged address 0x0 and actual COM9 at 460800. A final RGB transfer completed with FINISH; that shared status detail is identified as an RGB example wherever reused. The board was then left with the RGB application and its original private Wi-Fi configuration restored locally.

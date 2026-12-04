@@ -10,6 +10,8 @@
 The 11-item package. Identify your parts before connecting power.
 ```
 
+**Two peripheral applications:** RGB firmware uses RGB48 + servo14 + DHT11 DATA3; ultrasonic firmware uses TRIG48/ECHO46 + servo14 + DHT11 DATA3. Both keep BOOT listening, voice and camera conversation. Follow the matching wiring and tests; switch images in Step 4 to use the other GPIO48 device.
+
 **In the box:** All-in-One Shield, ESP32-S3 CAM with GC0308, ST7789 display, INMP441 microphone, MAX98357A amplifier, speaker, USB-C data cable, SG90 servo, DHT11, HC-SR04 and eight-pixel WS2812 strip.
 
 1. [Step 1 — Know the Shield and ESP32-S3 CAM](hardware.md).

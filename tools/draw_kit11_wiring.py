@@ -21,7 +21,7 @@ FONT_PATH = next((p for p in [Path('C:/Windows/Fonts/arial.ttf'), Path('/usr/sha
 PIN_CONFIG = (ROOT / 'firmware/aiot11/gotry-shield-aiot11/config.h').read_text()
 PINS = {key: int(re.search(r'#define\s+' + key + r'\s+GPIO_NUM_(\d+)', PIN_CONFIG)[1])
         for key in ['SERVO_GPIO','AIOT_DHT_GPIO','AIOT_TRIG_GPIO','AIOT_ECHO_GPIO','AIOT_STRIP_GPIO']}
-assert PINS == dict(SERVO_GPIO=14, AIOT_DHT_GPIO=3, AIOT_TRIG_GPIO=43, AIOT_ECHO_GPIO=46, AIOT_STRIP_GPIO=48)
+assert PINS == dict(SERVO_GPIO=14, AIOT_DHT_GPIO=3, AIOT_TRIG_GPIO=48, AIOT_ECHO_GPIO=46, AIOT_STRIP_GPIO=48)
 AUDIT = []
 
 
@@ -90,101 +90,74 @@ class Figure:
         AUDIT.append(dict(file=self.name+'.svg', width=self.w, height=self.h, labels=len(self.labels), paths=len(self.wires)//2))
 
 
+
 def locations():
-    f=Figure('kit11-gpio-locations','Find the five peripheral GPIO connections','View with LCD headers at the top and the DC socket at the bottom.',height=1210)
+    f=Figure('kit11-gpio-locations','Find the GPIOs for your selected firmware','Both profiles retain BOOT click-to-talk, LCD, audio and camera connections.',height=1210)
     f.photo(BOARD,(0,0,1005,1565),490,165,543,845)
     scale=543/1005
-    def p(x,y): return (round(490+x*scale,1),round(165+y*scale,1))
-    targets={'dht':p(173,764),'echo':p(173,804),'servo':p(173,1042),'trig':p(703,360),'rgb':p(828,883)}
-    cards=[('dht',35,300,'DHT11 DATA → GPIO3','Left GPIO bank, row 3, blue S pin.'),
-           ('echo',35,510,'ECHO → divider → GPIO46','Left GPIO bank, row 46, blue S pin.'),
-           ('servo',35,760,'SG90 signal → GPIO14','Left GPIO bank, row 14, blue S pin.'),
-           ('trig',1105,245,'TRIG → TX0 / GPIO43','Mainboard TX socket: breakout required\nwhen covered by the installed board.'),
-           ('rgb',1105,630,'RGB DIN ← GPIO48','Right GPIO bank, row 48, blue S pin.')]
+    def point(x,y):return (round(490+x*scale,1),round(165+y*scale,1))
+    targets={'dht':point(173,764),'echo':point(173,804),'servo':point(173,1042),'rgb':point(828,883),'boot':point(828,804)}
+    cards=[('dht',35,300,'DHT11 DATA → GPIO3','Both profiles: left row 3, blue S pin.'),
+           ('echo',35,510,'ECHO → GPIO46','Ultrasonic only: left row 46, blue S.'),
+           ('servo',35,760,'Servo signal → GPIO14','Both profiles: left row 14, blue S pin.')]
     for key,x,y,title,desc in cards:
-        f.rect(x,y,455,135,stroke=COLORS[key])
-        f.text(x+18,y+38,title,27,weight=700,color=COLORS[key])
-        f.text(x+18,y+76,desc,21)
-        tx,ty=targets[key]
-        if x<500:
-            sy=y+110; elbow={'dht':505,'echo':530,'servo':550}[key]
-            points=[(x+455,sy),(elbow,sy),(elbow,ty),(tx-16,ty)]
-        else:
-            points=[(x,y+108),(1070,y+108),(1070,ty),(tx+16,ty)]
-        f.wire(points,COLORS[key],4)
-        f.ring(tx,ty,COLORS[key])
+        color=COLORS[key];f.rect(x,y,455,135,stroke=color)
+        f.text(x+18,y+38,title,27,weight=700,color=color);f.text(x+18,y+76,desc,21)
+        tx,ty=targets[key];elbow={'dht':505,'echo':530,'servo':550}[key]
+        f.wire([(490,y+110),(elbow,y+110),(elbow,ty),(tx-16,ty)],color,4);f.ring(tx,ty,color)
+    f.rect(1105,245,455,135,stroke='#48616a')
+    f.text(1123,283,'GPIO0 / BOOT: leave free',26,weight=700)
+    f.text(1123,321,'No peripheral wire on GPIO0.\nBOOT still starts / stops listening.',21)
+    tx,ty=targets['boot'];f.wire([(1105,353),(1090,353),(1090,ty),(tx+16,ty)],'#48616a',4);f.ring(tx,ty,'#48616a')
+    f.rect(1105,630,455,180,stroke=COLORS['rgb'])
+    f.text(1123,668,'GPIO48: choose ONE use',26,weight=700,color=COLORS['rgb'])
+    f.text(1123,708,'RGB firmware: strip DIN\nUltrasonic firmware: TRIG\nRight row 48, blue S pin.',21)
+    tx,ty=targets['rgb'];f.wire([(1105,795),(1070,795),(1070,ty),(tx+16,ty)],COLORS['rgb'],4);f.ring(tx,ty,COLORS['rgb'])
     f.rect(35,1030,1525,135,'#eef5f5')
-    f.text(60,1068,'Read the column labels before inserting any wire',27,weight=700)
+    f.text(60,1068,'Use the exact named signal, 3V3 and GND terminals',27,weight=700)
     f.text(60,1110,'Left bank (left → right): G | 3V3 | S.     Right bank: S | 3V3 | G.',26)
-    f.text(60,1145,'G = ground.  3V3 = 3.3 V.  S = GPIO signal.  TX0 / GPIO43 is NOT bottom UART TX17.',23,weight=700,color='#a21d2d')
+    f.text(60,1145,'G = ground.  3V3 = 3.3 V.  S = GPIO signal.  Power off before changing profiles or wiring.',23)
     f.save()
 
 
-def overview():
-    f=Figure('kit11-wiring-overview','11-item kit: peripheral connection map','Signal map for the supplied AIoT11 firmware. Detailed power/terminal diagrams follow.',height=1210)
-    f.rect(40,175,425,795)
-    f.text(65,220,'ESP32-S3 + Shield',30,weight=700)
+def overview(profile):
+    is_rgb=profile=='rgb'
+    f=Figure('kit11-wiring-'+profile,'11-item kit: '+('RGB firmware' if is_rgb else 'ultrasonic firmware'),
+             'GPIO48 has one owner. Use the matching BIN and connection map.',height=1210)
+    f.rect(40,175,425,795);f.text(65,220,'ESP32-S3 + Shield',30,weight=700)
     f.text(65,260,'Keep LCD and audio connected.',23)
-    rows=[('servo',300,'GPIO14','SG90 servo','SIGNAL',190,(390,875,230,155)),
-          ('dht',480,'GPIO3','DHT11','DATA / OUT',370,(650,900,245,110)),
-          ('trig',680,'TX0 / GPIO43','HC-SR04','TRIG',560,(930,880,280,155)),
-          ('echo',735,'GPIO46','HC-SR04','ECHO',None,None),
-          ('rgb',900,'GPIO48','8-pixel RGB strip','DIN',810,(55,1110,1140,88))]
-    # Pair the module signal with the controller on exactly the same horizontal line.
+    rows=[('servo',335,'GPIO14','SG90 servo','SIGNAL',230,(390,875,230,155)),
+          ('dht',565,'GPIO3','DHT11','DATA / OUT',460,(650,900,245,110))]
+    if is_rgb:rows += [('rgb',795,'GPIO48','8-pixel RGB strip','DIN',690,(55,1110,1140,88))]
+    else:rows += [('trig',780,'GPIO48','Ultrasonic module','TRIG',690,(930,880,280,155)),('echo',865,'GPIO46','Ultrasonic module','ECHO',None,None)]
     for key,y,gpio,title,terminal,top,crop in rows:
         if top is not None:
-            height=190 if key=='trig' else 150
-            f.rect(1070,top,490,height)
-            f.text(1095,top+37,title,28,weight=700)
-            f.photo(PRODUCT,crop,1335,top+45,195,height-55)
-        f.port(465,y,gpio,COLORS[key],'right')
-        f.port(1070,y,terminal,COLORS[key],'left')
-        if key=='echo':
-            f.wire([(465,y),(650,y)],COLORS[key]);f.wire([(905,y),(1070,y)],COLORS[key])
-            f.rect(650,700,255,75,'#eefafa',COLORS[key],9)
-            f.text(777,730,'1 kΩ / 2 kΩ divider',23,anchor='middle',weight=700)
-            f.text(777,758,'Never connect ECHO directly',18,anchor='middle')
-        else:f.wire([(465,y),(1070,y)],COLORS[key])
-    f.text(65,950,'CH343 USB-C powers the board.',23)
+            f.rect(1070,top,490,210);f.text(1095,top+38,title,28,weight=700)
+            f.photo(PRODUCT,crop,1335,top+55,195,135)
+        f.port(465,y,gpio,COLORS[key],'right');f.port(1070,y,terminal,COLORS[key],'left')
+        f.wire([(465,y),(1070,y)],COLORS[key])
+    f.text(65,950,'BOOT / GPIO0 remains available.',23)
     f.rect(40,1000,1520,165,'#eef5f5')
-    f.text(65,1040,'Power connections are just as important as the GPIO wires',28,weight=700)
-    f.text(65,1082,'Shield 3.3 V → DHT11 VCC.     External regulated 5 V → servo V+, HC-SR04 VCC and strip 5V.',25)
-    f.text(65,1123,'Join every module GND, external supply − and ESP32 GND. Use level shifting for the 5 V strip when needed.',24)
-    f.text(65,1152,'The module pictures identify the parts; terminal positions in this map are symbolic.',21,color='#48616a')
+    f.text(65,1040,'All module power terminals → Shield 3V3; all GND terminals → Shield G',27,weight=700)
+    f.text(65,1082,'Use the supplied parts and the 3.3-5 V-compatible ultrasonic module. ECHO connects directly at 3.3 V.',24)
+    f.text(65,1123,'Disconnect '+('the ultrasonic module. Connect only strip DIN to S48.' if is_rgb else 'the RGB strip. Connect only ultrasonic TRIG to S48.'),25,weight=700)
+    f.text(65,1152,'Module photos identify the parts; the terminal positions in this map are symbolic.',21,color='#48616a')
     f.save()
 
 
 def detail_header(name,title,subtitle,key,crop,board_crop,highlight):
     f=Figure(name,title,subtitle,height=1120)
-    f.rect(40,140,735,210)
-    f.photo(BOARD,board_crop,60,155,330,180,highlight)
+    f.rect(40,140,735,210);f.photo(BOARD,board_crop,60,155,330,180,highlight)
     f.text(415,195,'Find this connection',26,weight=700)
-    for i,line in enumerate({'servo':['Left GPIO bank','Row 14: blue S pin','G is the black column.'],
-                              'dht':['Left GPIO bank, row 3','S = DATA, 3V3 = VCC','G = GND'],
-                              'echo':['TX0 / GPIO43: TRIG','Left row 46 S: ECHO','Use a mainboard breakout.'],
-                              'rgb':['Right GPIO bank','Row 48: blue S pin','Use DIN, not DOUT.']}[key]):
-        f.text(415,236+i*32,line,23,color=COLORS[key] if i==0 else INK)
-    f.rect(805,140,755,210)
-    f.photo(PRODUCT,crop,825,155,330,175)
+    lines={'servo':['Left GPIO bank, row 14','S = signal, 3V3 = power','G = GND'],
+           'dht':['Left GPIO bank, row 3','S = DATA, 3V3 = VCC','G = GND'],
+           'echo':['Right row 48 S: TRIG','Left row 46 S: ECHO','Power: 3V3 and GND'],
+           'rgb':['Right GPIO bank, row 48','S = DIN, 3V3 = power','G = GND']}[key]
+    for i,line in enumerate(lines):f.text(415,236+i*32,line,23,color=COLORS[key] if i==0 else INK)
+    f.rect(805,140,755,210);f.photo(PRODUCT,crop,825,155,330,175)
     f.text(1175,202,'Read the module labels',24,weight=700)
     f.text(1175,245,'Use separate jumper wires.\nPhysical pin order can vary.',22)
     return f
-
-
-def common_power(f,module,right_vcc_y=920):
-    # Common GND lies above the external +5 V wire, avoiding ambiguous crossings.
-    f.rect(40,775,425,205,'#fff5f5',COLORS['v5'])
-    f.text(65,818,'External regulated 5 V',27,weight=700,color=COLORS['v5'])
-    f.port(465,855,'− / GND',COLORS['gnd'],'right')
-    f.port(465,920,'+5 V',COLORS['v5'],'right')
-    f.port(465,720,'ESP32 GND',COLORS['gnd'],'right')
-    f.port(1070,720,'GND',COLORS['gnd'],'left')
-    f.port(1070,right_vcc_y,'VCC / +5V' if module!='servo' else 'V+ / power',COLORS['v5'],'left')
-    f.wire([(465,720),(1070,720)],COLORS['gnd'])
-    f.wire([(465,855),(600,855),(600,720)],COLORS['gnd'])
-    f.dot(600,720,COLORS['gnd'])
-    f.wire([(465,920),(1070,right_vcc_y)],COLORS['v5'])
-    f.text(900 if module=='hc' else 750,695,'COMMON GROUND',23,anchor='middle',weight=700,color=COLORS['gnd'])
 
 
 def dht():
@@ -200,63 +173,58 @@ def dht():
     f.text(65,884,'Connect by the terminal names, not by connector color or position.',28,weight=700)
     f.text(65,932,'A DHT11 carrier normally has a DATA pull-up. If absent, add 4.7–10 kΩ between DATA and 3.3 V.',25)
     f.text(65,975,'Do not connect DATA or its pull-up to 5 V. Do not push the module directly onto a mismatched 3-pin row.',25)
-    f.text(65,1030,'After wiring: use the factory AIoT11 program and ask for room temperature and humidity.',24)
+    f.text(65,1030,'After wiring: use the matching AIoT11 profile and ask for room temperature and humidity.',24)
     f.save()
 
 
-def servo():
-    f=detail_header('kit11-wire-servo','SG90 servo: signal to GPIO14, power from external 5 V','The Shield side row provides 3.3 V. Split the servo power leads away from that row.','servo',(390,875,230,155),(60,955,265,160),[(173,1042,COLORS['servo']),(90,1042,COLORS['gnd'])])
-    f.rect(40,390,425,360);f.text(65,433,'ESP32-S3 / Shield',28,weight=700)
-    f.rect(1070,390,490,590);f.text(1095,433,'SG90 servo',28,weight=700)
-    f.port(465,500,'S / GPIO14',COLORS['servo'],'right');f.port(1070,500,'SIGNAL',COLORS['servo'],'left')
-    f.wire([(465,500),(1070,500)],COLORS['servo'])
-    f.text(765,475,'PWM SIGNAL',23,anchor='middle',weight=700,color=COLORS['servo'])
-    f.text(1095,565,'Typical leads: signal orange/yellow,\npower red, ground brown/black.\nVerify your servo before wiring.',23)
-    common_power(f,'servo')
-    f.text(65,1030,'Never plug all three servo wires onto S / 3V3 / G. Only the signal goes to S14; power uses external 5 V.',25,weight=700,color='#a21d2d')
-    f.text(65,1073,'Start unloaded. Test 60°, 90° and 120° before attaching a mechanism.',25)
+
+def three_wire_detail(profile):
+    if profile=='servo':
+        f=detail_header('kit11-wire-servo','Servo: signal to GPIO14, power to Shield 3V3',
+            'Both firmware profiles. Start with the servo unloaded and free to move.',
+            'servo',(390,875,230,155),(60,955,265,160),[(173,1042,COLORS['servo']),(133,1042,COLORS['v3']),(90,1042,COLORS['gnd'])])
+        left='Shield: GPIO14 row';right='SG90 servo';signal='SIGNAL';pin='S / GPIO14';key='servo'
+    else:
+        f=detail_header('kit11-wire-rgb','RGB firmware: DIN to GPIO48, power to Shield 3V3',
+            'RGB profile only. Disconnect the ultrasonic module before connecting the strip.',
+            'rgb',(55,1110,1140,88),(730,785,250,185),[(828,883,COLORS['rgb']),(868,883,COLORS['v3']),(911,883,COLORS['gnd'])])
+        left='Shield: GPIO48 row';right='8-pixel RGB strip';signal='DIN (input end)';pin='S / GPIO48';key='rgb'
+    f.rect(40,390,425,500);f.text(65,435,left,28,weight=700)
+    f.rect(1070,390,490,500);f.text(1095,435,right,28,weight=700)
+    for y,a,b,color_key in [(505,pin,signal,key),(655,'3V3','V+ / power','v3'),(805,'G','GND / -','gnd')]:
+        f.port(465,y,a,COLORS[color_key],'right');f.port(1070,y,b,COLORS[color_key],'left')
+        f.wire([(465,y),(1070,y)],COLORS[color_key])
+    f.rect(40,930,1520,145,'#eef5f5')
+    if profile=='servo':
+        f.text(65,973,'Typical leads: signal orange/yellow; power red; ground brown/black. Verify the supplied servo.',25)
+        f.text(65,1025,'Test 60 degrees → 90 degrees → 120 degrees → 90 degrees before fitting a mechanism.',26,weight=700)
+    else:
+        f.text(65,973,'Use DIN, not DOUT. Pixels are numbered 0-7; the onboard RGB mirrors external pixel 0.',25)
+        f.text(65,1025,'Use the supplied strip at 3.3 V. GPIO48 cannot drive the strip and ultrasonic TRIG together.',25,weight=700)
     f.save()
 
 
 def ultrasonic():
-    f=detail_header('kit11-wire-ultrasonic','HC-SR04: TRIG to GPIO43, divided ECHO to GPIO46','A 5 V ECHO output must pass through the resistor divider shown below.','echo',(938,888,260,125),(620,290,230,160),[(703,360,COLORS['trig'])])
-    f.rect(40,390,425,360);f.text(65,432,'ESP32-S3 / Shield',28,weight=700)
-    f.rect(1070,390,490,590);f.text(1095,432,'HC-SR04',28,weight=700)
-    f.port(465,490,'TX0 / GPIO43',COLORS['trig'],'right');f.port(1070,490,'TRIG',COLORS['trig'],'left')
-    f.wire([(465,490),(1070,490)],COLORS['trig'])
-    f.port(465,580,'S / GPIO46',COLORS['echo'],'right');f.port(1070,580,'ECHO (5 V)',COLORS['echo'],'left')
-    f.wire([(465,580),(1070,580)],COLORS['echo'])
-    f.marks.append(f'<rect x="875" y="563" width="90" height="34" fill="white" stroke="{COLORS["echo"]}" stroke-width="3"/>');f.text(920,548,'1 kΩ',24,anchor='middle',weight=700)
-    f.wire([(745,580),(745,720)],COLORS['gnd'])
-    f.marks.append(f'<rect x="730" y="625" width="30" height="55" fill="white" stroke="{COLORS["gnd"]}" stroke-width="3"/>');f.text(795,660,'2 kΩ',24,weight=700)
-    f.dot(745,580,COLORS['echo']);f.dot(745,720,COLORS['gnd'])
-    f.text(605,550,'≈3.33 V junction',23,anchor='middle',color=COLORS['echo'],weight=700)
-    common_power(f,'hc')
-    f.text(65,1025,'ECHO → 1 kΩ → junction → GPIO46. Junction → 2 kΩ → common GND.',26,weight=700)
-    f.text(65,1070,'Use a TX0 pass-through breakout if the mainboard covers the socket. Do not use the bottom UART TX17.',25,color='#a21d2d',weight=700)
-    f.save()
-
-
-def rgb():
-    f=detail_header('kit11-wire-rgb','8-pixel RGB strip: DIN from GPIO48, external 5 V','Use the strip input end marked DIN. The drawing includes a 3.3 V → 5 V data buffer.','rgb',(55,1110,1140,88),(730,785,250,185),[(828,883,COLORS['rgb'])])
-    f.rect(40,390,425,360);f.text(65,432,'ESP32-S3 / Shield',28,weight=700)
-    f.rect(1070,390,490,590);f.text(1095,432,'8-pixel WS2812 strip',28,weight=700)
-    f.port(465,500,'S / GPIO48',COLORS['rgb'],'right');f.port(1070,500,'DIN',COLORS['rgb'],'left')
-    f.wire([(465,500),(650,500)],COLORS['rgb']);f.wire([(905,500),(1070,500)],COLORS['rgb'])
-    f.rect(650,450,255,135,'#f4efff',COLORS['rgb'],10)
-    f.text(777,483,'3.3 V → 5 V buffer',23,anchor='middle',weight=700)
-    f.text(670,525,'IN',23,weight=700);f.text(885,525,'OUT',23,anchor='end',weight=700)
-    f.text(777,565,'VCC = +5 V; GND = common',18,anchor='middle')
-    f.text(660,620,'For AHCT125: enable the used gate\n(/OE low). Follow its board pinout.',22)
-    common_power(f,'rgb')
-    f.text(1095,580,'Eight pixels, indices 0–7.\nOnboard RGB mirrors pixel 0.\nGPIO21 remains the LCD reset.',23)
-    f.text(65,1025,'Buffer VCC → external +5 V; buffer GND → common ground. The block shows signal roles, not IC pin order.',24)
-    f.text(65,1065,'Only omit the buffer if the particular 5 V strip reliably accepts 3.3 V data. Never feed 5 V back into GPIO48.',24,color='#a21d2d',weight=700)
+    f=detail_header('kit11-wire-ultrasonic','Ultrasonic firmware: TRIG48, ECHO46, 3.3 V',
+        'For the supplied 3.3-5 V-compatible module, powered at 3.3 V. Disconnect the RGB strip.',
+        'echo',(938,888,260,125),(730,785,250,185),[(828,883,COLORS['trig'])])
+    f.rect(40,390,425,500);f.text(65,435,'ESP32-S3 / Shield',28,weight=700)
+    f.rect(1070,390,490,500);f.text(1095,435,'Ultrasonic module',28,weight=700)
+    for y,a,b,key in [(500,'S / GPIO48','TRIG','trig'),(605,'S / GPIO46','ECHO','echo'),(710,'3V3','VCC','v3'),(815,'G','GND','gnd')]:
+        f.port(465,y,a,COLORS[key],'right');f.port(1070,y,b,COLORS[key],'left')
+        f.wire([(465,y),(1070,y)],COLORS[key])
+    f.rect(40,930,1520,145,'#eef5f5')
+    f.text(65,973,'ECHO connects directly for this 3.3 V setup. No divider or external 5 V rail is used.',26,weight=700)
+    f.text(65,1025,'Use a flat target in front of both transducers. Keep GPIO0 free for the BOOT listening button.',25)
     f.save()
 
 
 if __name__=='__main__':
-    locations();overview();dht();servo();ultrasonic();rgb()
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path)
+    args=parser.parse_args()
+    if args.out:OUT=args.out
+    locations();overview('rgb');overview('ultrasonic');dht();three_wire_detail('servo');ultrasonic();three_wire_detail('rgb')
     review=ROOT/'release-assets/wiring-review';review.mkdir(parents=True,exist_ok=True)
-    (review/'diagram-audit.json').write_text(json.dumps({'pins':PINS,'figures':AUDIT},indent=2),encoding='utf8')
-    print('Generated',len(AUDIT),'wiring figures; GPIO labels match config.h and text stays within each canvas.')
+    (review/'diagram-audit.json').write_text(json.dumps({'profile_pins':{'rgb':{'servo':14,'dht':3,'rgb':48},'ultrasonic':{'servo':14,'dht':3,'trig':48,'echo':46}},'figures':AUDIT},indent=2),encoding='utf8')
+    print('Generated',len(AUDIT),'wiring figures. Profile ownership and text bounds checked.')

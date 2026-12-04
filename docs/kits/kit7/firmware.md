@@ -60,15 +60,23 @@ Wait for **Firmware verified**; the site checks file size and SHA-256. Click **C
 Connect the CH343 port before Flash becomes available. Erase Flash is optional and clears settings.
 ```
 
-If the browser lists no compatible device, cancel and check the data cable, CH343 connection and driver before retrying. The following real capture shows that troubleshooting state; the browser message says no compatible device was found. The port list and language depend on your computer.
-
-```{figure} ../../_static/annotated/opendot-no-port.svg
-:alt: Empty serial picker: fix the USB connection before continuing. This is not a successful connection.
+```{figure} ../../_static/annotated/opendot-port-com9.svg
+:alt: Select the actual CH343 serial port, then confirm. COM9 and the Chinese system dialog are examples from the test computer; your port number and language may differ.
 :width: 760px
 :align: center
 
-Empty serial picker: fix the USB connection before continuing. This is not a successful connection.
+Select the actual CH343 serial port, then confirm. COM9 and the Chinese system dialog are examples from the test computer; your port number and language may differ.
 ```
+
+```{figure} ../../_static/annotated/opendot-connected.svg
+:alt: Serial connected confirms the port is open and Flash is available.
+:width: 760px
+:align: center
+
+Serial connected confirms the port is open and Flash is available.
+```
+
+If no compatible device appears, cancel and check the data cable, CH343 connector and driver, then retry. Close any other tab or program that already owns the port.
 
 ### A4. Install the selected application
 
@@ -76,11 +84,35 @@ Start at **460800** flash baud; reduce it if the connection is unreliable. Decid
 
 Click **Flash**, read the selected release and connector requirements, select the acknowledgment checkbox, then click **Install**. Keep USB connected and the computer awake. If automatic download entry fails, hold BOOT, press/release RESET, release BOOT and retry.
 
+```{figure} ../../_static/annotated/opendot-confirm-kit7.svg
+:alt: Review the selected release and hardware notes, select the acknowledgment, then Install. This real capture shows the 7-item application.
+:width: 760px
+:align: center
+
+Review the selected release and hardware notes, select the acknowledgment, then Install. This real capture shows the 7-item application.
+```
+
+```{figure} ../../_static/annotated/opendot-progress.svg
+:alt: Actual transfer progress on COM9. Keep USB connected and wait for the final verified result; transfer time varies by firmware size.
+:width: 760px
+:align: center
+
+Actual transfer progress on COM9. Keep USB connected and wait for the final verified result; transfer time varies by firmware size.
+```
+
 ### A5. Wait for verification, then restart
 
 Wait for the final **Flashing complete! Write verified** message or the verified/manual-reset instruction. A progress percentage alone is not completion. Before writing, the installer checks the chip and 16 MB capacity; it verifies written data before reporting success. Open Console for an error, rather than treating an interrupted transfer as a pass.
 
 Allow the automatic reset or press RESET with BOOT released if requested. Then return to [Step 3](functions.md) and repeat the visible function tests.
+
+```{figure} ../../_static/annotated/opendot-success-kit7.svg
+:alt: Actual 7-item application write on COM9: 100%, Flash write verified, and Flashing complete.
+:width: 760px
+:align: center
+
+Actual 7-item application write on COM9: 100%, Flash write verified, and Flashing complete.
+```
 
 ## 4.3 Method B — Install offline with ESP Flash Download Tool
 
@@ -102,6 +134,8 @@ Select ESP32-S3, Develop and UART in the official download tool.
 
 ### B3. Load this kit’s merged image at 0x0
 
+For the illustrated setup, place the downloaded BIN in the extracted tool folder beside the executable. You can also browse to the BIN in another folder.
+
 In the first file row, browse to **xiaozhi-peripheral-control.bin**, select its row checkbox and enter **0x0** in the address field. Leave every other firmware row unchecked. Do not add separate bootloader/partition files alongside this merged BIN.
 
 Keep **DoNotChgBin** enabled where available so the original image header is preserved. In 3.9.10 and later, SPI mode/speed normally follow the image build settings. Select the actual **COM** port and **460800 BAUD**.
@@ -119,6 +153,14 @@ Real setup capture for xiaozhi-peripheral-control.bin. Select your own detected 
 Click **START**. If download entry fails, hold BOOT, press/release RESET, release BOOT and retry. Keep the cable connected through writing and verification. Wait for the successful **FINISH** state. If the tool reports an error, check the cable, port and selected file/address; an error is not successful completion.
 
 The separate **ERASE** action removes all flash contents. Use it only when you intend a clean recovery and have recorded settings you need. Close the online flasher and other serial monitors before using this tool, because one port cannot be owned by two programs.
+
+```{figure} ../../_static/annotated/esp-tool-finish.svg
+:alt: Actual offline RGB write: FINISH indicates the tool completed the download. This status example applies to the same tool workflow; the file selection above must match your kit.
+:width: 760px
+:align: center
+
+Actual offline RGB write: FINISH indicates the tool completed the download. This status example applies to the same tool workflow; the file selection above must match your kit.
+```
 
 ### B5. Start the application and repeat the test
 

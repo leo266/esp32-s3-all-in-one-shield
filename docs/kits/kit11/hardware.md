@@ -45,7 +45,7 @@ Shield connector map. Match the actual signal labels before connecting a module.
 | I²C header | SDA GPIO8, SCL GPIO9; these are already camera data pins in this kit |
 | UART expansion header | RX GPIO18, TX GPIO17, 3.3 V TTL; these are already camera data pins |
 
-The regulator's chip rating does not establish the board's continuous usable output current. Keep external loads within the actual supply and thermal capability. Use a separate regulated 5 V supply for the SG90 and RGB strip, with common ground.
+The regulator's chip rating does not establish the board's continuous usable output current. Keep external loads within the actual supply and thermal capability. This kit's illustrated peripheral tests use the supplied modules on Shield 3V3 and common ground, with an unloaded servo and limited strip brightness. This does not establish a torque or continuous-current rating.
 
 
 ```{figure} ../../_static/approved/kit11/02_Dimensions.png
@@ -218,11 +218,11 @@ Microphone, amplifier and LCD interfaces. The modules are included in this kit; 
 
 | Peripheral | Used for | Application configuration |
 |---|---|---|
-| SG90 | Move a lightweight horn | GPIO14, 50 Hz PWM; 0–180 degree commands map to 500–2500 µs; begin unloaded at 60/90/120 degrees |
+| SG90 | Move a lightweight horn | Both firmwares: 3.3 V supplied-unit unloaded test; GPIO14, 50 Hz PWM; 0–180 degree commands map to 500–2500 µs; begin unloaded at 60/90/120 degrees |
 | DHT11 carrier | Room temperature and relative humidity | 3.3 V; DATA GPIO3; one sample about every 3 seconds; checksum and freshness checks |
-| HC-SR04 | Distance to a flat target | 5 V; TRIG43 / ECHO46 via divider; software accepts 2–400 cm and bounds echo wait at 35 ms |
-| Eight-pixel WS2812 strip | All-pixel or single-pixel color | 5 V external supply; DIN48; indices 0–7; RGB arguments 0–255 scaled to a maximum 64/255 per channel |
+| Ultrasonic module, 3.3–5 V-compatible variant | Distance to a flat target | Ultrasonic firmware: 3.3 V; TRIG48 / ECHO46 direct; software accepts 2–400 cm; echo wait at most 50 ms |
+| Eight-pixel WS2812 strip | All-pixel or single-pixel color | RGB firmware: 3.3 V; DIN48; indices 0–7; RGB arguments 0–255 scaled to a maximum 64/255 per channel |
 
-These are application settings, rather than a guarantee of accuracy, mechanical travel or supply current for every module variant. The connections and voltage conversion are explained in Step 2.
+These are application settings, rather than a guarantee of accuracy, mechanical travel or supply current for every module variant. Step 2 shows separate RGB and ultrasonic connections. **GPIO48 has one peripheral owner per firmware; GPIO0 remains the BOOT listening button.** Both profiles keep voice, vision, servo14 and DHT11 DATA3. All supplied peripherals use Shield 3V3 and common ground in this guide.
 
 **Continue:** [Step 2 — Connect your hardware](connections.md).

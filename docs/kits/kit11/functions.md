@@ -296,10 +296,19 @@ Illustrated vehicle-recognition case. First test only the camera description; re
 
 The assistant takes a still image for a cloud request. Its screen does not continuously show the offline live-preview application. It does not save these test photos to TF. Point the camera only at information you intend to send to your chosen service, and verify model answers yourself.
 
+## Choose the peripheral tests for your installed firmware
+
+| Installed firmware | Follow these peripheral cases |
+|---|---|
+| **RGB** | 3.6 servo, 3.7 DHT11, 3.9 RGB strip, then the RGB example in 3.10 |
+| **Ultrasonic** | 3.6 servo, 3.7 DHT11, 3.8 distance, then the ultrasonic example in 3.10 |
+
+Both profiles retain all conversation and camera cases above. Short-press **BOOT** from standby to start listening; press it again to stop. You can also say **Hi ESP**. If you want the other GPIO48 function, power off, change the wiring in Step 2 and install the matching image in Step 4.
+
 ## 3.6 Test the SG90 servo
 
 
-Use the **AIoT11 firmware**, already connected to Wi-Fi and bound to your agent. Keep the horn unloaded for the first test. One tool command changes the target angle; this servo provides no shaft-position feedback to the ESP32.
+Use either **AIoT11 RGB or ultrasonic firmware**, already connected to Wi-Fi and bound to your agent. Keep the horn unloaded for the first test. One tool command changes the target angle; this servo provides no shaft-position feedback to the ESP32.
 
 ```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
 :alt: Illustrated servo and room-sensor use. Begin with small unloaded movements.
@@ -311,7 +320,7 @@ Illustrated servo and room-sensor use. Begin with small unloaded movements.
 
 ### 1. Connect before applying power
 
-Connect signal to **GPIO14**, servo power to a suitable external regulated **5 V**, and servo ground to the shared ESP32/external-supply ground. Read the servo labels or its verified cable pinout. Do not power it from a Signal / 3.3 V / GND row. Keep the display and audio connections unchanged.
+Connect signal to **S14**, supplied-servo power to Shield **3V3**, and ground to Shield **G**. Read the lead labels or verified cable pinout and use individual jumpers. This is the supplied unit's unloaded 3.3 V demonstration. Keep the display and audio connections unchanged.
 
 ### 2. Try three positions
 
@@ -370,7 +379,7 @@ GPIO3 has a strapping-related role affecting JTAG selection. This allocation bel
 ## 3.8 Measure distance with HC-SR04
 
 
-Use the AIoT11 application and a large, flat target facing the sensor. This is a demonstration of distance measurement, with practical limits from target shape, direction and ambient conditions.
+Use the **ultrasonic firmware** and a large, flat target facing the sensor. This is a demonstration of distance measurement, with practical limits from target shape, direction and ambient conditions.
 
 ```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_超声波测距_英文应用场景_v1.png
 :alt: Illustrated distance query. Compare your own result with a ruler; artwork numbers are examples.
@@ -380,21 +389,19 @@ Use the AIoT11 application and a large, flat target facing the sensor. This is a
 Illustrated distance query. Compare your own result with a ruler; artwork numbers are examples.
 ```
 
-### 1. Connect TRIG and protect ECHO
+### 1. Use ultrasonic firmware and connect the four wires
 
-With all power off, connect HC-SR04 VCC to regulated **5 V**, GND to common ground, and TRIG to **GPIO43 / TX0 at the mainboard**. The Shield UART header marked TX is GPIO17 and is already used by the camera, so it is not this connection.
+Power off and disconnect the RGB strip. Connect the supplied 3.3–5 V-compatible module **VCC → Shield 3V3**, **GND → G**, **TRIG → S48**, and **ECHO → S46 directly**. Install **opendot-aiot11-ultrasonic.bin** if the other profile is installed. GPIO0 stays free for BOOT.
 
-Connect ECHO to **GPIO46 through a voltage divider**, as shown. A classic HC-SR04 ECHO output is 5 V; the ESP32 input uses 3.3 V logic.
-
-```{figure} ../../_static/diagrams/echo-divider.svg
-:alt: ECHO divider: 1 kΩ between sensor ECHO and input junction, 2 kΩ from junction to ground.
-:width: 760px
+```{figure} ../../_static/diagrams/kit11-wire-ultrasonic.png
+:alt: Ultrasonic profile: four direct connections, TRIG48 / ECHO46, with 3.3 V power.
+:width: 1000px
 :align: center
 
-ECHO divider: 1 kΩ between sensor ECHO and input junction, 2 kΩ from junction to ground.
+Ultrasonic profile: four direct connections, TRIG48 / ECHO46, with 3.3 V power.
 ```
 
-The divider gives approximately 3.33 V from a 5 V ECHO. A suitable level shifter is an alternative. If your HC-SR04 variant does not recognize 3.3 V TRIG, add an appropriate 3.3 V to 5 V trigger buffer. GPIO46 is input-only, which fits ECHO.
+{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wire-ultrasonic.svg>`.
 
 ### 2. Place a target and ask
 
@@ -404,17 +411,16 @@ Move the target farther away, measure its position with a ruler and request anot
 
 ### 3. Understand limits and errors
 
-The software uses a nominal 343 m/s sound speed and accepts 2–400 cm. These bounds are not a guarantee of accuracy throughout that range. Its worker pauses 250 ms between cycles, bounds its echo wait at 35 ms and rejects samples older than 1.5 seconds. Missing/out-of-range echoes return errors rather than 0 cm.
+The software uses a nominal 343 m/s sound speed and accepts 2–400 cm. These bounds are not a guarantee of accuracy throughout that range. Its worker pauses 250 ms between cycles, bounds its echo wait at 50 ms and rejects samples older than 1.5 seconds. Missing/out-of-range echoes return errors rather than 0 cm.
 
 Move the target away or to an angle and repeat. An explicit missing-echo error is preferable to an invented distance. Power off before changing or disconnecting ECHO wiring.
 
-The AIoT11 application disables UART0 logs because GPIO43 is TRIG. CH343 still supports ROM flashing. Boot/download traffic may briefly pulse TRIG before the application starts; it is not a measurement. Do not re-enable UART0 logs while using this pin plan.
-
+UART0 remains available on CH343, and BOOT remains the listening button. The RGB tools are deliberately absent from ultrasonic firmware, so the strip must be disconnected.
 
 ## 3.9 Control the eight-pixel RGB strip
 
 
-Use the AIoT11 application. The strip has **eight addressable WS2812 pixels**, numbered **0–7**. You can change the whole strip, one pixel, or switch it off without reinstalling firmware.
+Use the **RGB firmware**. The strip has **eight addressable WS2812 pixels**, numbered **0–7**. You can change the whole strip, one pixel, or switch it off without reinstalling firmware.
 
 ```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_RGB灯带_英文应用场景_v1.png
 :alt: Illustrated strip commands. The firmware controls eight pixels and limits channel brightness.
@@ -426,9 +432,17 @@ Illustrated strip commands. The firmware controls eight pixels and limits channe
 
 ### 1. Connect power and the data input
 
-With all power off, connect the strip 5V to a suitable external regulated **5 V** supply, GND to common ground and **DIN to GPIO48**. Read DIN/DOUT or the strip arrows: send data into DIN. The Signal / 3.3 V / GND rows are not the strip's 5 V power source.
+Power off and disconnect the ultrasonic module. Connect strip **DIN → S48**, **power → Shield 3V3**, and **GND → G**. Read DIN/DOUT and the strip arrows: data goes into DIN. Install **opendot-aiot11-rgb.bin** if the ultrasonic profile is installed.
 
-Use a suitable 3.3 V to 5 V logic buffer if needed for reliable data recognition; a 74AHCT125 powered at 5 V is one example. Keep wires short and use appropriate supply decoupling and a small series data resistor where needed. Do not connect an external output to the same data line.
+```{figure} ../../_static/diagrams/kit11-wire-rgb.png
+:alt: RGB profile: DIN48, Shield 3V3 and ground. Use the strip input end.
+:width: 1000px
+:align: center
+
+RGB profile: DIN48, Shield 3V3 and ground. Use the strip input end.
+```
+
+{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wire-rgb.svg>`.
 
 ### 2. Set all pixels
 
@@ -448,31 +462,31 @@ RGB tool arguments run from 0–255, but the firmware scales output to a maximum
 
 GPIO48 also feeds the mainboard's RGB LED, which mirrors strip pixel 0. The old automatic status LED driver is disabled so it cannot compete with your strip commands. The display remains on **BL38**, so strip changes do not need to change the LCD wiring.
 
-If colors flicker or only part of the strip responds, power off and check DIN orientation, shared ground, data-level buffering, supply quality and that exactly eight pixels are connected. End the test with the strip off.
+If colors flicker or only part of the strip responds, power off and check DIN orientation, shared ground, the supplied 3.3 V setup and supply quality and that exactly eight pixels are connected. End the test with the strip off.
 
 
 ## 3.10 Combine conversation, camera and hardware
 
 
-Complete the four individual peripheral tests above first. Keep the same AIoT11 image installed. Start with the servo unloaded and the strip off, then check the device remains stable while it speaks and operates hardware.
+Complete the individual tests for your installed profile first. Keep the servo unloaded and confirm the display remains on while the device speaks and operates hardware. GPIO48 supports the strip **or** ultrasonic TRIG in one installed image.
 
 ```{figure} ../../_static/approved/kit11/03_Xiaozhi_Application.png
-:alt: The assistant provides the conversation path; device tools provide the physical readings and actions.
+:alt: Conversation, camera and the selected peripheral tools work in the same assistant application.
 :width: 760px
 :align: center
 
-The assistant provides the conversation path; device tools provide the physical readings and actions.
+Conversation, camera and the selected peripheral tools work in the same assistant application.
 ```
 
-### 1. Read two real sensors
+### 1. Combine actions in RGB firmware
 
-Ask “Read the physical temperature and humidity sensor, then measure the distance.” Expect both device tools, explicit units and fresh results. A partial failure should remain visible: a working DHT11 does not make a timed-out ultrasonic reading valid.
+With the strip connected and the ultrasonic module disconnected, ask “Read the physical temperature and humidity sensor, set the strip green, and move the servo to 90 degrees.” Watch the pixels and horn, and check that the answer uses the DHT11 reading and units. Repeat while the assistant speaks. End with “Turn the strip off.”
 
-### 2. Combine an action with a reading
+### 2. Combine readings in ultrasonic firmware
 
-Ask “Set the strip green, move the servo to 90 degrees, and tell me the measured distance.” Watch the pixels and horn, then compare the distance with the target. Check that the device keeps listening and the display remains on. Repeat several times while the assistant speaks.
+Power off, change to the ultrasonic wiring in Step 2 and install the matching image using Step 4. Ask “Read the physical temperature and humidity sensor, measure the distance, and move the servo to 90 degrees.” Compare distance changes with your target and watch the horn. A failed sensor reading must remain an error; another working sensor does not validate it.
 
-The role can request several tools, but this demonstration does not create a deterministic real-time controller. Cloud model choices, connection and tool ordering affect when actions occur.
+The role may request several tools, but cloud connection and tool ordering affect when actions occur. A reply is not proof of physical movement: observe the hardware.
 
 ### 3. Try camera recognition followed by a separate movement
 
@@ -510,8 +524,8 @@ Language practice uses the same microphone and speaker while the hardware tools 
 
 ### 5. Finish the session
 
-Ask the strip to switch off and the servo to return to 90 degrees. Disconnect power before changing wires. After a restart, confirm voice, a new camera capture and each hardware tool again. If a sensor is disconnected, expect its error without losing ordinary conversation.
+In RGB firmware, switch the strip off. In either profile, return the servo to 90 degrees. Disconnect power before changing wires. After a restart, confirm voice, a new camera capture and each hardware tool again. If a sensor is disconnected, expect its error without losing ordinary conversation.
 
-The [software and physical validation record](../../validation.md) separates compilation and software checks from the physical acceptance still required for this new four-peripheral combination.
+The [software and physical validation record](../../validation.md) separates compilation and software checks from the COM9 hardware tests and their limits for the two separate firmware profiles.
 
 **Continue:** [Step 4 — Restore firmware and download the source](firmware.md).

@@ -1,0 +1,12 @@
+if BOARD_TYPE_GOTRY_SHIELD_AIOT11
+choice AIOT11_PERIPHERAL_PROFILE
+    prompt "opendot 11-item peripheral firmware"
+    default AIOT11_PROFILE_RGB
+    help
+        GPIO48 has one owner per firmware. BOOT GPIO0 is retained for chat.
+    config AIOT11_PROFILE_RGB
+        bool "RGB48 + servo14 + DHT11 DATA3"
+    config AIOT11_PROFILE_ULTRASONIC
+        bool "Ultrasonic TRIG48/ECHO46 + servo14 + DHT11 DATA3"
+endchoice
+endif

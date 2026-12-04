@@ -1,7 +1,9 @@
-# AIoT11 board review files
+# opendot AIoT11 board review files
 
-These board files are provided for convenient review. Build the complete source ZIP on the Downloads page; this directory alone is not a standalone project.
+These files are for code review. Build the complete dual-firmware source ZIP linked from the Kit 11 Step 4 page; this directory alone is not a standalone ESP-IDF project.
 
-LCD, audio and camera interfaces are preserved. SG90=14, DHT11=3, HC-SR04 TRIG=43/ECHO=46 with divider, external WS2812 strip=48. UART logging and automatic onboard RGB status driving are disabled. The onboard RGB mirrors strip pixel 0.
+Version 2.5.3-aiot11.3 has two named builds: gotry-shield-aiot11-rgb and gotry-shield-aiot11-ultrasonic. Both retain BOOT0, voice/vision, servo14 and DHT11 DATA3. RGB uses strip DIN48; ultrasonic uses TRIG48/ECHO46 and disables strip tools. All supplied peripherals use Shield 3V3/common ground in the tested setup; ECHO is direct on the supplied 3.3-5 V-compatible module.
 
-The integration patch records Kconfig, CMake, version and build-entry changes relative to the original v2.5.3 customer package. License: inherited XiaoZhi MIT, with third-party component licenses preserved in the full archive.
+LCD SCL19/MOSI20/RST21/DC47/CS45/BL38 and audio microphone1/2/42, amplifier41/40/39 are unchanged. UART0 is enabled; automatic RGB status driving is disabled. RGB profile pixel0 also drives the onboard LED. The integration patch records board selection, Kconfig, version and build/flash scripts relative to the original 2.5.3 customer project. Both profiles were exercised on COM9 with operator observations recorded in docs/validation.md.
+
+License: inherited XiaoZhi MIT; third-party component licenses are preserved in the full archive.

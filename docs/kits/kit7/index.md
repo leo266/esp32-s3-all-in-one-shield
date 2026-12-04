@@ -1,29 +1,27 @@
 # 7-item AI Voice & Vision Kit
 
-Connect your assistant to Wi-Fi and XiaoZhi, talk to it and ask about real objects.
+**Factory firmware is preinstalled:** voice and camera conversation. Follow Steps 1–3 to start using your kit. Use Step 4 only if the firmware is missing, needs recovery/updating, or you want to inspect its source.
 
 ```{figure} ../../_static/approved/kit7/首图.png
-:alt: The 7-item kit: check these parts against your package.
+:alt: The 7-item package. Identify your parts before connecting power.
 :width: 760px
 :align: center
 
-The 7-item kit: check these parts against your package.
+The 7-item package. Identify your parts before connecting power.
 ```
 
-**In the box:** Everything in the 4-item kit, plus INMP441 microphone, MAX98357A amplifier and speaker.
+**In the box:** All-in-One Shield, ESP32-S3 CAM with GC0308, ST7789 display, INMP441 microphone, MAX98357A amplifier, speaker, and USB-C data cable.
 
-The camera and mainboard count as one assembly. Module pigtails belong to their modules. The picture defines the kit contents; extra jumper wires, a separate regulated 5 V supply and level-conversion parts for external loads may be required. You do not need to buy the smaller kits separately.
-
-1. [Read the complete hardware manual](hardware.md).
-2. [Set up voice and camera conversation](conversation.md).
-
-[Install the matched firmware online](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit7&demo=voice-vision) after checking the hardware. The installer downloads and verifies the image for you. Read the [installation steps](../../guides/web-flash.md) before connecting.
+1. [Step 1 — Know the Shield and ESP32-S3 CAM](hardware.md).
+2. [Step 2 — Connect the hardware](connections.md).
+3. [Step 3 — Use and test the kit](functions.md).
+4. [Step 4 — Restore firmware and download source](firmware.md).
 
 ```{toctree}
 :maxdepth: 1
 
 hardware
-conversation
+connections
+functions
+firmware
 ```
-
-[Complete source and firmware](../../downloads.md) · [Help with a problem](../../guides/troubleshooting.md)

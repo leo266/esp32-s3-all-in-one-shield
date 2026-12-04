@@ -1,26 +1,52 @@
 from pathlib import Path
-import html,base64,json
-from PIL import Image
+from callouts import annotate, save_audit
 D=Path(__file__).resolve().parents[1]/'docs';S=D/'_static/screenshots';A=D/'_static/annotated';A.mkdir(exist_ok=True)
-def annotate(src,name,items):
- w,h=Image.open(src).size
- encoded=base64.b64encode(src.read_bytes()).decode();mime='image/png'
- parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d93232"/></marker></defs><image href="data:{mime};base64,{encoded}" width="{w}" height="{h}"/>']
- for number,(label,x,y,tx,ty) in enumerate(items,1):
-  width=max(110,len(label)*11+38)
-  parts += [f'<rect x="{x}" y="{y}" width="{width}" height="40" rx="7" fill="#fff" stroke="#d93232" stroke-width="3"/>',f'<text x="{x+12}" y="{y+27}" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#b52222">{number}. {html.escape(label)}</text>',f'<path d="M{x+width/2} {y+40} L{tx} {ty}" stroke="white" stroke-width="8" fill="none"/>',f'<path d="M{x+width/2} {y+40} L{tx} {ty}" stroke="#d93232" stroke-width="4" fill="none" marker-end="url(#arrow)"/>']
- parts.append('</svg>');(A/name).write_text(''.join(parts),encoding='utf8')
-annotate(S/'xiaozhi-home.png','xiaozhi-console.svg',[('Choose English',800,70,1008,34),('Open Console',865,420,772,530)])
-annotate(S/'xiaozhi-login.png','xiaozhi-phone.svg',[('Select country code',80,160,497,253),('Enter your phone number',865,195,675,253)])
-annotate(S/'xiaozhi-login.png','xiaozhi-sms.svg',[('Enter the image code yourself',35,245,580,307),('Request SMS',900,285,780,358),('Enter the SMS code',75,365,586,359)])
-annotate(S/'xiaozhi-login.png','xiaozhi-login.svg',[('Read the terms',78,320,460,403),('Log in',890,410,635,461)])
+annotate(S/'xiaozhi-home.png','xiaozhi-console.svg',[('Choose English',800,70,1048,34),('Open Console',865,420,838,530)])
+annotate(S/'xiaozhi-login.png','xiaozhi-phone.svg',[('Select country code',80,160,446,253),('Enter your phone number',865,195,835,253)])
+annotate(S/'xiaozhi-login.png','xiaozhi-sms.svg',[('Enter the image code yourself',35,245,446,307),('Request SMS',900,285,835,358),('Enter the SMS code',75,365,446,359)])
+annotate(S/'xiaozhi-login.png','xiaozhi-login.svg',[('Read the terms',78,320,447,403),('Log in',890,410,835,461)])
 # Hardware callouts are vector overlays; the approved original PNG pixels stay unchanged.
 base=D/'_static/approved/kit3/ESP32S3CAM_Shield_实物参考修复.png'
-annotate(base,'hardware-connect.svg',[('Use CH343 USB-C',55,1110,580,985),('RESET',45,780,380,850),('BOOT',695,725,632,850),('LCD2: BL38',670,32,515,187)])
-annotate(D/'_static/approved/kit7/04_Audio_Display.png','audio-headers.svg',[('Microphone',15,125,150,350),('Amplifier',715,480,506,340),('Use LCD2 / BL38',650,1050,320,290)])
+annotate(base,'hardware-connect.svg',[('Use CH343 USB-C',55,1110,580,985),('RESET',45,780,380,850),('BOOT',695,725,632,850),('LCD2: BL38',670,32,364,187)])
+annotate(D/'_static/approved/kit7/04_Audio_Display.png','audio-headers.svg',[('Microphone',20,188,150,350),('Amplifier',665,188,506,340),('Use LCD2 / BL38',245,188,241,304)])
 R=D/'_static/reference/xiaozhi'
 if R.exists():
- annotate(R/'step-04.png','reference-profile.svg',[('Complete required fields',20,170,555,390),('Confirm your profile',770,565,555,545)])
- annotate(R/'step-08.png','reference-password.svg',[('Enter your own password',15,220,555,375),('Confirm it, then submit',775,555,735,505)])
- annotate(R/'step-16.png','reference-role.svg',[('Choose English',20,300,355,360),('Choose a voice',750,290,730,360),('Write the agent role',485,565,540,465)])
+ annotate(R/'step-04.png','reference-profile.svg',[('Required fields',20,350,280,390,16),('Confirm',900,525,835,545,16)])
+ annotate(R/'step-08.png','reference-password.svg',[('Your own password',20,350,327,375,16),('Repeat password',20,430,327,453,16),('Confirm',865,485,785,505,16)])
+ annotate(R/'step-16.png','reference-role.svg',[('Choose\nEnglish',8,330,158,360,14),('Choose\na voice',965,330,925,360,14),('Write the\nagent role',950,445,925,478,14)])
+if (S/'esp-tool-chip.png').exists():
+ annotate(S/'esp-tool-chip.png','esp-tool-chip.svg',[
+  ('ChipType: ESP32-S3',280,10,202,56,17),
+  ('WorkMode: Develop',280,88,202,96,17),
+  ('LoadMode: UART',280,165,202,138,17)],canvas_size=(650,240))
+ for n,file in [(4,'camera-live-preview.bin'),(7,'xiaozhi-peripheral-control.bin'),(11,'gotry-shield-aiot11.bin')]:
+  annotate(S/f'esp-tool-kit{n}.png',f'esp-tool-kit{n}.svg',[
+   ('Check this file row',470,40,24,108,17,[(445,85),(24,85)]),
+   (file.replace('-peripheral-','-\nperipheral-'),470,115,280,113,17),
+   ('Merged image: 0x0',470,210,390,113,17),
+   ('Keep DoNotChgBin',470,310,190,322,17,[(445,295),(190,295)]),
+   ('Choose your actual COM\n460800 baud',470,480,414,630,17),
+   ('START; wait for FINISH',470,610,39,657,17,[(445,705),(39,705)])],canvas_size=(870,720))
+ for n,tx in [(3,150),(4,420),(7,690),(11,960)]:
+  if (S/'opendot-device.png').exists():
+   annotate(S/'opendot-device.png',f'opendot-device-kit{n}.svg',[
+    (f'Choose the {n}-item package',360,500,tx,438,20)],canvas_size=(1121,570))
+  if (S/f'opendot-kit{n}.png').exists():
+   label={4:'Camera live preview',7:'XiaoZhi voice & vision',11:'Voice, vision &\nfour peripherals'}.get(n,'Hardware starter')
+   version={4:'1.0.0',7:'2.5.3',11:'2.5.3-aiot11.1'}.get(n,'No firmware')
+   annotate(S/f'opendot-kit{n}.png',f'opendot-firmware-kit{n}.svg',[
+    (f'Device: {n}-item kit',20,440,220,244,18),
+    (label,440,440,640,244,18),
+    (f'Version: {version}',920,440,1020,244,18)],canvas_size=(1242,540))
+ if (S/'opendot-actions.png').exists():
+  annotate(S/'opendot-actions.png','opendot-actions.svg',[
+   ('Start at 460800',470,350,690,125,18,[(720,320),(720,125)]),
+   ('Erase Flash removes settings',880,350,755,116,18,[(1230,325),(1230,78),(755,78)]),
+   ('Connect your CH343 port first',20,435,310,220,18,[(10,315),(10,220)]),
+   ('Then Flash → review → Install',880,435,930,220,18,[(1230,410),(1230,220)])],canvas_size=(1242,520))
+ if (S/'opendot-no-port.png').exists():
+  annotate(S/'opendot-no-port.png','opendot-no-port.svg',[
+   ('No compatible port listed:\ncheck cable, CH343 and driver',490,125,330,217,17),
+   ('Cancel, fix USB, then retry',490,350,366,412,17)],canvas_size=(900,485))
+save_audit()
 print('Created screenshot and hardware arrow overlays:',len(list(A.glob('*.svg'))))

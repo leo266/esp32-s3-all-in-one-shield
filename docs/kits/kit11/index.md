@@ -1,39 +1,27 @@
 # 11-item AIoT Control Kit
 
-Use voice commands to move the servo, read two sensors and control eight RGB pixels.
+**Factory firmware is preinstalled:** voice, camera conversation and peripheral MCP control. Follow Steps 1–3 to start using your kit. Use Step 4 only if the firmware is missing, needs recovery/updating, or you want to inspect its source.
 
 ```{figure} ../../_static/approved/kit11/主图.png
-:alt: The 11-item kit: check these parts against your package.
+:alt: The 11-item package. Identify your parts before connecting power.
 :width: 760px
 :align: center
 
-The 11-item kit: check these parts against your package.
+The 11-item package. Identify your parts before connecting power.
 ```
 
-**In the box:** Everything in the 7-item kit, plus SG90 servo, DHT11 module, HC-SR04 and eight-pixel RGB strip.
+**In the box:** All-in-One Shield, ESP32-S3 CAM with GC0308, ST7789 display, INMP441 microphone, MAX98357A amplifier, speaker, USB-C data cable, SG90 servo, DHT11, HC-SR04 and eight-pixel WS2812 strip.
 
-The camera and mainboard count as one assembly. Module pigtails belong to their modules. The picture defines the kit contents; extra jumper wires, a separate regulated 5 V supply and level-conversion parts for external loads may be required. You do not need to buy the smaller kits separately.
-
-1. [Read the complete hardware manual](hardware.md).
-2. [Connect the four peripherals and activate](mcp.md).
-3. [Try the servo](servo.md).
-4. [Read temperature and humidity](environment.md).
-5. [Measure distance](distance.md).
-6. [Control the RGB strip](rgb.md).
-7. [Combine voice, vision and hardware](combined.md).
-
-[Install the matched firmware online](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11) after checking the hardware. The installer downloads and verifies the image for you. Read the [installation steps](../../guides/web-flash.md) before connecting.
+1. [Step 1 — Know the Shield and ESP32-S3 CAM](hardware.md).
+2. [Step 2 — Connect the hardware](connections.md).
+3. [Step 3 — Use and test the kit](functions.md).
+4. [Step 4 — Restore firmware and download source](firmware.md).
 
 ```{toctree}
 :maxdepth: 1
 
 hardware
-mcp
-servo
-environment
-distance
-rgb
-combined
+connections
+functions
+firmware
 ```
-
-[Complete source and firmware](../../downloads.md) · [Help with a problem](../../guides/troubleshooting.md)

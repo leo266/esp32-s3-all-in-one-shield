@@ -1,17 +1,69 @@
-# Connect and control all four AIoT peripherals
+# Step 2 — Connect your hardware
 
-This lesson uses the **AIoT11** firmware (`gotry-shield-aiot11` source variant), built specifically for the 11-item kit. It preserves the microphone, amplifier, camera and LCD wiring. All four extra peripherals have device-side MCP tools. You need extra hookup wires, an appropriate regulated 5 V supply and level-conversion parts in addition to the pictured kit.
+Disconnect USB, the DC adapter and external peripheral power before moving a module or wire. Work on a clean, nonconductive surface.
 
+## 2.1 Fit the mainboard onto the Shield
 
-```{figure} ../../_static/approved/kit11/11_GPIO_Sensor_Expansion.png
-:alt: Peripheral expansion reference. Use the unified pin allocation below rather than inferred artwork wire positions.
+1. Locate the mainboard sockets on the Shield.
+2. Match the mainboard 5V, 3V3 and GND labels with their corresponding sockets.
+3. Check both rows from the side for any one-pin offset.
+4. Press down evenly and keep the PCB antenna clear of metal. Leave the camera ribbon seated; do not pull it while powered.
+
+```{figure} ../../_static/annotated/hardware-connect.svg
+:alt: Locate CH343 USB-C, RESET, BOOT and the LCD2 / BL38 position.
 :width: 760px
 :align: center
 
-Peripheral expansion reference. Use the unified pin allocation below rather than inferred artwork wire positions.
+Locate CH343 USB-C, RESET, BOOT and the LCD2 / BL38 position.
 ```
 
-## 1. Use the unified pin allocation
+## 2.2 Connect the display to LCD2
+
+Use the connector row marked **LCD2**, whose backlight pin is **GPIO38**. Match each signal name instead of relying on wire color or reversing an eight-pin connector.
+
+| Display signal | Shield connection |
+|---|---|
+| GND | GND |
+| VCC | 3.3 V |
+| SCL / SCK | GPIO19, SPI clock |
+| SDA / MOSI | GPIO20, SPI data |
+| RST / RES | GPIO21 |
+| DC | GPIO47 |
+| CS | GPIO45 |
+| BL / BLK | **GPIO38, LCD2** |
+
+The labels SCL/SDA are SPI signals on this display. Remove the TF card because GPIO38/39/40 overlap with the display/audio projects. Do not use the mainboard's native USB port: GPIO19/20 are occupied by the LCD. Use CH343 USB-UART.
+
+```{figure} ../../_static/approved/kit11/08_Camera_LCD.png
+:alt: Check the LCD connection before applying power. The preview scene illustrates the camera display function.
+:width: 760px
+:align: center
+
+Check the LCD connection before applying power. The preview scene illustrates the camera display function.
+```
+
+## 2.3 Connect microphone, amplifier and speaker
+
+| Module | Signal | Connection |
+|---|---|---|
+| INMP441 | VDD / GND | 3.3 V / GND |
+| INMP441 | WS / SCK / SD | GPIO1 / GPIO2 / GPIO42 |
+| INMP441 | L/R | GND, left channel |
+| MAX98357A | VDD / GND | Dedicated Shield 3.3 V / GND |
+| MAX98357A | LRC / BCLK / DIN | GPIO41 / GPIO40 / GPIO39 |
+| Speaker | Two speaker leads | Amplifier speaker + and − |
+
+Check every label before inserting a module. Keep the microphone opening unobstructed and away from the speaker. Start with low volume. Neither speaker output connects to ESP32 ground or GPIO; the two outputs form a bridge.
+
+```{figure} ../../_static/annotated/audio-headers.svg
+:alt: Use the named microphone and amplifier headers. Keep the display on LCD2 / BL38.
+:width: 760px
+:align: center
+
+Use the named microphone and amplifier headers. Keep the display on LCD2 / BL38.
+```
+
+## 2.4 Wire the four peripherals using this pin table
 
 | Hardware | Signal | GPIO | Supply |
 |---|---|---|---|
@@ -33,7 +85,7 @@ GPIO48 drives the external strip and the mainboard's existing WS2812 input. The 
 
 GPIO43 normally transmits UART0 logs to the CH343. In this variant it becomes HC-SR04 TRIG. **The application UART console and bootloader logs are disabled**, preserving flashing through CH343 without continuously triggering the sensor. ROM download/boot traffic can still pulse TX0 before the application takes control. This is harmless to the sensor, but is not a distance measurement. Do not enable UART0 logging without re-planning TRIG. Do not attach a second output driver to TX0.
 
-## 2. Connect the DHT11
+## 2.5 Connect DHT11 at 3.3 V
 
 Disconnect all power. Read the module's **+ / OUT / −** or **VCC / DATA / GND** labels. Connect VCC to 3.3 V, DATA to GPIO3 and GND to GND. The three-pin carrier normally includes a DATA pull-up; verify it. If absent, add approximately 4.7–10 kΩ from DATA to 3.3 V. Do not pull DATA to 5 V.
 
@@ -49,7 +101,7 @@ Illustrated temperature/humidity and servo use. Use the pin table above for actu
 
 GPIO3 is a strapping-related pin. The DHT pull-up can affect the JTAG source selection, so this allocation is for the supplied application, not a promise of simultaneous external JTAG use. The firmware waits at startup, samples every three seconds, checks all 40 bits and the checksum, and reports errors instead of a fabricated value.
 
-## 3. Connect HC-SR04 with an ECHO divider
+## 2.6 Connect HC-SR04 through an ECHO divider
 
 Connect VCC to regulated 5 V, GND to common GND and TRIG to GPIO43. A classic HC-SR04 ECHO is a 5 V output and must not be connected directly to the ESP32 input.
 
@@ -67,60 +119,27 @@ This divider gives approximately 3.33 V from a 5 V ECHO. Place the lower resisto
 
 The firmware sends a 10 µs trigger, waits at most 35 ms in its sensor task and converts pulse duration to centimeters using a nominal 343 m/s sound speed. The accepted demonstration range is 2–400 cm; target shape, alignment and ambient temperature affect the result. A timeout or out-of-range result is an error, not 0 cm.
 
-## 4. Connect the SG90
+## 2.7 Supply the servo from external 5 V
 
 Connect the servo signal to GPIO14, power to the external 5 V supply and ground to the common ground. Do not power the servo from 3.3 V. The firmware uses a 50 Hz PWM command, mapping 0–180 degrees to 500–2500 µs and starting at 90 degrees. Mechanical clones differ; begin unloaded with 60°, 90° and 120°, and avoid forcing the end stops.
 
 The returned angle is the **last commanded angle**, not a measured shaft position. An obstructed servo can fail to reach it even when the tool call returns successfully.
 
-## 5. Connect the eight-LED strip
+## 2.8 Connect the strip DIN and external 5 V
 
 Connect strip 5V and GND to the external supply and DIN to GPIO48. A 74AHCT125 powered at 5 V is a suitable example of a 3.3 V → 5 V data buffer; use it if the strip does not reliably recognize the ESP32 signal. A small series data resistor near the buffer and suitable supply decoupling can improve wiring robustness.
 
 Exactly eight pixels are configured, in GRB wire order. The public tool arguments are RGB 0–255, scaled internally to a maximum of 64/255 per channel to reduce load. For example, asking for red 255 produces a limited red output of 64, not maximum electrical brightness. Do not infer a guaranteed supply current from this software limit. The strip starts off and keeps the last commanded color until another command or restart.
 
-## 6. Flash and activate
 
-Open [opendot Web Flasher — 11-item AIoT](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11), read its engineering-build notice and follow the [online installation steps](../../guides/web-flash.md). The site checks the firmware hash before installation. Reset when installation completes. The matching merged BIN and complete source are also in [Downloads](../../downloads.md). Do not use the older v2.5.3 peripheral-control image for this lesson; it lacks DHT11, HC-SR04 and external strip tools.
+## Final connection check and USB power
 
-Complete [XiaoZhi registration and binding](../../guides/xiaozhi.md), then test a greeting and [camera conversation](../../guides/vision.md). These are device-side tools carried through the existing XiaoZhi connection. You do not need to register a separate internet MCP endpoint or paste an external MCP access token for the supplied peripherals.
+1. Confirm there are no shifted headers, loose power leads or exposed connections touching metal.
+2. Connect the mainboard's **CH343 USB-C** socket to the computer using a data cable.
+3. For the initial board setup, use USB alone. The Shield DC input is 7–12 V; verify the actual adapter polarity before any later DC use. Do not assume USB/DC power isolation.
+4. For externally powered servo/strip activities, keep their regulated 5 V supply and ESP32 ground connected together as specified above.
+5. On Windows, note the newly appearing CH343 port under Device Manager → Ports (COM & LPT). A charge-only cable can supply power without creating a serial port.
 
-## 7. Try one tool at a time
+**The factory firmware is already installed. Continue with Step 3 to use it; do not reinstall firmware for a normal first start.**
 
-Start with the dedicated [servo](servo.md), [temperature/humidity](environment.md), [distance](distance.md) and [RGB](rgb.md) lessons. These are four demonstrations in the same AIoT11 image, so you do not reflash between them. Then try the [combined lesson](combined.md).
-
-| Ask the assistant | Device tool | Expected observation |
-|---|---|---|
-| “Move the servo to 60 degrees.” | self.servo.set_angle, angle 0–180 | Servo moves toward that position |
-| “What angle did you command?” | self.servo.get_angle | Last commanded number |
-| “Read the real room temperature and humidity.” | self.environment.read | Celsius, relative humidity %, age_ms, or explicit error |
-| “Measure the distance in centimeters.” | self.ultrasonic.read_distance | distance_cm and age_ms, or explicit error |
-| “Set all eight strip LEDs to red.” | self.strip.set_color | red=255, green=0, blue=0; eight red LEDs |
-| “Set strip pixel index 3 to blue.” | self.strip.set_pixel | The fourth LED changes; others keep their color |
-| “Turn the strip off.” | self.strip.off | Eight LEDs off |
-| “Look at the object in front of you.” | self.camera.take_photo | Capture and cloud visual response |
-
-Pixel numbering is **0–7**. Ask explicitly for a device sensor reading so that the agent does not answer from weather information or general knowledge. DHT11 samples older than six seconds and ultrasonic samples older than 1.5 seconds are rejected. A failed latest sample also produces an error even if an older successful value exists.
-
-If the model describes an action without calling the tool, update the role instruction to require device tools, check device association and reconnect so the server refreshes its tool list. A tool appearing in a list proves registration only; compare every command with actual hardware.
-
-## 8. Build the dedicated source
-
-In the complete AIoT source package, open an ESP-IDF 6.1 terminal and run:
-
-```powershell
-.\build.cmd
-.\flash.cmd COM9
-```
-
-The canonical variant command is:
-
-```text
-python scripts/build.py gotry-shield-aiot11 --name gotry-shield-aiot11 --language en-US --wake-word hiesp
-```
-
-The new board is in `main/boards/gotry-shield-aiot11/`. `config.h` owns the pin map; `aiot_peripherals.h/.cc` own sensor sampling and the new MCP tools; `sensor_decode.h` holds checksum/range/brightness logic. `compact_wifi_board_s3cam.cc` preserves camera, display and audio and retains the servo tools. The original board implementation remains available separately.
-
-## Acceptance and release scope
-
-This variant is supplied with its build record and decoder checks in [Validation](../../validation.md). A successful compiler run is not a physical acceptance test. Before customer shipment, check all four peripherals, voice and camera together with the exact wiring above, unplugged-sensor error cases, restart, and repeated sampling while the device speaks. Record the physical result for your production batch.
+**Continue:** [Step 3 — Use and test your kit](functions.md).

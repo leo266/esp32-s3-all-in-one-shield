@@ -2,7 +2,7 @@
 
 Open your package, choose its picture below and follow the lessons in order. Each kit has its own complete **All-in-One Shield and ESP32-S3 CAM GC0308 hardware manual**. Customer instructions are in English.
 
-Start with the hardware and assembly. Try the supplied application, use the online installer when you need to restore or change firmware, then follow the individual function lessons.
+Each kit has its own complete four-step path: **1. Hardware specifications → 2. Hardware connections → 3. Function tests → 4. Firmware restoration and source**. Kits 4, 7 and 11 ship with firmware already installed. Use Steps 1–3 first; Step 4 is for recovery or development.
 
 ::::{grid} 1 2 2 2
 :gutter: 4
@@ -57,7 +57,7 @@ Open the 11-item tutorial →
 | Cloud conversation and camera questions | — | — | Yes | Yes |
 | Servo, temperature/humidity, distance and RGB tools | — | — | — | Yes |
 
-[Open the opendot Web Flasher](https://leo266.github.io/opendot-web-flasher/) · [Online installation steps](guides/web-flash.md) · [Firmware and complete project downloads](downloads.md)
+Each kit includes its own online/offline flashing instructions and matched source downloads in Step 4. Select the package above and follow that tutorial in order.
 
 The live-preview and cloud-assistant programs are separate applications. Installing one replaces the other. In the assistant, a camera question takes a still image for analysis; the assistant screen does not continuously show the preview application.
 
@@ -73,15 +73,8 @@ kits/kit11/index
 
 ```{toctree}
 :maxdepth: 1
-:caption: Shared step-by-step guides
+:caption: Reference information
 
-guides/assembly
-guides/web-flash
-guides/xiaozhi
-guides/vision
-guides/flash
-guides/troubleshooting
-downloads
 validation
 references
 ```

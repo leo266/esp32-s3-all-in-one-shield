@@ -17,3 +17,5 @@ tools/diagnose_host_tests.py
 tools/revise_tutorials.py
 docs/_static/screenshots/web-flasher-*.jpg
 docs/_static/reference/xiaozhi/step-14.gif
+docs/_static/screenshots/device-manager.png
+docs/_static/reference/esp-tool/

@@ -6,9 +6,11 @@ Tutorial: https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/
 
 Online installer: https://leo266.github.io/opendot-web-flasher/ · source: https://github.com/leo266/opendot-web-flasher
 
-The illustrated edition follows hardware identification/assembly → online installation → practical demonstrations. Approved high-resolution kit PNGs are retained under `docs/_static/approved`. Original public-interface captures are under `screenshots`; arrow overlays are SVGs under `annotated`. Run `python tools/annotate_guides.py` to regenerate those overlays without altering the source PNGs. The eleven-item kit has separate servo, room-sensor, distance, RGB and combined-use lessons, all using the same firmware.
+Each kit has four complete, independent steps: **1. Shield and ESP32-S3 CAM specifications/manual → 2. Hardware connections → 3. Function tests → 4. Online/offline firmware restoration and source downloads**. Kits 4, 7 and 11 ship with firmware installed; customers use Steps 1–3 before considering recovery. No kit depends on a shared instruction page or another kit's steps. The 11-item function page repeats the full voice/vision setup and conversation cases, then covers servo, DHT11, ultrasonic, RGB strip and combined MCP use.
 
-XiaoZhi registration, local Wi-Fi, binding and role screenshots reuse the selected reference tutorial as requested, with source attribution. Real opendot web-flashing screenshots remain pending. See `docs/validation.md` for capture status and the separate physical acceptance scope of the engineering firmware. The Read the Docs GitHub incoming webhook is configured for automatic updates.
+Approved high-resolution kit PNGs are retained under `docs/_static/approved`. Original interface captures are under `docs/_static/screenshots`; editable arrow overlays are SVGs under `annotated`. Run `python tools/annotate_guides.py` to regenerate them without altering the source PNGs (Pillow and Arial/DejaVu Sans fonts required). Arrow routes avoid every text card, and cards are drawn above the arrow layer. New online selection/action and offline ESP32-S3 configuration captures show the actual tools. A successful physical write is not claimed by these setup screenshots.
+
+XiaoZhi registration, local Wi-Fi, binding and role screenshots reuse the selected reference tutorial as requested, with source attribution. See `docs/validation.md` for capture status and the separate physical acceptance scope of the engineering firmware. The Read the Docs GitHub incoming webhook is configured for automatic updates.
 
 ## Local build
 
@@ -18,7 +20,7 @@ python -m sphinx -b html -n -W --keep-going docs docs/_build/html
 python tools/check_html.py docs/_build/html
 ```
 
-Open `docs/_build/html/index.html`. Downloadable firmware and source are listed in `docs/downloads.md` with SHA-256 hashes.
+Open `docs/_build/html/index.html`. Every kit's `firmware.md` contains its own downloads and installation steps. Earlier shared URLs redirect to the entrance; earlier application URLs redirect to the appropriate kit's Step 3.
 
 ## Publish on Read the Docs
 
@@ -26,7 +28,7 @@ Open `docs/_build/html/index.html`. Downloadable firmware and source are listed 
 2. Add/import this public repository: https://github.com/leo266/esp32-s3-all-in-one-shield . Use the public HTTPS Git URL and branch `main`.
 3. Suggested project slug: `esp32-s3-all-in-one-shield`; set documentation language to English.
 4. Use the root `.readthedocs.yaml`; it points to `docs/conf.py` and installs pinned documentation requirements.
-5. Start the `latest` build. After success, open the actual public documentation URL from the dashboard and check all four cards and Downloads.
+5. Start the `latest` build. After success, open the public documentation URL and check all four cards, each kit's four steps, images and downloads.
 6. Enable/verify the GitHub webhook integration so subsequent pushes rebuild automatically. If the slug is already taken, use the slug assigned to your project; this repository does not assume that an uncreated RTD URL is live.
 
 All tutorial pages are part of one RTD project. Each kit has its own section and URL beneath that project. Firmware/source downloads are hosted by GitHub; the instructional content stays on RTD.

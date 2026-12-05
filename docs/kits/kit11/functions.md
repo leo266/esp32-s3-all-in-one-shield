@@ -1,14 +1,14 @@
 # Step 3 — Test the five 11-item kit projects
 
-**Project 5 integrated firmware is already installed when the 11-item kit ships.** Connect the Project 5 wiring from Step 2 and start at Project 5 below. To try Projects 1–4, follow that project's wiring, install its firmware from Step 4 and return to its Project section. Use Step 4 for Project 5 only if the factory program is missing or needs recovery.
+**Project 5 integrated firmware is already installed when the 11-item kit ships.** Complete the wiring in Step 2, follow {ref}`the Wi-Fi and activation steps below <kit11-wifi-setup>`, then go straight to {ref}`Project 5 to try all integrated functions <kit11-project5>`. You can skip Projects 1–4 for your first experience. Use Step 4 for Project 5 only if the factory program is missing or needs recovery.
 
 Use {ref}`Step 2 for the standard Project 5 factory wiring <kit11-peripheral-wiring>`. For Projects 1–4, follow the project-specific diagram immediately before its test; each project lists only the external modules to connect for that application.
+
+(kit11-wifi-setup)=
 
 ## 3.1 Connect Wi-Fi and activate the factory Project 5 application
 
 The integrated Project 5 assistant is preinstalled. Complete the following account, network and binding actions inside this kit tutorial. Projects 1–4 use the same XiaoZhi account and Wi-Fi steps after you install the selected project. If the factory application does not start after checking Step 2 wiring and power, go to [Step 4](firmware.md), restore Project 5 and return here.
-
-The platform pictures below reuse the existing illustrated steps in the [setup tutorial selected by the product owner](https://lafvin-desktop-ai-gimbal-robot.readthedocs.io/en/latest/ConfigureXiaozhi.html). They show the common XiaoZhi backend. Follow this kit's hardware instructions and use your own account, current codes and hotspot name. Platform labels and appearance may change.
 
 ### 3.1.1 Open XiaoZhi Console
 
@@ -223,6 +223,94 @@ The following cases show how to test conversation, camera questions and the avai
 
 These are reference captures reused at the product owner's request, rather than evidence of a newly activated local device. Original image URLs are recorded with the project assets. Wi-Fi entry behavior follows this board's code and the [official binding guide](https://docs.xiaozhi.me/en/getting-started/wifi-and-binding.html).
 
+(kit11-project5)=
+
+(project-5-test-the-integrated-factory-firmware)=
+
+## Project 5 — Quick start: test all integrated functions
+
+> **Factory firmware:** the 11-item kit ships with the Project 5 integrated firmware already installed. If the screen and voice assistant start normally, keep this factory application and continue the tests below. You can skip Projects 1–4 and Step 4. Use Step 4 only when the program is missing, needs recovery or you deliberately want to install another project.
+
+**External Project 5 wiring: RGB strip + servo + DHT11.** This is the standard connection set shown in Step 2. The GC0308 camera, LCD, microphone and speaker are fitted base hardware; their connectors stay unchanged. Do not connect the ultrasonic module to the factory GPIO48 RGB configuration.
+
+```{figure} ../../_static/diagrams/kit11-project5-wiring.png
+:alt: Project 5 factory wiring: RGB strip DIN48, servo signal14 and DHT11 DATA3. All peripheral power is 3V3 and grounds connect to G.
+:width: 1000px
+:align: center
+
+Project 5 factory setup — strip DIN48, servo14 and DHT11 DATA3, with the camera/audio/display base wiring in place.
+```
+
+Confirm **strip DIN → S48**, **servo signal → S14**, and **DHT11 DATA → S3**. Connect the supplied peripheral power leads to Shield **3V3** and all peripheral grounds to **G**. The display stays on LCD2/BL38; microphone, amplifier and speaker wiring stay as documented in Step 2.
+
+### Test RGB, servo and room temperature/humidity
+
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
+:alt: Example integrated Project 5 dialogue using room temperature, humidity and the servo.
+:width: 760px
+:align: center
+
+Project 5 example: read the room sensor and move the unloaded servo.
+```
+
+1. Power on and wait for XiaoZhi to reach standby. Allow a few seconds for the first DHT11 sample.
+2. Ask “Read the real device's DHT11 temperature and humidity.” Confirm the response describes nearby room conditions and units.
+3. Ask “Move the servo to 60 degrees,” then 90 degrees and 120 degrees. Observe the unloaded horn and return it to 90 degrees.
+4. Ask “Set all eight strip LEDs to green,” then try a single pixel and switch the strip off.
+5. Combine the devices: “Read the physical temperature and humidity sensor, set the strip blue, and move the servo to 90 degrees.” Verify the sensor reading, pixels and horn separately.
+
+Project 5 provides `self.environment.read`, `self.servo.set_angle` / `self.servo.get_angle`, and the `self.strip.*` tools. DHT11 samples are checked against the frame checksum; a disconnected sensor should produce an unavailable/error result instead of a made-up measurement. A commanded servo angle does not measure the shaft. End with the strip off and remove power before rewiring.
+
+### Test a weather conversation
+
+```{figure} ../../_static/approved/kit11/xiaozhi_AI天气对话_英文应用场景_v1.png
+:alt: XiaoZhi weather conversation example. Online weather information is separate from the local DHT11 measurement.
+:width: 760px
+:align: center
+
+Weather conversation example. Artwork values are examples, not a local sensor capture.
+```
+
+1. Wake XiaoZhi with **Hi ESP** or short-press BOOT from standby.
+2. Ask “Can you check today's weather for [your city]?”
+3. Ask it to state clearly when a live weather lookup is unavailable.
+4. Separately ask “What are the real temperature and humidity readings from this device's DHT11?”
+
+Compare any claimed current forecast with a current weather source. A plausible forecast is not proof that a live lookup occurred. The DHT11 reports the conditions around the sensor; it does not measure outdoor weather.
+
+### Test camera-based conversation on the factory application
+
+The factory Project 5 also includes camera conversation. Keep the GC0308 cable seated and wait for XiaoZhi to reach standby.
+
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI识别车辆与舵机开门_英文应用场景_v2_去标志.png
+:alt: Project 5 camera dialogue example. Ask for a new image and check the answer yourself.
+:width: 760px
+:align: center
+
+Project 5 camera example. Request a fresh capture and check its description against the scene.
+```
+
+1. Put a recognizable object in even light in front of the camera.
+2. Say “Hi ESP. Take a new photo with your camera and describe the object in front of you.”
+3. Compare the answer with the object's actual color and shape.
+4. Replace the object and explicitly ask for a **new photo**. Check that the answer describes the new scene.
+5. Ask “Move the servo to 90 degrees” and check the unloaded horn's movement.
+
+If the assistant cannot see, check that your selected XiaoZhi model/service supports images and that the role permits camera tool use. Each camera question captures a still image for the configured vision service. Point the camera only at a scene you intend to send to that service, and check its description yourself.
+
+### Try ordinary and multilingual conversation
+
+Use the same microphone and speaker to ask general questions or practice a language. This standard XiaoZhi conversation works alongside the Project 5 MCP tools. The illustration is a dialogue example; its text is not a measurement from this particular kit.
+
+```{figure} ../../_static/approved/kit11/xiaozhi_AI多语言对话_英文应用场景_v1.png
+:alt: Example general multilingual XiaoZhi conversation on the integrated factory firmware.
+:width: 760px
+:align: center
+
+Example multilingual dialogue on Project 5.
+```
+
+**Optional learning projects:** Projects 1–4 below test individual peripherals and camera/servo functions. You can skip them when using the factory Project 5 application. Each project includes its own wiring and firmware selection. We provide the source code in [Step 4](firmware.md) so you can study the implementation and adapt it for your own projects.
 
 (kit11-project1)=
 
@@ -355,83 +443,6 @@ The firmware should call `self.ultrasonic.read_distance`. It uses a nominal 343 
 :align: center
 
 Example ultrasonic conversation. The numbers in the artwork are illustrative; use your own measured target distance.
-```
-
-(kit11-project5)=
-
-## Project 5 — Test the integrated factory firmware
-
-> **Factory firmware:** the 11-item kit ships with the Project 5 integrated firmware already installed. If the screen and voice assistant start normally, keep this factory application and continue the tests below. You can skip Projects 1–4 and Step 4. Use Step 4 only when the program is missing, needs recovery or you deliberately want to install another project.
-
-**External Project 5 wiring: RGB strip + servo + DHT11.** This is the standard connection set shown in Step 2. The GC0308 camera, LCD, microphone and speaker are fitted base hardware; their connectors stay unchanged. Do not connect the ultrasonic module to the factory GPIO48 RGB configuration.
-
-```{figure} ../../_static/diagrams/kit11-wiring-rgb.png
-:alt: Project 5 factory wiring: RGB strip DIN48, servo signal14 and DHT11 DATA3. All peripheral power is 3V3 and grounds connect to G.
-:width: 1000px
-:align: center
-
-Project 5 factory setup — strip DIN48, servo14 and DHT11 DATA3, with the camera/audio/display base wiring in place.
-```
-
-Confirm **strip DIN → S48**, **servo signal → S14**, and **DHT11 DATA → S3**. Connect the supplied peripheral power leads to Shield **3V3** and all peripheral grounds to **G**. The display stays on LCD2/BL38; microphone, amplifier and speaker wiring stay as documented in Step 2.
-
-### Test RGB, servo and room temperature/humidity
-
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
-:alt: Example integrated Project 5 dialogue using room temperature, humidity and the servo.
-:width: 760px
-:align: center
-
-Project 5 example: read the room sensor and move the unloaded servo.
-```
-
-1. Power on and wait for XiaoZhi to reach standby. Allow a few seconds for the first DHT11 sample.
-2. Ask “Read the real device's DHT11 temperature and humidity.” Confirm the response describes nearby room conditions and units.
-3. Ask “Move the servo to 60 degrees,” then 90 degrees and 120 degrees. Observe the unloaded horn and return it to 90 degrees.
-4. Ask “Set all eight strip LEDs to green,” then try a single pixel and switch the strip off.
-5. Combine the devices: “Read the physical temperature and humidity sensor, set the strip blue, and move the servo to 90 degrees.” Verify the sensor reading, pixels and horn separately.
-
-Project 5 provides `self.environment.read`, `self.servo.set_angle` / `self.servo.get_angle`, and the `self.strip.*` tools. DHT11 samples are checked against the frame checksum; a disconnected sensor should produce an unavailable/error result instead of a made-up measurement. A commanded servo angle does not measure the shaft. End with the strip off and remove power before rewiring.
-
-### Test a weather conversation
-
-```{figure} ../../_static/approved/kit11/xiaozhi_AI天气对话_英文应用场景_v1.png
-:alt: XiaoZhi weather conversation example. Online weather information is separate from the local DHT11 measurement.
-:width: 760px
-:align: center
-
-Weather conversation example. Artwork values are examples, not a local sensor capture.
-```
-
-1. Wake XiaoZhi with **Hi ESP** or short-press BOOT from standby.
-2. Ask “Can you check today's weather for [your city]?”
-3. Ask it to state clearly when a live weather lookup is unavailable.
-4. Separately ask “What are the real temperature and humidity readings from this device's DHT11?”
-
-Compare any claimed current forecast with a current weather source. A plausible forecast is not proof that a live lookup occurred. The DHT11 reports the conditions around the sensor; it does not measure outdoor weather.
-
-### Test camera-based conversation on the factory application
-
-The factory Project 5 also includes camera conversation. Keep the GC0308 cable seated and use the same still-image steps from {ref}`Project 3 <kit11-project3>`. A camera tool call captures a new image for the configured XiaoZhi vision service; it does not continuously stream the offline camera-preview application.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI识别车辆与舵机开门_英文应用场景_v2_去标志.png
-:alt: Project 5 camera dialogue example. Ask for a new image and check the answer yourself.
-:width: 760px
-:align: center
-
-Project 5 camera example. Request a fresh capture and check its description against the scene.
-```
-
-### Try ordinary and multilingual conversation
-
-Use the same microphone and speaker to ask general questions or practice a language. This standard XiaoZhi conversation works alongside the Project 5 MCP tools. The illustration is a dialogue example; its text is not a measurement from this particular kit.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_AI多语言对话_英文应用场景_v1.png
-:alt: Example general multilingual XiaoZhi conversation on the integrated factory firmware.
-:width: 760px
-:align: center
-
-Example multilingual dialogue on Project 5.
 ```
 
 **Continue:** [Step 4 — online/offline flashing and source downloads](firmware.md).

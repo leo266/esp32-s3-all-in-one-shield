@@ -66,7 +66,23 @@ Use the named microphone and amplifier headers. Keep the display on LCD2 / BL38.
 (kit11-peripheral-wiring)=
 ## 2.4 Connect the Project 5 factory peripherals
 
-The 11-item kit is shipped with **Project 5 integrated firmware installed**. Step 2 shows its standard external wiring: **RGB strip, SG90 servo and DHT11**. Keep the camera ribbon, display, microphone, amplifier and speaker fitted as shown above. Project-specific wiring for Projects 1–4 is shown beside each test in [Step 3](functions.md).
+The 11-item kit is shipped with **Project 5 integrated firmware installed**. Connect the **RGB strip, SG90 servo and DHT11** as shown in the complete wiring diagram below. Keep the camera ribbon, display, microphone, amplifier and speaker fitted as shown in Sections 2.1–2.3.
+
+```{figure} ../../_static/diagrams/kit11-project5-wiring.png
+:alt: Complete Project 5 factory wiring: DHT11 DATA to GPIO3, SG90 servo signal to GPIO14 and RGB strip DIN to GPIO48. All three modules use Shield 3V3 and GND. The camera, display, microphone, amplifier and speaker remain fitted.
+:width: 1000px
+:align: center
+
+Complete Project 5 factory wiring, including module pinouts and individual signal, 3V3 and ground connections.
+```
+
+{download}`Open the full-resolution Project 5 wiring diagram <../../_static/diagrams/kit11-project5-wiring.png>`.
+
+```{tip}
+**Try all factory functions first.** After completing all the connections in Step 2, go straight to {ref}`3.1 — Connect Wi-Fi and activate the factory Project 5 application <kit11-wifi-setup>`, then follow {ref}`Project 5 — Quick start: test all integrated functions <kit11-project5>`.
+
+You can **skip Projects 1–4** for this first experience. Projects 1–4 are optional standalone tests for individual peripherals and camera/servo functions. We provide their source code so you can learn how each function works and modify it for your own projects; see [Step 4 — firmware and source downloads](firmware.md).
+```
 
 | Project 5 module | Shield signal | Power | Ground |
 |---|---:|---:|---:|
@@ -92,17 +108,7 @@ Find the blue signal pins for DHT11 DATA3, servo14 and strip DIN48. GPIO0 stays 
 
 ### Connect all Project 5 peripherals
 
-Power off before moving any jumper. Follow the wire-by-wire illustration first, then check each module's labeled signal and power input.
-
-```{figure} ../../_static/diagrams/kit11-wiring-rgb.png
-:alt: Project 5 factory wiring: strip DIN48, servo signal14 and DHT11 DATA3. Every peripheral uses 3V3 and G.
-:width: 1000px
-:align: center
-
-Project 5 factory wiring — RGB strip, SG90 servo and DHT11.
-```
-
-{download}`Open the complete Project 5 wiring diagram as a scalable SVG <../../_static/diagrams/kit11-wiring-rgb.svg>`.
+Power off before moving any jumper. Follow the complete diagram at the start of Section 2.4, then check each module's labeled signal and power input against the individual diagrams below.
 
 #### 1. Connect the RGB strip
 
@@ -150,6 +156,6 @@ The external modules above do not change the LCD or audio connections from Secti
 2. Check that each peripheral power line is on **3V3**, every ground is on **G**, and no bare conductor can touch a neighboring pin.
 3. Keep the camera ribbon seated and make sure the antenna is clear of metal.
 4. Connect a USB data cable to the mainboard's **CH343 USB-C** port. Leave BOOT released and press RESET if the application does not start.
-5. Continue with the integrated factory functions in {ref}`Project 5, Step 3 <kit11-project5>`.
+5. Go to {ref}`3.1 — Connect Wi-Fi and activate the factory Project 5 application <kit11-wifi-setup>`, then test all integrated functions in {ref}`Project 5 <kit11-project5>`. You can skip the optional standalone Projects 1–4.
 
 The Shield DC jack remains a separate 7–12 V input and is not used for this USB-powered first-use setup. If you later select Projects 1–4, follow only that project's external connection diagram in Step 3 before installing its firmware in Step 4.

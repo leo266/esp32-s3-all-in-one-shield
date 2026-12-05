@@ -1,4 +1,4 @@
-param([ValidateSet('rgb','ultrasonic')][string]$Variant = 'rgb')
+param([ValidateSet('project1','project2','project3','project4','project5')][string]$Variant = 'project5')
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'tools\idf_common.ps1')
 $idf = Get-DeliveryIdf

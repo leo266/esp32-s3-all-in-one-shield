@@ -1,12 +1,19 @@
 if BOARD_TYPE_GOTRY_SHIELD_AIOT11
 choice AIOT11_PERIPHERAL_PROFILE
     prompt "opendot 11-item peripheral firmware"
-    default AIOT11_PROFILE_RGB
+    default AIOT11_PROFILE_PROJECT5
     help
-        GPIO48 has one owner per firmware. BOOT GPIO0 is retained for chat.
-    config AIOT11_PROFILE_RGB
-        bool "RGB48 + servo14 + DHT11 DATA3"
-    config AIOT11_PROFILE_ULTRASONIC
-        bool "Ultrasonic TRIG48/ECHO46 + servo14 + DHT11 DATA3"
+        Select one customer project. GPIO48 belongs to RGB DIN or ultrasonic TRIG
+        in separate applications. BOOT GPIO0 is retained for click-to-talk.
+    config AIOT11_PROFILE_PROJECT1
+        bool "Project 1: RGB strip only (DIN48)"
+    config AIOT11_PROFILE_PROJECT2
+        bool "Project 2: servo only (GPIO14)"
+    config AIOT11_PROFILE_PROJECT3
+        bool "Project 3: camera conversation + servo (GPIO14)"
+    config AIOT11_PROFILE_PROJECT4
+        bool "Project 4: ultrasonic only (TRIG48 / ECHO46)"
+    config AIOT11_PROFILE_PROJECT5
+        bool "Project 5: integrated factory application (camera, RGB, servo, DHT11)"
 endchoice
 endif

@@ -64,150 +64,92 @@ Use the named microphone and amplifier headers. Keep the display on LCD2 / BL38.
 ```
 
 (kit11-peripheral-wiring)=
-## 2.4 Choose the wiring for your firmware
+## 2.4 Connect the Project 5 factory peripherals
 
-The kit uses **two alternative peripheral firmwares**. Both retain voice conversation, camera questions, **BOOT click-to-talk**, the servo and DHT11. GPIO48 connects to **one** selected device:
+The 11-item kit is shipped with **Project 5 integrated firmware installed**. Step 2 shows its standard external wiring: **RGB strip, SG90 servo and DHT11**. Keep the camera ribbon, display, microphone, amplifier and speaker fitted as shown above. Project-specific wiring for Projects 1–4 is shown beside each test in [Step 3](functions.md).
 
-| Firmware | Servo signal | DHT11 DATA | GPIO48 connection | ECHO |
-|---|---|---|---|---|
-| **RGB** | 14 | 3 | RGB strip **DIN** | Ultrasonic module disconnected |
-| **Ultrasonic** | 14 | 3 | Ultrasonic **TRIG** | GPIO46, direct |
+| Project 5 module | Shield signal | Power | Ground |
+|---|---:|---:|---:|
+| Eight-pixel RGB strip DIN | **GPIO48** | 3V3 | G |
+| SG90 servo signal | **GPIO14** | 3V3 | G |
+| DHT11 DATA / OUT | **GPIO3** | 3V3 | G |
 
-**All peripheral power terminals connect to Shield 3V3; all peripheral ground terminals connect to Shield G.** This setup uses the supplied strip and servo and the supplied **3.3–5 V-compatible ultrasonic module at 3.3 V**. No external 5 V rail, ECHO divider or strip-data buffer is used in these connections. A replacement module must support the same supply and signal levels.
+All three peripheral power terminals use Shield **3V3**, and grounds connect to **G**. GPIO48 is assigned to the strip in the factory firmware.
 
-Do not connect the strip DIN and ultrasonic TRIG to GPIO48 together. **Leave GPIO0 free:** it belongs to the BOOT listening button. The display and audio interfaces from Sections 2.2–2.3 remain connected.
+### Locate GPIO3, GPIO14 and GPIO48
 
-### Find the physical signal and power pins
-
-Orient the Shield with LCD1/LCD2 at the top and the DC socket at the bottom. In the **left** bank, columns run **G / 3V3 / S** from left to right. In the **right** bank, they run **S / 3V3 / G**. Blue is the numbered signal, red is 3.3 V, and black is ground. Read the printed labels before inserting a wire.
+Orient the Shield with LCD1/LCD2 at the top and the DC socket at the bottom. In the **left** bank, columns run **G / 3V3 / S** from left to right. In the **right** bank, columns run **S / 3V3 / G**. Blue identifies the numbered signal, red is 3.3 V, and black is ground. Read the printed row and pin labels before inserting jumpers.
 
 ```{figure} ../../_static/diagrams/kit11-gpio-locations.png
-:alt: Find GPIO3, GPIO14, GPIO46 and GPIO48 by the printed row and blue S pin. GPIO0 stays free for BOOT.
+:alt: Find GPIO3, GPIO14 and GPIO48 by the printed row and signal pin. GPIO0 remains free for the BOOT listening button.
 :width: 1000px
 :align: center
 
-Find GPIO3, GPIO14, GPIO46 and GPIO48 by the printed row and blue S pin. GPIO0 stays free for BOOT.
+Find the blue signal pins for DHT11 DATA3, servo14 and strip DIN48. GPIO0 stays free for BOOT.
 ```
 
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-gpio-locations.svg>`.
+{download}`Open this pin-location diagram as a scalable SVG <../../_static/diagrams/kit11-gpio-locations.svg>`.
 
-### RGB firmware connection map
+### Connect all Project 5 peripherals
 
-Disconnect the ultrasonic module. Use the RGB image in Step 4 when restoring this configuration.
+Power off before moving any jumper. Follow the wire-by-wire illustration first, then check each module's labeled signal and power input.
 
 ```{figure} ../../_static/diagrams/kit11-wiring-rgb.png
-:alt: RGB firmware: servo14, DHT11 DATA3 and strip DIN48. Every module uses Shield 3V3 and G.
+:alt: Project 5 factory wiring: strip DIN48, servo signal14 and DHT11 DATA3. Every peripheral uses 3V3 and G.
 :width: 1000px
 :align: center
 
-RGB firmware: servo14, DHT11 DATA3 and strip DIN48. Every module uses Shield 3V3 and G.
+Project 5 factory wiring — RGB strip, SG90 servo and DHT11.
 ```
 
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wiring-rgb.svg>`.
+{download}`Open the complete Project 5 wiring diagram as a scalable SVG <../../_static/diagrams/kit11-wiring-rgb.svg>`.
 
-### Ultrasonic firmware connection map
-
-Disconnect the RGB strip. Use the ultrasonic image in Step 4 when restoring this configuration.
-
-```{figure} ../../_static/diagrams/kit11-wiring-ultrasonic.png
-:alt: Ultrasonic firmware: servo14, DHT11 DATA3, TRIG48 and ECHO46. Every module uses Shield 3V3 and G.
-:width: 1000px
-:align: center
-
-Ultrasonic firmware: servo14, DHT11 DATA3, TRIG48 and ECHO46. Every module uses Shield 3V3 and G.
-```
-
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wiring-ultrasonic.svg>`.
-
-## 2.5 Connect DHT11 for either firmware
-
-```{figure} ../../_static/diagrams/kit11-wire-dht11.png
-:alt: DHT11: DATA to the blue S pin in left row 3, VCC to 3V3, and GND to G.
-:width: 1000px
-:align: center
-
-DHT11: DATA to the blue S pin in left row 3, VCC to 3V3, and GND to G.
-```
-
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wire-dht11.svg>`.
-
-1. With power off, find **row 3** in the left GPIO bank.
-2. Connect blue **S3 → DATA / OUT**, red **3V3 → VCC / +**, and black **G → GND / −**.
-3. Match the module's terminal names using individual jumpers. Do not assume its three-pin order matches the Shield row.
-4. The supplied carrier has a DATA pull-up. If using a replacement without one, add 4.7–10 kΩ from DATA to 3.3 V.
-
-The firmware waits for sensor startup, samples about every three seconds and checks the complete 40-bit frame and checksum. An unsuccessful read is reported as unavailable; wait three seconds and retry. GPIO3 also has a strapping-related JTAG role; this pin plan is for the supplied application.
-
-## 2.6 Connect the servo for either firmware
-
-```{figure} ../../_static/diagrams/kit11-wire-servo.png
-:alt: Servo: signal to S14, power to Shield 3V3, and ground to Shield G. Begin unloaded.
-:width: 1000px
-:align: center
-
-Servo: signal to S14, power to Shield 3V3, and ground to Shield G. Begin unloaded.
-```
-
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wire-servo.svg>`.
-
-1. Separate the servo's three leads with individual jumper extensions.
-2. Connect **signal → blue S14**, **power / V+ → red 3V3**, and **GND → black G**.
-3. Typical leads are orange/yellow for signal, red for power and brown/black for ground; verify the supplied part.
-4. Keep the horn unloaded and free to move. Start with 60°, 90° and 120° before fitting a mechanism.
-
-The supplied unit was checked at 3.3 V with no mechanical load. This does not establish its torque under load or the operating voltage of a replacement servo. The 50 Hz PWM command maps 0–180° to 500–2500 µs and starts at 90°. The returned angle is the last **commanded** angle; the board does not measure the shaft position.
-
-## 2.7 Connect the strip for RGB firmware
+#### 1. Connect the RGB strip
 
 ```{figure} ../../_static/diagrams/kit11-wire-rgb.png
-:alt: RGB profile only: strip DIN to S48, power to 3V3 and ground to G. Disconnect the ultrasonic module.
-:width: 1000px
+:alt: RGB strip only: connect DIN to S48, power to 3V3 and ground to G.
+:width: 900px
 :align: center
 
-RGB profile only: strip DIN to S48, power to 3V3 and ground to G. Disconnect the ultrasonic module.
+RGB strip: connect the input marked DIN to the Shield signal pin.
 ```
 
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wire-rgb.svg>`.
+Connect strip **DIN → S48**, **power → 3V3**, and **GND → G**. Use the strip input marked DIN; do not connect DOUT as the input. The supplied strip has eight addressable pixels.
 
-1. Disconnect power and remove the ultrasonic module's jumper connections.
-2. Find the strip input marked **DIN**. Do not use DOUT.
-3. Connect **DIN → blue S48** in the right GPIO bank.
-4. Connect strip **power → red 3V3**, and **GND → black G**.
-5. Check that only the strip DIN uses S48, then restore USB power.
+#### 2. Connect the SG90 servo
 
-The firmware controls eight pixels, indices 0–7, in GRB wire order. RGB arguments 0–255 are scaled to a maximum 64/255 per channel. The onboard RGB shares GPIO48 and mirrors external pixel 0. Automatic status-LED driving is disabled so it cannot compete with strip control; use the display for conversation state.
-
-## 2.8 Connect the sensor for ultrasonic firmware
-
-```{figure} ../../_static/diagrams/kit11-wire-ultrasonic.png
-:alt: Ultrasonic profile only: TRIG to S48, ECHO directly to S46, VCC to 3V3 and GND to G.
-:width: 1000px
+```{figure} ../../_static/diagrams/kit11-wire-servo.png
+:alt: Servo: connect signal to S14, power to 3V3 and ground to G.
+:width: 900px
 :align: center
 
-Ultrasonic profile only: TRIG to S48, ECHO directly to S46, VCC to 3V3 and GND to G.
+SG90 servo: connect the signal, 3V3 and ground leads to their labeled pins.
 ```
 
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wire-ultrasonic.svg>`.
+Connect servo **signal → S14**, **V+ → 3V3**, and **GND → G**. Verify lead labels or the supplied cable pinout rather than assuming wire colors. Leave the horn unloaded for the first test.
 
-1. Disconnect power and remove the RGB strip's jumper connections.
-2. Confirm that this is the supplied **3.3–5 V-compatible** ultrasonic module.
-3. Connect **TRIG → blue S48** on the right GPIO bank.
-4. Connect **ECHO → blue S46** on the left GPIO bank, directly, without a divider in this 3.3 V setup.
-5. Connect **VCC → red 3V3** and **GND → black G**.
-6. Keep GPIO0 unconnected so BOOT remains available for listening and download entry.
+#### 3. Connect the DHT11
 
-The sensor task generates a 30 µs trigger pulse and waits at most 50 ms for ECHO. It converts the pulse using a nominal 343 m/s sound speed and accepts 2–400 cm. A timeout, an out-of-range pulse or an old sample returns an error, rather than a fabricated 0 cm. Use a broad, flat target facing both transducers for the first test.
+```{figure} ../../_static/diagrams/kit11-wire-dht11.png
+:alt: DHT11: connect DATA to S3, VCC to 3V3 and GND to G.
+:width: 900px
+:align: center
 
-## 2.9 Apply USB power and start the factory application
+DHT11: connect DATA3, 3V3 power and common ground.
+```
 
-1. Confirm that the connected GPIO48 device matches the installed firmware.
-2. Check every module's signal, 3V3 and G connection and remove loose/exposed jumpers.
-3. Connect a data cable to the mainboard's **CH343 USB-C** port. Leave the TF card removed.
-4. Release BOOT and press RESET if the application does not start automatically.
-5. On Windows, note the CH343 COM port in Device Manager. The number varies between computers.
+Connect **DATA / OUT → S3**, **VCC → 3V3**, and **GND → G**. Match the sensor carrier's terminal labels with individual jumper wires; the order may differ between carriers. The supplied carrier has a data pull-up. If a replacement carrier lacks one, add **4.7–10 kΩ** between DATA and 3.3 V. Never pull this ESP32 signal up to 5 V.
 
-The Shield DC jack remains a separate approved 7–12 V input. It is not used for these USB-powered first-use tests. The LCD stays at SCL19, SDA20, RST21, DC47, CS45 and BL38; microphone WS1/SCK2/SD42 and amplifier LRC41/BCLK40/DIN39 also stay unchanged.
+### Check the fixed display and audio wiring
 
-**Factory firmware is preinstalled. Continue with Step 3.** If it is missing or you want to switch between RGB and ultrasonic use, follow [Step 4](firmware.md), then return to the matching tests.
+The external modules above do not change the LCD or audio connections from Sections 2.2–2.3. The LCD remains on LCD2/BL38: SCL19, SDA/MOSI20, RST21, DC47 and CS45. The INMP441 microphone remains WS1/SCK2/SD42; the amplifier remains LRC41/BCLK40/DIN39. Remove the TF card and use the CH343 USB-C connector because display signals occupy GPIO19/20.
 
-**Continue:** [Step 3 — Use and test your kit](functions.md).
+### Power on the factory setup
+
+1. Confirm **DIN48**, **servo signal14** and **DHT11 DATA3** are connected to the intended blue signal pins.
+2. Check that each peripheral power line is on **3V3**, every ground is on **G**, and no bare conductor can touch a neighboring pin.
+3. Keep the camera ribbon seated and make sure the antenna is clear of metal.
+4. Connect a USB data cable to the mainboard's **CH343 USB-C** port. Leave BOOT released and press RESET if the application does not start.
+5. Continue with the integrated factory functions in {ref}`Project 5, Step 3 <kit11-project5>`.
+
+The Shield DC jack remains a separate 7–12 V input and is not used for this USB-powered first-use setup. If you later select Projects 1–4, follow only that project's external connection diagram in Step 3 before installing its firmware in Step 4.

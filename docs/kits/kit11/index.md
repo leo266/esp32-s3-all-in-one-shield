@@ -10,7 +10,7 @@
 The 11-item package. Identify your parts before connecting power.
 ```
 
-**Two peripheral applications:** RGB firmware uses RGB48 + servo14 + DHT11 DATA3; ultrasonic firmware uses TRIG48/ECHO46 + servo14 + DHT11 DATA3. Both keep BOOT listening, voice and camera conversation. Follow the matching wiring and tests; switch images in Step 4 to use the other GPIO48 device.
+**Five projects:** Project 1 tests the RGB strip; Project 2 tests the servo; Project 3 tests camera conversation with the servo; Project 4 tests the ultrasonic sensor; Project 5 combines the RGB strip, servo, DHT11, camera and regular XiaoZhi conversation. The kit ships with **Project 5 integrated firmware already installed**, so most customers can start at {ref}`Project 5 in Step 3 <kit11-project5>`. Step 2 shows Project 5 wiring; each other project's own wiring appears beside its test in Step 3.
 
 **In the box:** All-in-One Shield, ESP32-S3 CAM with GC0308, ST7789 display, INMP441 microphone, MAX98357A amplifier, speaker, USB-C data cable, SG90 servo, DHT11, HC-SR04 and eight-pixel WS2812 strip.
 

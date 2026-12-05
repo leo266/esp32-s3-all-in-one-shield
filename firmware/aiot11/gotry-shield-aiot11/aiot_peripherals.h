@@ -137,21 +137,27 @@ class AiotPeripherals {
         portEXIT_CRITICAL(&mux_);
     }
 #endif
+#if AIOT_HAS_DHT || AIOT_HAS_ULTRASONIC
     static void Worker(void* arg) {
         auto* self = static_cast<AiotPeripherals*>(arg);
         vTaskDelay(pdMS_TO_TICKS(2000));  // sensor power-up interval
+#if AIOT_HAS_DHT
         int64_t last_dht = 0;
+#endif
         for (;;) {
+#if AIOT_HAS_DHT
             if (esp_timer_get_time() - last_dht >= 3000000) {
                 self->ReadDht();
                 last_dht = esp_timer_get_time();
             }
+#endif
 #if AIOT_HAS_ULTRASONIC
             self->ReadEcho();
 #endif
             vTaskDelay(pdMS_TO_TICKS(250));
         }
     }
+#endif
     Sample Snapshot() {
         portENTER_CRITICAL(&mux_);
         auto s = sample_;
@@ -189,11 +195,22 @@ class AiotPeripherals {
 
 public:
     std::string DiagnosticSnapshot() {
+#if AIOT_HAS_DHT || AIOT_HAS_ULTRASONIC
         const auto s = Snapshot();
         const auto now = esp_timer_get_time();
+#endif
+#if AIOT_HAS_DHT
         const bool dht_valid = s.dht_ok && s.dht_at && now - s.dht_at <= 6000000;
+#endif
+#if AIOT_HAS_ULTRASONIC
         const bool echo_valid = s.echo_ok && s.echo_at && now - s.echo_at <= 1500000;
-        char dht[256], echo[512], result[900];
+#endif
+        char dht[256];
+#if AIOT_HAS_ULTRASONIC
+        char echo[512];
+#endif
+        char result[900];
+#if AIOT_HAS_DHT
         if (dht_valid)
             snprintf(dht, sizeof(dht),
                      "{\"ok\":true,\"temperature_c\":%.1f,\"humidity_percent\":%.1f,\"age_ms\":%"
@@ -205,6 +222,10 @@ public:
                      "{\"ok\":false,\"temperature_c\":null,\"humidity_percent\":null,\"edges\":%d,"
                      "\"pass\":%u,\"fail\":%u}",
                      s.dht_edges, s.dht_pass, s.dht_fail);
+#else
+        snprintf(dht, sizeof(dht), "{\"available\":false}");
+#endif
+#if AIOT_HAS_ULTRASONIC
         snprintf(echo, sizeof(echo),
                  "{\"ok\":%s,\"distance_cm\":%s,\"trigger_high\":%s,\"pulse_us\":%lld,\"pass\":%u,"
                  "\"fail\":%u}",
@@ -224,12 +245,12 @@ public:
                  s.echo_initial_high ? "true" : "false", s.echo_final_high ? "true" : "false",
                  s.echo_edges, s.echo_rise_seen ? "true" : "false");
         echo_detail += edges;
-#if AIOT_HAS_ULTRASONIC
         snprintf(result, sizeof(result), "{\"dht\":%s,\"ultrasonic\":%s,\"strip_available\":false}",
                  dht, echo_detail.c_str());
 #else
         snprintf(result, sizeof(result),
-                 "{\"dht\":%s,\"ultrasonic\":{\"available\":false},\"strip_available\":true}", dht);
+                 "{\"dht\":%s,\"ultrasonic\":{\"available\":false},\"strip_available\":%s}",
+                 dht, AIOT_HAS_STRIP ? "true" : "false");
 #endif
         return result;
     }
@@ -256,6 +277,7 @@ public:
         if (!echo_done_)
             abort();
 #endif
+#if AIOT_HAS_DHT
         gpio_config_t dht = {};
         dht.pin_bit_mask = 1ULL << AIOT_DHT_GPIO;
         dht.mode = GPIO_MODE_INPUT_OUTPUT_OD;
@@ -263,6 +285,7 @@ public:
         dht.intr_type = GPIO_INTR_ANYEDGE;
         ESP_ERROR_CHECK(gpio_config(&dht));
         gpio_set_level(AIOT_DHT_GPIO, 1);
+#endif
 #if AIOT_HAS_ULTRASONIC
         gpio_config_t echo = {};
         echo.pin_bit_mask = 1ULL << AIOT_ECHO_GPIO;
@@ -276,13 +299,17 @@ public:
         ESP_ERROR_CHECK(gpio_config(&trig));
         gpio_set_level(AIOT_TRIG_GPIO, 0);
 #endif
+#if AIOT_HAS_DHT || AIOT_HAS_ULTRASONIC
         const esp_err_t isr = gpio_install_isr_service(0);
         if (isr != ESP_OK && isr != ESP_ERR_INVALID_STATE)
             ESP_ERROR_CHECK(isr);
+#if AIOT_HAS_DHT
         ESP_ERROR_CHECK(gpio_isr_handler_add(AIOT_DHT_GPIO, DhtEdge, this));
         gpio_intr_disable(AIOT_DHT_GPIO);
+#endif
 #if AIOT_HAS_ULTRASONIC
         ESP_ERROR_CHECK(gpio_isr_handler_add(AIOT_ECHO_GPIO, EchoEdge, this));
+#endif
 #endif
 #if AIOT_HAS_STRIP
         led_strip_config_t led = {};
@@ -296,15 +323,21 @@ public:
         ESP_ERROR_CHECK(led_strip_new_rmt_device(&led, &rmt, &strip_));
         ESP_ERROR_CHECK(led_strip_clear(strip_));
 #endif
+#if AIOT_HAS_DHT || AIOT_HAS_ULTRASONIC
         if (xTaskCreatePinnedToCore(Worker, "aiot-sensors", 4096, this, 4, nullptr,
                                     xPortGetCoreID()) != pdPASS)
             abort();
+#endif
+#if AIOT_HAS_DHT || AIOT_HAS_ULTRASONIC || AIOT_HAS_STRIP
         auto& m = McpServer::GetInstance();
+#endif
+#if AIOT_HAS_DHT
         m.AddTool("self.environment.read",
                   "Read real DHT11 temperature in Celsius and relative humidity with sample age. "
                   "Report errors honestly.",
                   PropertyList(),
                   [this](const PropertyList&) -> ToolResult { return Sensor(true); });
+#endif
 #if AIOT_HAS_ULTRASONIC
         m.AddTool("self.ultrasonic.read_distance",
                   "Read real HC-SR04 distance in cm (2-400), with sample age. An error is not a "

@@ -3,7 +3,7 @@
   "target": "esp32s3",
   "builds": [
     {
-      "name": "gotry-shield-aiot11-rgb",
+      "name": "gotry-shield-aiot11-project1",
       "build_options": {
         "camera_hmirror": false,
         "camera_vflip": false,
@@ -16,11 +16,11 @@
         "CONFIG_ESP_CONSOLE_NONE=n",
         "CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y",
         "CONFIG_ESP_CONSOLE_SECONDARY_NONE=y",
-        "CONFIG_AIOT11_PROFILE_RGB=y"
+        "CONFIG_AIOT11_PROFILE_PROJECT1=y"
       ]
     },
     {
-      "name": "gotry-shield-aiot11-ultrasonic",
+      "name": "gotry-shield-aiot11-project2",
       "build_options": {
         "camera_hmirror": false,
         "camera_vflip": false,
@@ -33,7 +33,58 @@
         "CONFIG_ESP_CONSOLE_NONE=n",
         "CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y",
         "CONFIG_ESP_CONSOLE_SECONDARY_NONE=y",
-        "CONFIG_AIOT11_PROFILE_ULTRASONIC=y"
+        "CONFIG_AIOT11_PROFILE_PROJECT2=y"
+      ]
+    },
+    {
+      "name": "gotry-shield-aiot11-project3",
+      "build_options": {
+        "camera_hmirror": false,
+        "camera_vflip": false,
+        "display_model": "LCD_ST7789_240X240"
+      },
+      "sdkconfig_append": [
+        "CONFIG_BOARD_TYPE_GOTRY_SHIELD_AIOT11=y",
+        "CONFIG_LCD_ST7789_240X240=y",
+        "CONFIG_ESP_CONSOLE_UART_DEFAULT=y",
+        "CONFIG_ESP_CONSOLE_NONE=n",
+        "CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y",
+        "CONFIG_ESP_CONSOLE_SECONDARY_NONE=y",
+        "CONFIG_AIOT11_PROFILE_PROJECT3=y"
+      ]
+    },
+    {
+      "name": "gotry-shield-aiot11-project4",
+      "build_options": {
+        "camera_hmirror": false,
+        "camera_vflip": false,
+        "display_model": "LCD_ST7789_240X240"
+      },
+      "sdkconfig_append": [
+        "CONFIG_BOARD_TYPE_GOTRY_SHIELD_AIOT11=y",
+        "CONFIG_LCD_ST7789_240X240=y",
+        "CONFIG_ESP_CONSOLE_UART_DEFAULT=y",
+        "CONFIG_ESP_CONSOLE_NONE=n",
+        "CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y",
+        "CONFIG_ESP_CONSOLE_SECONDARY_NONE=y",
+        "CONFIG_AIOT11_PROFILE_PROJECT4=y"
+      ]
+    },
+    {
+      "name": "gotry-shield-aiot11-project5",
+      "build_options": {
+        "camera_hmirror": false,
+        "camera_vflip": false,
+        "display_model": "LCD_ST7789_240X240"
+      },
+      "sdkconfig_append": [
+        "CONFIG_BOARD_TYPE_GOTRY_SHIELD_AIOT11=y",
+        "CONFIG_LCD_ST7789_240X240=y",
+        "CONFIG_ESP_CONSOLE_UART_DEFAULT=y",
+        "CONFIG_ESP_CONSOLE_NONE=n",
+        "CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y",
+        "CONFIG_ESP_CONSOLE_SECONDARY_NONE=y",
+        "CONFIG_AIOT11_PROFILE_PROJECT5=y"
       ]
     }
   ]

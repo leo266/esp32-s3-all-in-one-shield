@@ -1,9 +1,9 @@
 # opendot AIoT11 board review files
 
-These files are for code review. Build the complete dual-firmware source ZIP linked from the Kit 11 Step 4 page; this directory alone is not a standalone ESP-IDF project.
+These are code-review files, not a standalone ESP-IDF project. Download the complete five-project source ZIP from Kit 11 Step 4.
 
-Version 2.5.3-aiot11.3 has two named builds: gotry-shield-aiot11-rgb and gotry-shield-aiot11-ultrasonic. Both retain BOOT0, voice/vision, servo14 and DHT11 DATA3. RGB uses strip DIN48; ultrasonic uses TRIG48/ECHO46 and disables strip tools. All supplied peripherals use Shield 3V3/common ground in the tested setup; ECHO is direct on the supplied 3.3-5 V-compatible module.
+The source selects five independent builds: Project 1 RGB DIN48; Project 2 servo signal14; Project 3 GC0308 camera conversation plus servo signal14; Project 4 ultrasonic TRIG48/ECHO46; Project 5 integrated RGB, servo14, DHT11 DATA3, camera and normal XiaoZhi dialogue. The shipped Project 5 image is the previously owner-tested `2.5.3-aiot11.3` factory binary. Source rebuilds use `2.5.3-aiot11.4`. GPIO0 remains BOOT/click-to-talk. LCD and audio pin assignments stay fixed.
 
-LCD SCL19/MOSI20/RST21/DC47/CS45/BL38 and audio microphone1/2/42, amplifier41/40/39 are unchanged. UART0 is enabled; automatic RGB status driving is disabled. RGB profile pixel0 also drives the onboard LED. The integration patch records board selection, Kconfig, version and build/flash scripts relative to the original 2.5.3 customer project. Both profiles were exercised on COM9 with operator observations recorded in docs/validation.md.
+Focused project builds are compile-verified; the physical COM9/owner-observed test history for the previous combined RGB and ultrasonic applications is recorded in `docs/validation.md`. Do not interpret a focused image's compile status as a separate on-device test.
 
-License: inherited XiaoZhi MIT; third-party component licenses are preserved in the full archive.
+License: inherited XiaoZhi MIT; third-party component licenses are included in the complete source archive.

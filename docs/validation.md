@@ -16,7 +16,7 @@
 
 The complete source package passed CRC validation and a clean ESP-IDF 6.1 build from its extracted source. It includes the application, embedded English page, camera/JPEG components, original licenses, build/flash scripts and the same merged BIN. Private settings backups, raw serial logs and the USB bridge are not published. Installation screenshots still show the historical v1.0.0 installer flow, as recorded above.
 
-## Two 11-item firmwares, 2026-12-04–05
+## Previous two integrated configurations, 2026-12-04–05
 
 Version **2.5.3-aiot11.3** provides two separate peripheral configurations. Both preserve the display, microphone, amplifier, camera and physical BOOT click-to-talk button. GPIO0 is dedicated to BOOT.
 
@@ -43,9 +43,23 @@ The ESP32-S3 was physically connected through CH343 on the development computer'
 
 Local physical tests used the UART diagnostic interface to exercise the same sensor cache and actuator methods used by the registered MCP tools. The owner also confirmed the voice path. A separately recorded cloud round trip for every individual MCP command was not collected; follow each illustrated function test with your selected account and role. A local command acknowledgment alone is not proof of visible motion or light, which is why operator observations are listed separately.
 
+## Five 11-item projects, 2026-12-05
+
+The 11-item tutorial and firmware selector now list five focused builds. Projects 1–5 compile from the named board definitions with ESP-IDF 6.1.x. Projects 1–4 are narrowed to the modules named in their separate lesson sections; Project 5 keeps the integrated factory wiring and behavior.
+
+| Project | Feature configuration | Verification status |
+|---|---|---|
+| 1 — RGB strip only | GPIO48 strip MCP tools; no servo, DHT11, camera or ultrasonic MCP | Build-verified; no separate Project 1 device write or visual check claimed |
+| 2 — Servo only | GPIO14 servo MCP tools; no strip, DHT11, camera or ultrasonic MCP | Build-verified; no separate Project 2 device write or motion observation claimed |
+| 3 — Camera conversation + servo | GC0308 camera and GPIO14 servo; no strip, DHT11 or ultrasonic MCP | Build-verified; no separate Project 3 device write or camera dialogue claimed |
+| 4 — Ultrasonic only | GPIO48 TRIG and GPIO46 ECHO distance tool; no strip, servo or DHT11 MCP | Build-verified; no separate Project 4 device write or sensor observation claimed |
+| 5 — Integrated factory application | Strip48, servo14, DHT11 DATA3, GC0308, normal XiaoZhi conversation and MCP | Factory image version 2.5.3-aiot11.3 is the physically tested RGB/servo/DHT11 firmware documented above and remains the shipped image. The new source rebuild is compile-verified. |
+
+The four focused builds share the unchanged BOOT GPIO0, display, microphone, amplifier and speaker setup. Only their project-specific external wiring is shown beside each test in Step 3. The conventional Step 2 diagram intentionally shows only Project 5 factory wiring: strip, servo and DHT11.
+
 ## Source and build checks
 
-Both named variants build through the canonical XiaoZhi board entry with ESP-IDF **6.1.x**, English UI and **Hi ESP** wake word. Their board identities are `gotry-shield-aiot11-rgb` and `gotry-shield-aiot11-ultrasonic`.
+The previously tested combined RGB and ultrasonic variants build through the canonical XiaoZhi board entry with ESP-IDF **6.1.x**, English UI and **Hi ESP** wake word. The new Project 1–5 source builds use board identities `gotry-shield-aiot11-project1` through `gotry-shield-aiot11-project5`.
 
 The host suite reported **127 tests, OK, with 10 skips**. Skips cover missing executable host C++ toolchains and optional prerequisites; they are not passes. ESP32-S3 compile-time decoder checks cover a valid DHT11 frame, checksum failure, incomplete/invalid pulses, distance conversion, timeout/range rejection and the strip brightness cap. Compile-time pin checks reject overlap with BOOT, LCD, audio, camera, PSRAM or UART and enforce one owner for GPIO48. Touched C/C++ files use the repository's clang-format rules.
 

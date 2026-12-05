@@ -1,12 +1,12 @@
-# Step 3 — Use and test the factory voice, vision and MCP firmware
+# Step 3 — Test the five 11-item kit projects
 
-**The 11-item kit ships with its matched firmware already installed. Use the factory application after Step 2; flashing is not the first-use step.** If no application starts after checking the wiring and power, [go to Step 4](firmware.md) to restore it, then return here.
+**Project 5 integrated firmware is already installed when the 11-item kit ships.** Connect the Project 5 wiring from Step 2 and start at Project 5 below. To try Projects 1–4, follow that project's wiring, install its firmware from Step 4 and return to its Project section. Use Step 4 for Project 5 only if the factory program is missing or needs recovery.
 
-Before the peripheral cases, use {ref}`this kit's illustrated GPIO and wiring instructions <kit11-peripheral-wiring>`. They show the exact header positions and separate power/ground connections for every module.
+Use {ref}`Step 2 for the standard Project 5 factory wiring <kit11-peripheral-wiring>`. For Projects 1–4, follow the project-specific diagram immediately before its test; each project lists only the external modules to connect for that application.
 
-## 3.1 Connect Wi-Fi and activate the factory application
+## 3.1 Connect Wi-Fi and activate the factory Project 5 application
 
-The assistant firmware is preinstalled. Complete the following account, network and binding actions inside this kit tutorial. If no assistant application starts after the Step 2 wiring checks, go to [Step 4](firmware.md), restore the matched image, then return here.
+The integrated Project 5 assistant is preinstalled. Complete the following account, network and binding actions inside this kit tutorial. Projects 1–4 use the same XiaoZhi account and Wi-Fi steps after you install the selected project. If the factory application does not start after checking Step 2 wiring and power, go to [Step 4](firmware.md), restore Project 5 and return here.
 
 The platform pictures below reuse the existing illustrated steps in the [setup tutorial selected by the product owner](https://lafvin-desktop-ai-gimbal-robot.readthedocs.io/en/latest/ConfigureXiaozhi.html). They show the common XiaoZhi backend. Follow this kit's hardware instructions and use your own account, current codes and hotspot name. Platform labels and appearance may change.
 
@@ -224,308 +224,214 @@ The following cases show how to test conversation, camera questions and the avai
 These are reference captures reused at the product owner's request, rather than evidence of a newly activated local device. Original image URLs are recorded with the project assets. Wi-Fi entry behavior follows this board's code and the [official binding guide](https://docs.xiaozhi.me/en/getting-started/wifi-and-binding.html).
 
 
-## 3.2 Test a basic English conversation
+(kit11-project1)=
 
-1. Wait for standby after network connection and activation.
-2. Say **Hi ESP**, or short-press BOOT in standby.
-3. Say “Hello. Please answer in English.”
-4. Wait for the reply to finish before asking another question.
+## Project 1 — Test the RGB strip
 
-**Expected:** the microphone recognizes your speech, the speaker replies and the screen changes its conversation state. Local firmware prompts are English; the agent settings determine its reply language.
+**External project wiring: RGB strip only.** The display, camera board, microphone and speaker remain fitted to the kit as its base hardware. Connect no servo, DHT11 or ultrasonic module for this project. Project 1 firmware exposes the strip controls and does not start the camera, servo or sensor interfaces.
 
-```{figure} ../../_static/approved/kit11/03_Xiaozhi_Application.png
-:alt: Conversation use case. Check the microphone, speaker and display together.
-:width: 760px
-:align: center
-
-Conversation use case. Check the microphone, speaker and display together.
-```
-
-**If it fails:** move closer to the microphone, uncover its opening and lower speaker volume if there is feedback. Check the router connection and backend status if wake-up works but no reply arrives. Repeated resets while speaking usually require checking the USB cable and supply.
-
-## 3.3 Test multilingual dialogue
-
-1. Wake the assistant with **Hi ESP**.
-2. Say “Please speak English. Teach me how to greet someone in Spanish.”
-3. Ask “Now give me a greeting in French and explain it in English.”
-4. Listen for the requested language and a clear explanation.
-
-**Expected:** a language-learning exchange through the same microphone and speaker. The chosen backend model and role affect its wording and supported languages.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_AI多语言对话_英文应用场景_v1.png
-:alt: Illustrated multilingual conversation. Use your own questions to compare replies.
-:width: 760px
-:align: center
-
-Illustrated multilingual conversation. Use your own questions to compare replies.
-```
-
-## 3.4 Test a weather conversation
-
-1. Wake the assistant and name the city you want to ask about.
-2. Ask “Can you check today's weather for this city?”
-3. Ask it to state if live weather information is unavailable.
-4. Compare a claimed current result with a current local weather source.
-
-**Expected:** either an answer using an available backend weather capability or an explicit statement that a live lookup is unavailable. A plausible number by itself is not proof of a live lookup. This is different from a local DHT11 room measurement.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_AI天气对话_英文应用场景_v1.png
-:alt: Illustrated weather dialogue. The values are examples and are not room-sensor measurements.
-:width: 760px
-:align: center
-
-Illustrated weather dialogue. The values are examples and are not room-sensor measurements.
-```
-
-## 3.5 Test camera-based conversation
-
-1. Place a recognizable object in even light and keep it still in front of the camera.
-2. Say “Hi ESP. Take a new photo with your camera and describe the object in front of you.”
-3. Compare the answer with the object's actual color and shape.
-4. Replace it with a different object and explicitly request a **new photo**.
-
-**Expected:** the server requests the camera tool, the GC0308 supplies a new capture, and the configured vision service analyzes it. If the agent says it cannot see, check that a vision-capable model/service is available, save the role/model settings and reconnect.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI识别车辆与舵机开门_英文应用场景_v2_去标志.png
-:alt: Illustrated vehicle-recognition case. First test only the camera description; request physical movement separately.
-:width: 760px
-:align: center
-
-Illustrated vehicle-recognition case. First test only the camera description; request physical movement separately.
-```
-
-The assistant takes a still image for a cloud request. Its screen does not continuously show the offline live-preview application. It does not save these test photos to TF. Point the camera only at information you intend to send to your chosen service, and verify model answers yourself.
-
-## Choose the peripheral tests for your installed firmware
-
-| Installed firmware | Follow these peripheral cases |
-|---|---|
-| **RGB** | 3.6 servo, 3.7 DHT11, 3.9 RGB strip, then the RGB example in 3.10 |
-| **Ultrasonic** | 3.6 servo, 3.7 DHT11, 3.8 distance, then the ultrasonic example in 3.10 |
-
-Both profiles retain all conversation and camera cases above. Short-press **BOOT** from standby to start listening; press it again to stop. You can also say **Hi ESP**. If you want the other GPIO48 function, power off, change the wiring in Step 2 and install the matching image in Step 4.
-
-## 3.6 Test the SG90 servo
-
-
-Use either **AIoT11 RGB or ultrasonic firmware**, already connected to Wi-Fi and bound to your agent. Keep the horn unloaded for the first test. One tool command changes the target angle; this servo provides no shaft-position feedback to the ESP32.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
-:alt: Illustrated servo and room-sensor use. Begin with small unloaded movements.
-:width: 760px
-:align: center
-
-Illustrated servo and room-sensor use. Begin with small unloaded movements.
-```
-
-### 1. Connect before applying power
-
-Connect signal to **S14**, supplied-servo power to Shield **3V3**, and ground to Shield **G**. Read the lead labels or verified cable pinout and use individual jumpers. This is the supplied unit's unloaded 3.3 V demonstration. Keep the display and audio connections unchanged.
-
-### 2. Try three positions
-
-Power the assembly and wait for standby. Say **Hi ESP**, then “Move the servo to 60 degrees.” Watch the horn, then ask for 90 degrees and 120 degrees. Allow each move to finish before the next command. Keep fingers and loose wires away from the horn.
-
-| Spoken request | Device operation | Check yourself |
-|---|---|---|
-| Move the servo to 60 degrees | `self.servo.set_angle`, angle 60 | Horn changes direction toward the first position |
-| Move the servo to 90 degrees | Same tool, angle 90 | Horn returns toward its center |
-| Move the servo to 120 degrees | Same tool, angle 120 | Horn moves to the other side |
-| What angle did you command? | `self.servo.get_angle` | Response matches the last command |
-
-The firmware uses 50 Hz PWM and maps 0–180 to 500–2500 µs. Different SG90 clones can reach their mechanical stops before the commanded endpoint. Use the middle range first and stop if the horn is blocked or the servo strains.
-
-### 3. Understand the result
-
-The returned angle is the last **commanded** value. If it says 90 while the servo is disconnected, that value is still not a measured shaft angle. A text reply saying “done” also needs the visible movement check.
-
-If nothing moves, disconnect power and check GPIO14, common ground, the 5 V supply and whether the agent actually called the servo tool. If the board resets when the servo starts, inspect the power arrangement rather than increasing software retries. End the test at 90 degrees and remove power before fitting a mechanism.
-
-
-## 3.7 Read DHT11 room temperature and humidity
-
-
-Use the same AIoT11 application. The DHT11 measures conditions near the module, while an online weather answer describes information from a backend service. Ask explicitly for the physical device sensor.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
-:alt: Illustrated local sensor query. Values in the artwork are examples, not recorded measurements.
-:width: 760px
-:align: center
-
-Illustrated local sensor query. Values in the artwork are examples, not recorded measurements.
-```
-
-### 1. Wire the carrier with power off
-
-Read the carrier's **VCC / DATA / GND** or **+ / OUT / −** labels. Connect VCC to **3.3 V**, DATA to **GPIO3** and GND to common ground. A three-pin carrier normally has a pull-up; verify it, and add about 4.7–10 kΩ from DATA to 3.3 V if absent. Never pull this ESP32 signal up to 5 V.
-
-### 2. Request a fresh reading
-
-Power on, wait for the assistant to reach standby and allow several seconds for the first sample. Say “Read the real device's DHT11 temperature and humidity.” The agent should call **`self.environment.read`** and report degrees Celsius and relative humidity percent from its result.
-
-Read the reported `age_ms` if the interface exposes the tool result. The firmware samples every three seconds and rejects successful values older than six seconds. It checks the full 40-bit frame and checksum. A failed latest sample returns an error even when an earlier sample succeeded.
-
-### 3. Compare and repeat
-
-Place the module away from the ESP32, regulator and direct breath. Let it settle, compare with a nearby room thermometer/hygrometer if available, and repeat after several seconds. It is a room-condition demonstration; brief warm breath or handling can change the local reading.
-
-### 4. Check a disconnected-sensor error
-
-Turn all power off, disconnect DATA, then power back on. After the startup period, repeat the query. Expect an explicit unavailable/read error rather than a new plausible number. Power off before reconnecting. If the assistant gives a weather forecast instead, change the request to require the device tool and review the agent role.
-
-GPIO3 has a strapping-related role affecting JTAG selection. This allocation belongs to the supplied application and does not establish simultaneous external JTAG compatibility.
-
-
-## 3.8 Measure distance with HC-SR04
-
-
-Use the **ultrasonic firmware** and a large, flat target facing the sensor. This is a demonstration of distance measurement, with practical limits from target shape, direction and ambient conditions.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_超声波测距_英文应用场景_v1.png
-:alt: Illustrated distance query. Compare your own result with a ruler; artwork numbers are examples.
-:width: 760px
-:align: center
-
-Illustrated distance query. Compare your own result with a ruler; artwork numbers are examples.
-```
-
-### 1. Use ultrasonic firmware and connect the four wires
-
-Power off and disconnect the RGB strip. Connect the supplied 3.3–5 V-compatible module **VCC → Shield 3V3**, **GND → G**, **TRIG → S48**, and **ECHO → S46 directly**. Install **opendot-aiot11-ultrasonic.bin** if the other profile is installed. GPIO0 stays free for BOOT.
-
-```{figure} ../../_static/diagrams/kit11-wire-ultrasonic.png
-:alt: Ultrasonic profile: four direct connections, TRIG48 / ECHO46, with 3.3 V power.
-:width: 1000px
-:align: center
-
-Ultrasonic profile: four direct connections, TRIG48 / ECHO46, with 3.3 V power.
-```
-
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wire-ultrasonic.svg>`.
-
-### 2. Place a target and ask
-
-Power on and wait for standby. Put a flat book or board approximately 20–30 cm in front of the two transducers, facing them squarely. Say “Use the ultrasonic sensor to measure the distance in centimeters.” The agent should call **`self.ultrasonic.read_distance`**.
-
-Move the target farther away, measure its position with a ruler and request another reading. The reported distance should change in the same direction. Do not use an angled cloth or tiny object for the first check; these can return a poor echo.
-
-### 3. Understand limits and errors
-
-The software uses a nominal 343 m/s sound speed and accepts 2–400 cm. These bounds are not a guarantee of accuracy throughout that range. Its worker pauses 250 ms between cycles, bounds its echo wait at 50 ms and rejects samples older than 1.5 seconds. Missing/out-of-range echoes return errors rather than 0 cm.
-
-Move the target away or to an angle and repeat. An explicit missing-echo error is preferable to an invented distance. Power off before changing or disconnecting ECHO wiring.
-
-UART0 remains available on CH343, and BOOT remains the listening button. The RGB tools are deliberately absent from ultrasonic firmware, so the strip must be disconnected.
-
-## 3.9 Control the eight-pixel RGB strip
-
-
-Use the **RGB firmware**. The strip has **eight addressable WS2812 pixels**, numbered **0–7**. You can change the whole strip, one pixel, or switch it off without reinstalling firmware.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_RGB灯带_英文应用场景_v1.png
-:alt: Illustrated strip commands. The firmware controls eight pixels and limits channel brightness.
-:width: 760px
-:align: center
-
-Illustrated strip commands. The firmware controls eight pixels and limits channel brightness.
-```
-
-### 1. Connect power and the data input
-
-Power off and disconnect the ultrasonic module. Connect strip **DIN → S48**, **power → Shield 3V3**, and **GND → G**. Read DIN/DOUT and the strip arrows: data goes into DIN. Install **opendot-aiot11-rgb.bin** if the ultrasonic profile is installed.
+If another project is installed, use {ref}`Step 4 online <kit11-project-flash-online>` or {ref}`Step 4 offline <kit11-project-flash-offline>`, and select **Project 1**.
 
 ```{figure} ../../_static/diagrams/kit11-wire-rgb.png
-:alt: RGB profile: DIN48, Shield 3V3 and ground. Use the strip input end.
+:alt: Project 1 wiring: connect only the RGB strip DIN to GPIO48, strip power to 3V3 and ground to G.
+:width: 960px
+:align: center
+
+Project 1 — RGB strip only. Confirm the DIN input before power is connected.
+```
+
+With power off, connect **DIN → S48**, **VCC → Shield 3V3**, and **GND → Shield G**. Use the strip input end marked DIN. The strip contains eight pixels numbered 0–7. Connect USB, let XiaoZhi reach standby and use the account, Wi-Fi and binding setup above if it is not already configured.
+
+1. Say “Set all eight strip LEDs to red.” Check all eight pixels.
+2. Repeat with green, then blue.
+3. Say “Set strip pixel index 3 to blue.” Check that only the fourth LED changes.
+4. Try index 0 and index 7, then say “Turn the LED strip off.”
+
+The assistant should call `self.strip.set_color`, `self.strip.set_pixel` and `self.strip.off` for the matching requests. The firmware scales each RGB channel to a maximum of 64/255. GPIO48 also drives the onboard RGB and mirrors strip pixel 0. If the strip flickers, power off and check DIN direction, shared ground and the 3.3 V connection.
+
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_RGB灯带_英文应用场景_v1.png
+:alt: Example XiaoZhi dialogue controlling RGB colors and individual pixels through MCP.
+:width: 760px
+:align: center
+
+Example RGB strip commands. Confirm each color on the physical strip.
+```
+
+(kit11-project2)=
+
+## Project 2 — Test the servo
+
+**External project wiring: servo only.** Leave the RGB strip, DHT11 and ultrasonic sensor disconnected. Keep the mainboard camera ribbon, display and audio modules in their normal fitted positions. Project 2 provides the servo tools and regular XiaoZhi voice conversation.
+
+If another project is installed, use {ref}`Step 4 online <kit11-project-flash-online>` or {ref}`Step 4 offline <kit11-project-flash-offline>`, and select **Project 2**.
+
+```{figure} ../../_static/diagrams/kit11-wire-servo.png
+:alt: Project 2 wiring: servo signal to GPIO14, power to Shield 3V3 and ground to G.
+:width: 960px
+:align: center
+
+Project 2 — SG90 servo only. Keep the horn unloaded during the first test.
+```
+
+With power off, connect the servo **signal → S14**, **V+ → 3V3**, and **GND → G**. Check the supplied lead labels or pin order before inserting jumpers. The demonstration uses the supplied servo at 3.3 V without a mechanical load. Reconnect CH343 USB-C and configure XiaoZhi if needed.
+
+1. Wait for standby and say “Move the servo to 60 degrees.” Watch the horn.
+2. Repeat with 90 degrees, then 120 degrees. Keep fingers clear of the horn.
+3. Say “What angle did you command?” and compare the answer with the last request.
+4. End at 90 degrees and disconnect power before attaching a mechanism.
+
+The assistant should call `self.servo.set_angle`; the response from `self.servo.get_angle` is the last commanded angle, not measured shaft feedback. The firmware uses 50 Hz PWM and maps 0–180 degrees to 500–2500 μs. Stop if the horn binds or the servo strains.
+
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
+:alt: Example servo dialogue. Move an unloaded horn through the middle positions and check visible movement.
+:width: 760px
+:align: center
+
+Example servo commands. Verify the visible horn movement yourself.
+```
+
+(kit11-project3)=
+
+## Project 3 — Test camera-based conversation
+
+**External project wiring: servo only.** The camera is the GC0308 fitted to the ESP32-S3 CAM board, so no extra camera wire is added. Leave the RGB strip, DHT11 and ultrasonic module disconnected. Project 3 firmware enables the camera conversation and servo MCP tools.
+
+If another project is installed, use {ref}`Step 4 online <kit11-project-flash-online>` or {ref}`Step 4 offline <kit11-project-flash-offline>`, and select **Project 3**.
+
+```{figure} ../../_static/diagrams/kit11-wire-servo.png
+:alt: Project 3 wiring: the only external project module is the servo on GPIO14, 3V3 and GND. The camera remains fitted to the S3 CAM board.
+:width: 960px
+:align: center
+
+Project 3 — connect only the servo externally; keep the camera ribbon seated.
+```
+
+With power off, connect servo **signal → S14**, **V+ → 3V3**, and **GND → G**. The camera ribbon and display/audio wiring stay in place. Reconnect CH343 and complete the XiaoZhi setup above if this firmware has no saved account or Wi-Fi settings.
+
+1. Put a recognizable object in even light in front of the camera.
+2. Say “Hi ESP. Take a new photo with your camera and describe the object in front of you.”
+3. Check the description against the real object's color and shape.
+4. Replace the object and explicitly request a new photo.
+5. Ask separately: “Move the servo to 90 degrees.” Check the horn's movement.
+
+The camera conversation asks the configured XiaoZhi vision service to analyze a still image from the GC0308. If the assistant says it cannot see, check that the account's selected model/service supports images. A still-image question is not the camera's continuous display mode. Only point the camera at a scene you intend to send to your chosen service, and check the answer yourself.
+
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI识别车辆与舵机开门_英文应用场景_v2_去标志.png
+:alt: Example camera-based conversation with a separate servo action. Check the camera answer and observe servo movement independently.
+:width: 760px
+:align: center
+
+Example camera-based conversation. Confirm the object description, then test servo movement separately.
+```
+
+(kit11-project4)=
+
+## Project 4 — Test the ultrasonic sensor
+
+**External project wiring: ultrasonic sensor only.** Leave the RGB strip, servo and DHT11 disconnected. The camera remains physically fitted to the mainboard but Project 4 does not initialize it. Project 4 assigns GPIO48 to TRIG and GPIO46 to ECHO.
+
+If another project is installed, use {ref}`Step 4 online <kit11-project-flash-online>` or {ref}`Step 4 offline <kit11-project-flash-offline>`, and select **Project 4**.
+
+```{figure} ../../_static/diagrams/kit11-wire-ultrasonic.png
+:alt: Project 4 wiring only: ultrasonic VCC to Shield 3V3, GND to G, TRIG to GPIO48 and ECHO directly to GPIO46.
+:width: 960px
+:align: center
+
+Project 4 — ultrasonic sensor only. The supplied module is 3.3–5 V compatible and uses direct ECHO at 3.3 V.
+```
+
+Power off before wiring. Connect the supplied **3.3–5 V-compatible** sensor **VCC → 3V3**, **GND → G**, **TRIG → S48**, and **ECHO → S46 directly**. Do not attach the strip to GPIO48 in this project. Reconnect CH343 USB-C and configure the XiaoZhi account and Wi-Fi if needed.
+
+1. Place a broad, flat book or board about 20–30 cm in front of both transducers, facing them squarely.
+2. Wait for standby and ask “Use the ultrasonic sensor to measure the distance in centimeters.”
+3. Move the target to a second distance, measure it with a ruler and ask again.
+4. Compare the direction of the change. A no-echo or out-of-range error means the sensor did not return a valid reading.
+
+The firmware should call `self.ultrasonic.read_distance`. It uses a nominal 343 m/s sound speed and accepts pulses corresponding to 2–400 cm. The worker waits at most 50 ms and rejects stale samples. These limits do not guarantee accuracy over the full range; target shape, angle and room conditions affect the echo. Power off before changing the sensor wires.
+
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_超声波测距_英文应用场景_v1.png
+:alt: Example MCP distance measurement dialogue. Compare the reported distance with your ruler measurement.
+:width: 760px
+:align: center
+
+Example ultrasonic conversation. The numbers in the artwork are illustrative; use your own measured target distance.
+```
+
+(kit11-project5)=
+
+## Project 5 — Test the integrated factory firmware
+
+> **Factory firmware:** the 11-item kit ships with the Project 5 integrated firmware already installed. If the screen and voice assistant start normally, keep this factory application and continue the tests below. You can skip Projects 1–4 and Step 4. Use Step 4 only when the program is missing, needs recovery or you deliberately want to install another project.
+
+**External Project 5 wiring: RGB strip + servo + DHT11.** This is the standard connection set shown in Step 2. The GC0308 camera, LCD, microphone and speaker are fitted base hardware; their connectors stay unchanged. Do not connect the ultrasonic module to the factory GPIO48 RGB configuration.
+
+```{figure} ../../_static/diagrams/kit11-wiring-rgb.png
+:alt: Project 5 factory wiring: RGB strip DIN48, servo signal14 and DHT11 DATA3. All peripheral power is 3V3 and grounds connect to G.
 :width: 1000px
 :align: center
 
-RGB profile: DIN48, Shield 3V3 and ground. Use the strip input end.
+Project 5 factory setup — strip DIN48, servo14 and DHT11 DATA3, with the camera/audio/display base wiring in place.
 ```
 
-{download}`Open this diagram as a scalable SVG <../../_static/diagrams/kit11-wire-rgb.svg>`.
+Confirm **strip DIN → S48**, **servo signal → S14**, and **DHT11 DATA → S3**. Connect the supplied peripheral power leads to Shield **3V3** and all peripheral grounds to **G**. The display stays on LCD2/BL38; microphone, amplifier and speaker wiring stay as documented in Step 2.
 
-### 2. Set all pixels
+### Test RGB, servo and room temperature/humidity
 
-Power on and wait for standby. Say “Set all eight strip LEDs to red.” The agent should call **`self.strip.set_color`** with red=255, green=0, blue=0. Then try green and blue. Check all eight pixels rather than only the first one.
-
-### 3. Change one pixel
-
-Say “Set strip pixel index 3 to blue.” The tool **`self.strip.set_pixel`** should change the **fourth** LED, leaving the other seven at their previous color. Repeat with index 0 and index 7 to check both ends.
-
-### 4. Switch the strip off
-
-Say “Turn the LED strip off.” The tool **`self.strip.off`** should darken all eight LEDs. The strip also starts off after a restart.
-
-### What to expect
-
-RGB tool arguments run from 0–255, but the firmware scales output to a maximum 64/255 per channel to reduce load. That limit does not establish a guaranteed power-supply current. Pixels use GRB on the data wire; tool arguments remain RGB.
-
-GPIO48 also feeds the mainboard's RGB LED, which mirrors strip pixel 0. The old automatic status LED driver is disabled so it cannot compete with your strip commands. The display remains on **BL38**, so strip changes do not need to change the LCD wiring.
-
-If colors flicker or only part of the strip responds, power off and check DIN orientation, shared ground, the supplied 3.3 V setup and supply quality and that exactly eight pixels are connected. End the test with the strip off.
-
-
-## 3.10 Combine conversation, camera and hardware
-
-
-Complete the individual tests for your installed profile first. Keep the servo unloaded and confirm the display remains on while the device speaks and operates hardware. GPIO48 supports the strip **or** ultrasonic TRIG in one installed image.
-
-```{figure} ../../_static/approved/kit11/03_Xiaozhi_Application.png
-:alt: Conversation, camera and the selected peripheral tools work in the same assistant application.
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
+:alt: Example integrated Project 5 dialogue using room temperature, humidity and the servo.
 :width: 760px
 :align: center
 
-Conversation, camera and the selected peripheral tools work in the same assistant application.
+Project 5 example: read the room sensor and move the unloaded servo.
 ```
 
-### 1. Combine actions in RGB firmware
+1. Power on and wait for XiaoZhi to reach standby. Allow a few seconds for the first DHT11 sample.
+2. Ask “Read the real device's DHT11 temperature and humidity.” Confirm the response describes nearby room conditions and units.
+3. Ask “Move the servo to 60 degrees,” then 90 degrees and 120 degrees. Observe the unloaded horn and return it to 90 degrees.
+4. Ask “Set all eight strip LEDs to green,” then try a single pixel and switch the strip off.
+5. Combine the devices: “Read the physical temperature and humidity sensor, set the strip blue, and move the servo to 90 degrees.” Verify the sensor reading, pixels and horn separately.
 
-With the strip connected and the ultrasonic module disconnected, ask “Read the physical temperature and humidity sensor, set the strip green, and move the servo to 90 degrees.” Watch the pixels and horn, and check that the answer uses the DHT11 reading and units. Repeat while the assistant speaks. End with “Turn the strip off.”
+Project 5 provides `self.environment.read`, `self.servo.set_angle` / `self.servo.get_angle`, and the `self.strip.*` tools. DHT11 samples are checked against the frame checksum; a disconnected sensor should produce an unavailable/error result instead of a made-up measurement. A commanded servo angle does not measure the shaft. End with the strip off and remove power before rewiring.
 
-### 2. Combine readings in ultrasonic firmware
-
-Power off, change to the ultrasonic wiring in Step 2 and install the matching image using Step 4. Ask “Read the physical temperature and humidity sensor, measure the distance, and move the servo to 90 degrees.” Compare distance changes with your target and watch the horn. A failed sensor reading must remain an error; another working sensor does not validate it.
-
-The role may request several tools, but cloud connection and tool ordering affect when actions occur. A reply is not proof of physical movement: observe the hardware.
-
-### 3. Try camera recognition followed by a separate movement
-
-Place a toy vehicle or another recognizable object in view. Ask the assistant to take a new photo and describe it. Check the description yourself. Then issue a separate 90-degree servo command and observe movement.
-
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI识别车辆与舵机开门_英文应用场景_v2_去标志.png
-:alt: Illustrated recognition-and-servo use case. Test with an unloaded mechanism and verify the camera answer yourself.
-:width: 760px
-:align: center
-
-Illustrated recognition-and-servo use case. Test with an unloaded mechanism and verify the camera answer yourself.
-```
-
-The illustration suggests a learning project, not a validated access-control or automatic gate system. The stock tools expose capture, servo control and readings; you must request and check each action. Do not rely on a model's object classification to secure a door or protect people.
-
-### 4. Keep sensor facts separate from online answers
-
-You can also ask general questions or practice languages. If you ask about weather, require the agent to distinguish an available online lookup from the local DHT11 result.
+### Test a weather conversation
 
 ```{figure} ../../_static/approved/kit11/xiaozhi_AI天气对话_英文应用场景_v1.png
-:alt: Weather conversation is a backend feature; DHT11 reports conditions around your module.
+:alt: XiaoZhi weather conversation example. Online weather information is separate from the local DHT11 measurement.
 :width: 760px
 :align: center
 
-Weather conversation is a backend feature; DHT11 reports conditions around your module.
+Weather conversation example. Artwork values are examples, not a local sensor capture.
 ```
+
+1. Wake XiaoZhi with **Hi ESP** or short-press BOOT from standby.
+2. Ask “Can you check today's weather for [your city]?”
+3. Ask it to state clearly when a live weather lookup is unavailable.
+4. Separately ask “What are the real temperature and humidity readings from this device's DHT11?”
+
+Compare any claimed current forecast with a current weather source. A plausible forecast is not proof that a live lookup occurred. The DHT11 reports the conditions around the sensor; it does not measure outdoor weather.
+
+### Test camera-based conversation on the factory application
+
+The factory Project 5 also includes camera conversation. Keep the GC0308 cable seated and use the same still-image steps from {ref}`Project 3 <kit11-project3>`. A camera tool call captures a new image for the configured XiaoZhi vision service; it does not continuously stream the offline camera-preview application.
+
+```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI识别车辆与舵机开门_英文应用场景_v2_去标志.png
+:alt: Project 5 camera dialogue example. Ask for a new image and check the answer yourself.
+:width: 760px
+:align: center
+
+Project 5 camera example. Request a fresh capture and check its description against the scene.
+```
+
+### Try ordinary and multilingual conversation
+
+Use the same microphone and speaker to ask general questions or practice a language. This standard XiaoZhi conversation works alongside the Project 5 MCP tools. The illustration is a dialogue example; its text is not a measurement from this particular kit.
 
 ```{figure} ../../_static/approved/kit11/xiaozhi_AI多语言对话_英文应用场景_v1.png
-:alt: Language practice uses the same microphone and speaker while the hardware tools remain available.
+:alt: Example general multilingual XiaoZhi conversation on the integrated factory firmware.
 :width: 760px
 :align: center
 
-Language practice uses the same microphone and speaker while the hardware tools remain available.
+Example multilingual dialogue on Project 5.
 ```
 
-### 5. Finish the session
-
-In RGB firmware, switch the strip off. In either profile, return the servo to 90 degrees. Disconnect power before changing wires. After a restart, confirm voice, a new camera capture and each hardware tool again. If a sensor is disconnected, expect its error without losing ordinary conversation.
-
-The [software and physical validation record](../../validation.md) separates compilation and software checks from the COM9 hardware tests and their limits for the two separate firmware profiles.
-
-**Continue:** [Step 4 — Restore firmware and download the source](firmware.md).
+**Continue:** [Step 4 — online/offline flashing and source downloads](firmware.md).

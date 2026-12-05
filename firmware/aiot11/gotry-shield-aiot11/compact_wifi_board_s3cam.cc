@@ -11,7 +11,9 @@
 #include "wifi_board.h"
 
 #include <driver/i2c_master.h>
+#if AIOT_HAS_SERVO
 #include <driver/mcpwm_prelude.h>
+#endif
 #include <driver/spi_common.h>
 #include <driver/uart.h>
 #include <esp_app_desc.h>
@@ -70,6 +72,7 @@ static const gc9a01_lcd_init_cmd_t gc9107_lcd_init_cmds[] = {
 
 #define TAG "GotryShieldAiot11"
 
+#if AIOT_HAS_SERVO
 class ServoController {
 public:
     ServoController() {
@@ -129,18 +132,22 @@ private:
     mcpwm_gen_handle_t generator_ = nullptr;
     int current_angle_ = 90;
 };
+#endif
 
 class GotryShieldAiot11 : public WifiBoard {
 private:
     Button boot_button_;
     LcdDisplay* display_;
-    Esp32Camera* camera_;
+    Esp32Camera* camera_ = nullptr;
+#if AIOT_HAS_SERVO
     ServoController servo_;
+#endif
 
     AiotPeripherals peripherals_;
     std::atomic<unsigned> boot_click_count_{0};
 
     void InitializeTools() {
+#if AIOT_HAS_SERVO
         auto& mcp_server = McpServer::GetInstance();
 
         mcp_server.AddTool("self.servo.set_angle",
@@ -157,6 +164,7 @@ private:
             "self.servo.get_angle", "Get the current commanded angle of the SG90 servo.",
             PropertyList(),
             [this](const PropertyList&) -> ReturnValue { return servo_.GetAngle(); });
+#endif
     }
 
     void InitializeSpi() {
@@ -279,9 +287,12 @@ private:
 #endif
         if (!strcmp(command, "status") && count == 2) {
             char prefix[600];
-            const char* pins =
-                AIOT_HAS_STRIP ? "{\"rgb\":48,\"servo\":14,\"dht\":3,\"trig\":null,\"echo\":null}"
-                               : "{\"rgb\":null,\"servo\":14,\"dht\":3,\"trig\":48,\"echo\":46}";
+            char pins[180];
+            snprintf(pins, sizeof(pins),
+                     "{\"rgb\":%s,\"servo\":%s,\"dht\":%s,\"trig\":%s,\"echo\":%s}",
+                     AIOT_HAS_STRIP ? "48" : "null", AIOT_HAS_SERVO ? "14" : "null",
+                     AIOT_HAS_DHT ? "3" : "null", AIOT_HAS_ULTRASONIC ? "48" : "null",
+                     AIOT_HAS_ULTRASONIC ? "46" : "null");
             snprintf(prefix, sizeof(prefix),
                      "{\"version\":\"%s\",\"profile\":\"%s\",\"pins\":%s,\"boot_button_enabled\":"
                      "true,\"boot_clicks\":%u,\"state\":\"%s\",\"boot_id\":%u,\"uptime_ms\":%lld,"
@@ -293,12 +304,14 @@ private:
                      static_cast<unsigned>(esp_get_free_heap_size()), int(esp_reset_reason()),
                      display_->IsSetupUICalled() ? "true" : "false");
             DiagnosticReply(id, std::string(prefix) + peripherals_.DiagnosticSnapshot() + "}");
+#if AIOT_HAS_SERVO
         } else if (!strcmp(command, "servo") && count == 3 && a >= 60 && a <= 120) {
             Application::GetInstance().Schedule([this, id, a]() {
                 servo_.SetAngle(a);
                 DiagnosticReply(id, "{\"commanded_angle\":" + std::to_string(servo_.GetAngle()) +
                                         ",\"motion_verified\":false}");
             });
+#endif
 #if AIOT_HAS_STRIP
         } else if (!strcmp(command, "strip") && count == 5 && rgb(a) && rgb(b) && rgb(c)) {
             peripherals_.SetStripColor(a, b, c);
@@ -311,11 +324,13 @@ private:
             peripherals_.StripOff();
             DiagnosticReply(id, "{\"write_ok\":true}");
 #endif
+#if AIOT_HAS_CAMERA
         } else if (!strcmp(command, "camera") && count == 2) {
             Application::GetInstance().Schedule([this, id]() {
                 const bool ok = camera_ && camera_->Capture();
                 DiagnosticReply(id, ok ? "{\"capture_ok\":true}" : "{\"capture_ok\":false}");
             });
+#endif
         } else if (!strcmp(command, "lcd") && count == 2) {
             Application::GetInstance().Schedule([this, id]() {
                 display_->ShowNotification(std::string("opendot ") + AIOT_PROFILE_NAME + " test",
@@ -377,7 +392,9 @@ public:
         InitializeSpi();
         InitializeLcdDisplay();
         InitializeButtons();
+#if AIOT_HAS_CAMERA
         InitializeCamera();
+#endif
         InitializeTools();
         peripherals_.Initialize();
         if (DISPLAY_BACKLIGHT_PIN != GPIO_NUM_NC) {

@@ -218,11 +218,11 @@ Microphone, amplifier and LCD interfaces. The modules are included in this kit; 
 
 | Peripheral | Used for | Application configuration |
 |---|---|---|
-| SG90 | Move a lightweight horn | Both firmwares: 3.3 V supplied-unit unloaded test; GPIO14, 50 Hz PWM; 0–180 degree commands map to 500–2500 µs; begin unloaded at 60/90/120 degrees |
-| DHT11 carrier | Room temperature and relative humidity | 3.3 V; DATA GPIO3; one sample about every 3 seconds; checksum and freshness checks |
-| Ultrasonic module, 3.3–5 V-compatible variant | Distance to a flat target | Ultrasonic firmware: 3.3 V; TRIG48 / ECHO46 direct; software accepts 2–400 cm; echo wait at most 50 ms |
-| Eight-pixel WS2812 strip | All-pixel or single-pixel color | RGB firmware: 3.3 V; DIN48; indices 0–7; RGB arguments 0–255 scaled to a maximum 64/255 per channel |
+| SG90 | Move a lightweight horn | Projects 2, 3 and 5: 3.3 V supplied-unit unloaded test; GPIO14, 50 Hz PWM; 0–180 degree commands map to 500–2500 µs; begin unloaded at 60/90/120 degrees |
+| DHT11 carrier | Room temperature and relative humidity | Project 5 integrated firmware: 3.3 V; DATA GPIO3; one sample about every 3 seconds; checksum and freshness checks |
+| Ultrasonic module, 3.3–5 V-compatible variant | Distance to a flat target | Project 4: 3.3 V; TRIG48 / ECHO46 direct; software accepts 2–400 cm; echo wait at most 50 ms |
+| Eight-pixel WS2812 strip | All-pixel or single-pixel color | Projects 1 and 5: 3.3 V; DIN48; indices 0–7; RGB arguments 0–255 scaled to a maximum 64/255 per channel |
 
-These are application settings, rather than a guarantee of accuracy, mechanical travel or supply current for every module variant. Step 2 shows separate RGB and ultrasonic connections. **GPIO48 has one peripheral owner per firmware; GPIO0 remains the BOOT listening button.** Both profiles keep voice, vision, servo14 and DHT11 DATA3. All supplied peripherals use Shield 3V3 and common ground in this guide.
+These are application settings, rather than a guarantee of accuracy, mechanical travel or supply current for every module variant. Step 2 shows the Project 5 factory wiring; Project 1–4 diagrams appear with their tests in Step 3. **GPIO48 has one peripheral owner per firmware; GPIO0 remains the BOOT listening button.** All supplied peripherals use Shield 3V3 and common ground in this guide.
 
 **Continue:** [Step 2 — Connect your hardware](connections.md).

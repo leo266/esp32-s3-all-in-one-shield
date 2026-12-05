@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][ValidatePattern('^COM[0-9]+$')][string]$Port,
-    [ValidateSet('rgb','ultrasonic')][string]$Variant='rgb',
+    [ValidateSet('project1','project2','project3','project4','project5')][string]$Variant='project5',
     [ValidateRange(9600,2000000)][int]$Baud=460800
 )
 $ErrorActionPreference='Stop'

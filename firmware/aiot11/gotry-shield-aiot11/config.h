@@ -299,24 +299,64 @@
 #define DISPLAY_SPI_MODE 0
 #endif
 
-#define SERVO_GPIO GPIO_NUM_14
 #define AIOT_DHT_GPIO GPIO_NUM_3
-#if defined(CONFIG_AIOT11_PROFILE_ULTRASONIC)
-#define AIOT_PROFILE_NAME "ultrasonic"
+#if defined(CONFIG_AIOT11_PROFILE_PROJECT1)
+#define AIOT_PROFILE_NAME "project1-rgb"
+#define AIOT_HAS_ULTRASONIC 0
+#define AIOT_HAS_STRIP 1
+#define AIOT_HAS_SERVO 0
+#define AIOT_HAS_DHT 0
+#define AIOT_HAS_CAMERA 0
+#define SERVO_GPIO GPIO_NUM_NC
+#define AIOT_TRIG_GPIO GPIO_NUM_NC
+#define AIOT_ECHO_GPIO GPIO_NUM_NC
+#define AIOT_STRIP_GPIO GPIO_NUM_48
+#elif defined(CONFIG_AIOT11_PROFILE_PROJECT2)
+#define AIOT_PROFILE_NAME "project2-servo"
+#define AIOT_HAS_ULTRASONIC 0
+#define AIOT_HAS_STRIP 0
+#define AIOT_HAS_SERVO 1
+#define AIOT_HAS_DHT 0
+#define AIOT_HAS_CAMERA 0
+#define SERVO_GPIO GPIO_NUM_14
+#define AIOT_TRIG_GPIO GPIO_NUM_NC
+#define AIOT_ECHO_GPIO GPIO_NUM_NC
+#define AIOT_STRIP_GPIO GPIO_NUM_NC
+#elif defined(CONFIG_AIOT11_PROFILE_PROJECT3)
+#define AIOT_PROFILE_NAME "project3-camera-servo"
+#define AIOT_HAS_ULTRASONIC 0
+#define AIOT_HAS_STRIP 0
+#define AIOT_HAS_SERVO 1
+#define AIOT_HAS_DHT 0
+#define AIOT_HAS_CAMERA 1
+#define SERVO_GPIO GPIO_NUM_14
+#define AIOT_TRIG_GPIO GPIO_NUM_NC
+#define AIOT_ECHO_GPIO GPIO_NUM_NC
+#define AIOT_STRIP_GPIO GPIO_NUM_NC
+#elif defined(CONFIG_AIOT11_PROFILE_PROJECT4)
+#define AIOT_PROFILE_NAME "project4-ultrasonic"
 #define AIOT_HAS_ULTRASONIC 1
 #define AIOT_HAS_STRIP 0
+#define AIOT_HAS_SERVO 0
+#define AIOT_HAS_DHT 0
+#define AIOT_HAS_CAMERA 0
+#define SERVO_GPIO GPIO_NUM_NC
 #define AIOT_TRIG_GPIO GPIO_NUM_48
 #define AIOT_ECHO_GPIO GPIO_NUM_46
 #define AIOT_STRIP_GPIO GPIO_NUM_NC
-#elif defined(CONFIG_AIOT11_PROFILE_RGB)
-#define AIOT_PROFILE_NAME "rgb"
+#elif defined(CONFIG_AIOT11_PROFILE_PROJECT5)
+#define AIOT_PROFILE_NAME "project5-integrated"
 #define AIOT_HAS_ULTRASONIC 0
 #define AIOT_HAS_STRIP 1
+#define AIOT_HAS_SERVO 1
+#define AIOT_HAS_DHT 1
+#define AIOT_HAS_CAMERA 1
+#define SERVO_GPIO GPIO_NUM_14
 #define AIOT_TRIG_GPIO GPIO_NUM_NC
 #define AIOT_ECHO_GPIO GPIO_NUM_NC
 #define AIOT_STRIP_GPIO GPIO_NUM_48
 #else
-#error "Select exactly one AIoT11 peripheral profile in sdkconfig"
+#error "Select exactly one AIoT11 project profile in sdkconfig"
 #endif
 
 #endif  // _BOARD_CONFIG_H_

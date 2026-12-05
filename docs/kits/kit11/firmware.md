@@ -2,23 +2,28 @@
 
 **Your 11-item kit is shipped with firmware installed. This section is for a missing program, recovery, updating or source development.** For normal use, start with [Step 3](functions.md). Installing a different application replaces the current one and can overwrite saved Wi-Fi/settings.
 
-## 4.1 Download the firmware for this kit
+## 4.1 Download firmware by project
 
-Both applications retain voice, camera conversation, BOOT click-to-talk, servo14 and DHT11 DATA3. **Choose the connected GPIO48 device before flashing.**
+Project 5 is already installed at the factory. Start with {ref}`Project 5 in Step 3 <kit11-project5>` for normal use. Install another project only when you want that focused test; installing a different merged application replaces the current one and may overwrite saved Wi-Fi/settings. Match the project's external wiring in Step 3 before flashing.
 
-| Application | GPIO48 use | Download, merged image at **0x0** |
-|---|---|---|
-| **RGB + servo + DHT11** | Strip DIN48; ultrasonic module disconnected | {download}`opendot-aiot11-rgb.bin <../../_static/downloads/opendot-aiot11-rgb.bin>` |
-| **Ultrasonic + servo + DHT11** | TRIG48 / ECHO46; RGB strip disconnected | {download}`opendot-aiot11-ultrasonic.bin <../../_static/downloads/opendot-aiot11-ultrasonic.bin>` |
+| Project | Firmware features | External wiring for this project | Download, merged image at **0x0** |
+|---|---|---|---|
+| **Project 1 — RGB strip** | MCP color and pixel control | Strip only: DIN48, 3V3, G | {download}`opendot-aiot11-project1.bin <../../_static/downloads/opendot-aiot11-project1.bin>` |
+| **Project 2 — Servo** | MCP servo movement | Servo only: signal14, 3V3, G | {download}`opendot-aiot11-project2.bin <../../_static/downloads/opendot-aiot11-project2.bin>` |
+| **Project 3 — Camera conversation + servo** | GC0308 still-image conversation and servo MCP | Servo only: signal14, 3V3, G | {download}`opendot-aiot11-project3.bin <../../_static/downloads/opendot-aiot11-project3.bin>` |
+| **Project 4 — Ultrasonic** | MCP distance measurement | Ultrasonic sensor only: TRIG48, ECHO46, 3V3, G | {download}`opendot-aiot11-project4.bin <../../_static/downloads/opendot-aiot11-project4.bin>` |
+| **Project 5 — Integrated factory firmware** | RGB + servo + DHT11 + GC0308 conversation + regular XiaoZhi dialogue | Strip DIN48 + servo14 + DHT11 DATA3, all 3V3/G | {download}`opendot-aiot11-project5.bin <../../_static/downloads/opendot-aiot11-project5.bin>` |
 
-- **Version:** 2.5.3-aiot11.3, ESP32-S3 N16R8 with GC0308.
+Project 1–4 binaries are build-verified release images; each focused image has not been separately written and observed on the development kit. The same supplied hardware types were exercised previously using combined firmware. Project 5 keeps the exact factory integrated image that was physically tested and is installed in the shipped kit.
+
+- **Project 1–4 version:** 2.5.3-aiot11.4, ESP32-S3 N16R8 with GC0308.
+- **Project 5 factory version:** 2.5.3-aiot11.3.
 - **Checksums:** {download}`SHA256SUMS.txt <../../_static/downloads/SHA256SUMS.txt>`.
-- **Complete source for both builds:** [ESP32S3_AIoT11_Dual_Firmware_Source.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.3.0/ESP32S3_AIoT11_Dual_Firmware_Source.zip).
-- **Hardware connections:** [Step 2](connections.md). All supplied peripherals use Shield 3V3 and G in this guide.
-- **COM9 tests and scope:** [validation record](../../validation.md).
+- **Complete five-project source:** [ESP32S3_AIoT11_Five_Project_Source.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.5.0/ESP32S3_AIoT11_Five_Project_Source.zip).
+- **Hardware wiring:** [Step 2 — standard Project 5 connections](connections.md); each focused project has its wiring directly in [Step 3](functions.md).
+- **Build and hardware notes:** [validation record](../../validation.md).
 
-Installing one application replaces the other. Ordinary conversation and camera questions work in both; RGB control and distance measurement use their respective images. UART logging is available and GPIO0 stays the BOOT button.
-
+The online and offline tools install the same merged BIN at offset **0x0**. The LCD on LCD2/BL38, audio, GC0308 camera ribbon and GPIO0 BOOT button remain fixed. The camera is initialized only in Projects 3 and 5; DHT11 is initialized only in Project 5.
 ## 4.2 Method A — Install online with opendot
 
 ### A1. Prepare the USB connection
@@ -33,39 +38,19 @@ Remove the TF card, confirm the Step 2 wiring, and use CH343 USB-C with a data c
 Use CH343 for either installation method; BOOT and RESET are used only if download mode is needed.
 ```
 
+(kit11-project-flash-online)=
+
 ### A2. Select this device, firmware and version
 
-Open the matching installer link:
+Open the matching Project link in the opendot installer:
 
-- [RGB + servo + DHT11](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11-rgb).
-- [Ultrasonic + servo + DHT11](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11-ultrasonic).
+- [Project 1 — RGB strip](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11-project1).
+- [Project 2 — Servo](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11-project2).
+- [Project 3 — Camera conversation + servo](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11-project3).
+- [Project 4 — Ultrasonic sensor](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11-project4).
+- [Project 5 — Integrated factory firmware](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit11&demo=aiot11-project5).
 
-In Flash Pipeline, confirm the **11-item kit** package picture, the intended **Firmware**, and version **2.5.3-aiot11.3**. Open Version Notes and check which device belongs on GPIO48.
-
-```{figure} ../../_static/annotated/opendot-device-kit11.svg
-:alt: Choose this kit by its package picture.
-:width: 760px
-:align: center
-
-Choose this kit by its package picture.
-```
-
-```{figure} ../../_static/annotated/opendot-firmware-rgb.svg
-:alt: RGB configuration: strip DIN48, servo14 and DHT11 DATA3; ultrasonic module disconnected.
-:width: 760px
-:align: center
-
-RGB configuration: strip DIN48, servo14 and DHT11 DATA3; ultrasonic module disconnected.
-```
-
-```{figure} ../../_static/annotated/opendot-firmware-ultrasonic.svg
-:alt: Ultrasonic configuration: TRIG48 and ECHO46, servo14 and DHT11 DATA3; strip disconnected.
-:width: 760px
-:align: center
-
-Ultrasonic configuration: TRIG48 and ECHO46, servo14 and DHT11 DATA3; strip disconnected.
-```
-
+In Flash Pipeline, confirm the **11-item kit** picture, then choose the intended **Project 1–5** firmware and version. Project 5 is the factory application; the other four have focused tests and project-specific wiring. Read the selected firmware notes before opening Flash. Use one project at a time and connect only the external module or modules named for that project in Step 3.
 ### A3. Check the file and connect your port
 
 Wait for **Firmware verified**; the site checks file size and SHA-256. Click **Connect** under Device Actions. Choose the real CH343 port in the browser prompt and confirm. A COM number such as COM9 is an example, not a universal value. Confirm **Serial connected** on the page.
@@ -103,11 +88,11 @@ Start at **460800** flash baud; reduce it if the connection is unreliable. Decid
 Click **Flash**, read the selected release and connector requirements, select the acknowledgment checkbox, then click **Install**. Keep USB connected and the computer awake. If automatic download entry fails, hold BOOT, press/release RESET, release BOOT and retry.
 
 ```{figure} ../../_static/annotated/opendot-confirm-rgb.svg
-:alt: Review the selected release and hardware notes, select the acknowledgment, then Install. This real capture shows the RGB profile.
+:alt: Historical real install confirmation for the factory image, captured before it was labeled Project 5 in the firmware selector.
 :width: 760px
 :align: center
 
-Review the selected release and hardware notes, select the acknowledgment, then Install. This real capture shows the RGB profile.
+Review the selected project and wiring notes, select the acknowledgment, then Install. This actual capture used the factory image's former **RGB + servo + DHT11** label; the download is the byte-identical Project 5 factory image. The current selector uses the **Project 1–5** labels listed above.
 ```
 
 ```{figure} ../../_static/annotated/opendot-progress.svg
@@ -125,11 +110,11 @@ Wait for the final **Flashing complete! Write verified** message or the verified
 Allow the automatic reset or press RESET with BOOT released if requested. Then return to [Step 3](functions.md) and repeat the visible function tests.
 
 ```{figure} ../../_static/annotated/opendot-success-rgb.svg
-:alt: Actual RGB profile write on COM9: 100%, Flash write verified, and Flashing complete. The ultrasonic profile uses the same installation sequence after changing to its matching wiring and firmware.
+:alt: Actual COM9 verified write of the factory image version 2.5.3-aiot11.3, captured before that image was listed as Project 5.
 :width: 760px
 :align: center
 
-Actual RGB profile write on COM9: 100%, Flash write verified, and Flashing complete. The ultrasonic profile uses the same installation sequence after changing to its matching wiring and firmware.
+Actual COM9 write of the factory image version 2.5.3-aiot11.3: 100%, Flash write verified, and Flashing complete. This same image is now listed as **Project 5**. Projects 1–4 use the same write and verification sequence with their own firmware selection and wiring.
 ```
 
 ## 4.3 Method B — Install offline with ESP Flash Download Tool
@@ -150,28 +135,32 @@ Choose **ChipType: ESP32-S3**, **WorkMode: Develop**, and **LoadMode: UART**, th
 Select ESP32-S3, Develop and UART in the official download tool.
 ```
 
-### B3. Load this kit’s merged image at 0x0
+(kit11-project-flash-offline)=
 
-For the illustrated setup, place the downloaded BIN in the extracted tool folder beside the executable. You can also browse to the BIN in another folder.
+### B3. Load the selected project image at 0x0
 
-In the first file row, browse to **opendot-aiot11-rgb.bin** or **opendot-aiot11-ultrasonic.bin**, matching the Step 2 wiring, select its row checkbox and enter **0x0** in the address field. Leave every other firmware row unchecked. Do not add separate bootloader/partition files alongside this merged BIN.
+Download the chosen project BIN from the Step 4.1 table. Place it in the extracted tool folder beside the executable, or browse to its download location.
 
-Keep **DoNotChgBin** enabled where available so the original image header is preserved. In 3.9.10 and later, SPI mode/speed normally follow the image build settings. Select the actual **COM** port and **460800 BAUD**.
+In the first file row, browse to the selected project image, check that row and enter **0x0** in the address field. Leave all other firmware rows unchecked. Project filenames are:
+
+| Selected project | Merged BIN |
+|---|---|
+| Project 1 — RGB strip | `opendot-aiot11-project1.bin` |
+| Project 2 — Servo | `opendot-aiot11-project2.bin` |
+| Project 3 — Camera conversation + servo | `opendot-aiot11-project3.bin` |
+| Project 4 — Ultrasonic | `opendot-aiot11-project4.bin` |
+| Project 5 — Integrated factory firmware | `opendot-aiot11-project5.bin` (the preinstalled Project 5 release) |
+
+The screenshot below was captured with the factory file's original name, `opendot-aiot11-rgb.bin`. The downloadable Project 5 file uses the Project 5 name and contains the same verified bytes.
+
+Keep **DoNotChgBin** enabled where available so the image header is preserved. In 3.9.10 and later, SPI mode/speed normally follow the image build settings. Select the actual **COM** port and **460800 BAUD**. The offline screenshot demonstrates the merged-image address and serial settings; always select the filename that matches the project wired in Step 3.
 
 ```{figure} ../../_static/annotated/esp-tool-rgb.svg
-:alt: RGB merged image: opendot-aiot11-rgb.bin at 0x0, row checked, actual COM9 selected and 460800 baud.
+:alt: Actual ESP Flash Download Tool screenshot for the Project 5 factory merged image at 0x0, with DoNotChgBin, COM9 and 460800 baud.
 :width: 760px
 :align: center
 
-RGB merged image: opendot-aiot11-rgb.bin at 0x0, row checked, actual COM9 selected and 460800 baud.
-```
-
-```{figure} ../../_static/annotated/esp-tool-ultrasonic.svg
-:alt: Ultrasonic merged image: opendot-aiot11-ultrasonic.bin at 0x0. Choose this file only with TRIG48/ECHO46 wiring and the RGB strip disconnected.
-:width: 760px
-:align: center
-
-Ultrasonic merged image: opendot-aiot11-ultrasonic.bin at 0x0. Choose this file only with TRIG48/ECHO46 wiring and the RGB strip disconnected.
+This actual screenshot shows the Project 5 factory file under its original name; the downloaded Project 5 image is byte-identical. For Projects 1–4, select the matching filename in the table above; the merged-image address, port and baud steps are the same.
 ```
 
 ### B4. Start writing and wait for FINISH
@@ -181,11 +170,11 @@ Click **START**. If download entry fails, hold BOOT, press/release RESET, releas
 The separate **ERASE** action removes all flash contents. Use it only when you intend a clean recovery and have recorded settings you need. Close the online flasher and other serial monitors before using this tool, because one port cannot be owned by two programs.
 
 ```{figure} ../../_static/annotated/esp-tool-finish.svg
-:alt: Actual offline RGB write: FINISH indicates the tool completed the download. This status example applies to the same tool workflow; the file selection above must match your kit.
+:alt: Actual offline Project 5 factory write: FINISH indicates the tool completed the download. Select the matching Project 1–5 BIN before installing another project.
 :width: 760px
 :align: center
 
-Actual offline RGB write: FINISH indicates the tool completed the download. This status example applies to the same tool workflow; the file selection above must match your kit.
+Actual offline Project 5 factory write: FINISH indicates the tool completed the download. Select the matching Project 1–5 BIN before installing another project.
 ```
 
 ### B5. Start the application and repeat the test
@@ -194,31 +183,31 @@ Press RESET with BOOT released. Return to [Step 3](functions.md) and repeat this
 
 ## 4.4 Understand and build the complete source
 
-You do not need to compile to use the factory program or the prebuilt BIN. For development, download the complete source ZIP above, keep its bundled components/resources/licenses, and install ESP-IDF **6.1.x** separately.
+You do not need to compile to use the factory firmware or a prebuilt BIN. For development, download the complete source ZIP above, retain its bundled components, models, display assets and license notices, and install ESP-IDF **6.1.x** separately.
 
-Extract into a short path, for example C:\esp\ESP32S3_AIoT11. In an activated ESP-IDF terminal:
+Extract the ZIP to a short path such as `C:\esp\ESP32S3_AIoT11`. In an activated ESP-IDF terminal, choose the variant matching the project wiring:
 
 ```powershell
-# RGB firmware
-.\build.cmd -Variant rgb
-.\flash.cmd COM9 -Variant rgb
+# Build any one of the five project variants
+.\build.cmd -Variant project1
+.\build.cmd -Variant project2
+.\build.cmd -Variant project3
+.\build.cmd -Variant project4
+.\build.cmd -Variant project5
 
-# Ultrasonic firmware
-.\build.cmd -Variant ultrasonic
-.\flash.cmd COM9 -Variant ultrasonic
+# Optional: flash a selected project through CH343
+.\flash.cmd COM9 -Variant project1
 ```
 
-Replace COM9 with the actual port. The supplied script selects the matching board configuration; do not copy only one .cc file into an empty project.
+Replace `COM9` with your CH343 port and `project1` with the selected project. The matching board builds are `gotry-shield-aiot11-project1` through `gotry-shield-aiot11-project5`. Outputs go to **firmware/project1/** through **firmware/project5/**; each folder contains its merged BIN, application, partitions, speech/UI assets and checksums.
 
-| Source entry | Purpose |
+| Source entry | Project-specific behavior |
 |---|---|
-| main/boards/gotry-shield-aiot11/config.h | Two mutually exclusive GPIO48 profiles and BOOT0 |
-| compact_wifi_board_s3cam.cc | Camera, display, audio and servo tools |
-| aiot_peripherals.h / .cc | DHT11 plus the selected ultrasonic or strip tools |
-| sensor_decode.h | DHT checksum, distance range and brightness logic |
+| `main/boards/gotry-shield-aiot11/config.h` | Selects the GPIO48 owner and enables only the selected strip, servo, DHT11, ultrasonic and camera features |
+| `compact_wifi_board_s3cam.cc` | Keeps BOOT0 listening; initializes the camera in Projects 3 and 5 and registers servo tools in Projects 2, 3 and 5 |
+| `aiot_peripherals.h / .cc` | Registers RGB tools in Projects 1 and 5, ultrasonic in Project 4, and DHT11 in Project 5 |
+| `sensor_decode.h` | Checks DHT frames, ultrasonic range and RGB brightness limits |
 
-The script selects **gotry-shield-aiot11-rgb** or **gotry-shield-aiot11-ultrasonic** through the canonical board build entry. Outputs are placed in **firmware/rgb/** or **firmware/ultrasonic/**. Each folder contains its merged BIN, partition images and SHA256SUMS.txt. GPIO0 remains BOOT and UART0 remains available on CH343 in both builds.
-
-The board-review files on GitHub show the implementation and integration patch. Use the complete ZIP to compile; it includes the application, models, UI assets, vendored components and their licenses. ESP-IDF and the compiler are installed separately.
+GPIO0 remains the BOOT button and UART0 stays available through CH343. The full source ZIP includes the XiaoZhi application, models, UI assets, managed components and their licenses. ESP-IDF and the compiler are installed separately.
 
 **Continue:** [Return to Step 3 and test the restored program](functions.md).

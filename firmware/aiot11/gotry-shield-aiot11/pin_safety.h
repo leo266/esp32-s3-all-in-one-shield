@@ -58,9 +58,9 @@ constexpr bool PinsAreIndependent() {
 }
 static_assert(PinsAreIndependent(),
               "AIoT peripherals overlap each other, LCD, audio, camera, PSRAM or UART");
-static_assert(BOOT_BUTTON_GPIO == GPIO_NUM_0, "Both profiles must retain BOOT click-to-talk");
-static_assert(AIOT_HAS_STRIP + AIOT_HAS_ULTRASONIC == 1,
-              "GPIO48 must have exactly one peripheral owner per firmware");
+static_assert(BOOT_BUTTON_GPIO == GPIO_NUM_0, "All projects must retain BOOT click-to-talk");
+static_assert(AIOT_HAS_STRIP + AIOT_HAS_ULTRASONIC <= 1,
+              "GPIO48 can have at most one peripheral owner per firmware");
 static_assert(SERVO_GPIO != GPIO_NUM_46 && AIOT_DHT_GPIO != GPIO_NUM_46 &&
                   AIOT_TRIG_GPIO != GPIO_NUM_46 && AIOT_STRIP_GPIO != GPIO_NUM_46,
               "GPIO46 is input only; use it for ECHO, never an output");

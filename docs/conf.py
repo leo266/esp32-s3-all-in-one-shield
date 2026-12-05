@@ -1,7 +1,7 @@
 project = 'opendot ESP32-S3 CAM Kits'
 author = 'opendot'
 copyright = '2026, opendot'
-release = '1.2'
+release = '1.5.0'
 extensions = ['myst_parser', 'sphinx_design']
 source_suffix = {'.md': 'markdown'}
 root_doc = 'index'

@@ -1,6 +1,6 @@
 # 3-item CAM Starter Kit
 
-Start with the hardware and USB checks. This kit has no display or audio modules.
+Use the supplied GC0308 camera from your phone or browser. The AP Camera program creates **ESP32S3 CAM**, with **no password**; connect and open **http://192.168.4.1**. This kit needs no display or audio modules. If that hotspot is not present, install the matching program in Step 4 first.
 
 ```{figure} ../../_static/approved/kit3/主图.png
 :alt: The 3-item package. Identify your parts before connecting power.

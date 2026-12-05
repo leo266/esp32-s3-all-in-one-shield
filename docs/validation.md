@@ -1,5 +1,21 @@
 # Validation and physical test record
 
+## Three-item AP Camera, 2026-12-05
+
+**1.0.0-apcam** is a separate ESP-IDF 6.1 application for the supplied N16R8 / GC0308 board. It uses the three kit items, with no display or audio modules. Its network is **ESP32S3 CAM**, open authentication with no password, at **http://192.168.4.1**.
+
+| Check | Evidence and result |
+|---|---|
+| Build and delivery | ESP-IDF 6.1 build succeeded. The merged 0x0 image is 1,017,024 bytes, SHA-256 `19638e783f6442fca62dbe5e291e03341091592bfb41525a100209878ebbba4c`. The public image has blank NVS and matches the documentation download and installer catalog. |
+| Actual GC0308 capture | The final build produced 484 real 320 × 240 JPEGs through its UART diagnostic path during the browser session, with zero capture failures in that recorded interval. Decoding confirmed the image dimensions. Free heap remained approximately 8.45 MB. This verifies the camera/capture path, not wireless throughput. |
+| Browser controls | The built-in browser loaded the unmodified embedded HTML through a development-only COM9 USB bridge. Live view, pause/resume, reconnect and Save photo were exercised against real camera captures; the downloaded JPEG decoded at 320 × 240. Published interface screenshots come from this session. The bridge is absent from customer setup and the complete firmware archive. |
+| Online installation | The local opendot release candidate physically wrote this exact image to COM9 through Chrome Web Serial at 460800. The 1,017,024-byte write completed with matching file/device MD5 and successful reset. The tutorial includes real progress and verified completion captures for the selected AP Camera application. |
+| Offline installation | Espressif Flash Download Tool 3.9.11 wrote the same merged image at 0x0 on COM9 at 460800 and reached FINISH. A separate captured status detail records this AP Camera write. After leaving download mode, the application reported camera ready and DHCP running. |
+| Hotspot connection correction | An earlier prototype allowed association but did not restart DHCP after setting the static AP address. The application now explicitly restarts the DHCP server. Post-reset diagnostics confirm `dhcp_running: true`; the previous failed phone connection is not counted as a pass. |
+| Wireless acceptance | **Pending phone retest after the DHCP correction.** The development computer has no Wi-Fi adapter. USB camera/UI tests do not establish a working phone-to-board wireless session. This release candidate remains under validation until association, address assignment and changing browser pictures are confirmed. |
+
+The complete source package includes the application, embedded English page, camera/JPEG components, original licenses, build/flash scripts and this same merged BIN. The source ZIP passed CRC and required-file checks. Private settings backups, raw serial logs and the USB bridge are not published.
+
 ## Two 11-item firmwares, 2026-12-04–05
 
 Version **2.5.3-aiot11.3** provides two separate peripheral configurations. Both preserve the display, microphone, amplifier, camera and physical BOOT click-to-talk button. GPIO0 is dedicated to BOOT.

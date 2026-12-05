@@ -12,7 +12,7 @@ Each kit has its own complete four-step path: **1. Hardware specifications → 2
 :link-type: doc
 :img-top: _static/approved/kit3/主图.png
 
-Assemble the boards, identify the connectors and establish a USB data connection.
+Connect to ESP32S3 CAM and view the camera at 192.168.4.1, with pause/resume and photo download.
 +++
 Open the 3-item tutorial →
 :::
@@ -54,8 +54,11 @@ Open the 11-item tutorial →
 | Shield + S3 CAM + USB data cable | Yes | Yes | Yes | Yes |
 | Camera live view on ST7789 | Add a display | Yes | Separate preview firmware | Separate preview firmware |
 | Microphone, amplifier and speaker | — | — | Yes | Yes |
+| Local Wi-Fi browser camera | Yes, AP Camera | Separate AP Camera application | Separate AP Camera application | Separate AP Camera application |
 | Cloud conversation and camera questions | — | — | Yes | Yes |
 | Servo, temperature/humidity, distance and RGB tools | — | — | — | Two selectable peripheral firmwares |
+
+The 3-item AP Camera program creates **ESP32S3 CAM** with **no password**. Join its Wi-Fi and open **http://192.168.4.1**; install the matched program from its Step 4 if needed.
 
 Each kit includes its own online/offline flashing instructions and matched source downloads in Step 4. Select the package above and follow that tutorial in order.
 

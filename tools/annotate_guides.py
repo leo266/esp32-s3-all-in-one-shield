@@ -31,7 +31,8 @@ if (S/'esp-tool-chip.png').exists():
   if (S/'opendot-device.png').exists():
    annotate(S/'opendot-device.png',f'opendot-device-kit{n}.svg',[
     (f'Choose the {n}-item package',360,500,tx,438,20)],canvas_size=(1121,570))
-  if n != 11 and (S/f'opendot-kit{n}.png').exists():
+  # Kit 3 has AP Camera-specific captures and its own annotation generator.
+  if n not in (3,11) and (S/f'opendot-kit{n}.png').exists():
    label={4:'Camera live preview',7:'XiaoZhi voice & vision'}.get(n,'Hardware starter')
    version={4:'1.0.0',7:'2.5.3'}.get(n,'No firmware')
    annotate(S/f'opendot-kit{n}.png',f'opendot-firmware-kit{n}.svg',[

@@ -9,6 +9,7 @@ The instructions are based on local engineering files and rewritten for this har
 | ESP32S3_Camera_Live_Preview v1.0.0 main/main.cc | Camera/LCD pins, RGB565 240 × 240, byte-swap key, SPI settings and counters |
 | ESP32S3_Xiaozhi_MCP_Control v2.5.3 | GC0308 voice/vision, English resources, Hi ESP, audio pins and existing servo control |
 | New gotry-shield-aiot11 board | Two peripheral profiles, retained BOOT, DHT11, ultrasonic and WS2812 tools |
+| New opendot AP Camera main/main.cc and main/index.html | Kit 3 GC0308 capture, open ESP32S3 CAM hotspot, DHCP, local browser UI and photo download |
 
 The old schematic preview contains a “6–9 V to 5 V” block title. The later approved product notes specify 7–12 V DC, which this manual follows. They do not establish a universal barrel connector size, polarity or board continuous-current rating.
 
@@ -17,6 +18,7 @@ Primary online references:
 - [Espressif ESP32-S3 datasheet](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
 - [Espressif camera driver 2.1.8, including GC0308 format/resolution table](https://components.espressif.com/components/espressif/esp32-camera/versions/2.1.8/readme)
 - [ESP-IDF 6.1 installation](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/get-started/index.html)
+- [ESP-IDF HTTP server](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/api-reference/protocols/esp_http_server.html)
 - [esptool flash commands](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/basic-commands.html)
 - [XiaoZhi upstream source and license](https://github.com/78/xiaozhi-esp32)
 - [XiaoZhi MCP usage](https://github.com/78/xiaozhi-esp32/blob/main/docs/mcp-usage.md)
@@ -34,7 +36,9 @@ The [official XiaoZhi Wi-Fi/binding guide](https://docs.xiaozhi.me/en/getting-st
 
 The current opendot installer uses [Espressif esptool-js](https://github.com/espressif/esptool-js) 0.7.1 and noble-hashes 2.0.1 with their license notices. Its interface is independently implemented around the device / firmware / version and shared-actions layout of the [selected reference installer](https://lafvintech.github.io/Lafvin_Web_Flasher/). It is hosted from [leo266/opendot-web-flasher](https://github.com/leo266/opendot-web-flasher). Catalog entries use matching local firmware images and SHA-256 values. GitHub Pages serves the HTTPS application; Read the Docs serves this tutorial.
 
-The offline instructions were checked against [Espressif's ESP32-S3 Flash Download Tool guide](https://docs.espressif.com/projects/esp-test-tools/en/latest/esp32s3/production_stage/tools/flash_download_tool.html). Configuration screenshots were captured from the vendor's official Windows tool, version 3.9.11, with the actual kit BIN names at merged address 0x0. The screenshots show setup before writing and do not represent a successful local flash. New opendot interface captures are from the published installer. Browser chrome and unrelated desktop content are excluded from published images.
+The offline instructions were checked against [Espressif's ESP32-S3 Flash Download Tool guide](https://docs.espressif.com/projects/esp-test-tools/en/latest/esp32s3/production_stage/tools/flash_download_tool.html). Configuration screenshots were captured from the vendor's official Windows tool, version 3.9.11, with the actual kit BIN names at merged address 0x0. Separate FINISH details record actual completed writes, identified by application in their captions. Kit 3 AP Camera installer captures use the local release candidate and a real COM9 write; the earlier application captures use the published installer. Browser chrome and unrelated desktop content are excluded from published images.
+
+The Kit 3 connection map is code-drawn from the firmware's SSID, open authentication and local URL; it is not an operating-system Wi-Fi screenshot. Its browser interface screenshots show the unmodified embedded UI and real GC0308 JPEGs, transported through a development-only COM9 USB diagnostic bridge because the test computer had no wireless adapter. They establish the visible UI and camera capture behavior. Wireless association, DHCP and page access require the separate phone test described in the validation record. The bridge is not part of customer setup or the downloadable firmware project.
 
 The seven Kit 11 wiring figures are code-drawn from the two firmware pin profiles: common servo14/DHT11 DATA3, RGB DIN48, or ultrasonic TRIG48/ECHO46. GPIO0 remains BOOT. The product owner confirmed the supplied ultrasonic variant supports 3.3–5 V, requested 3.3 V peripheral power, and confirmed the tested wiring. These figures apply to that supplied hardware at 3.3 V; they are not a wiring specification for every replacement module.
 

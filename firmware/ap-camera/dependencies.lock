@@ -1,0 +1,17 @@
+dependencies:
+  esp_jpeg:
+    dependencies: []
+    source:
+      path: components/esp_jpeg
+      type: local
+    version: 1.3.1
+  idf:
+    source:
+      type: idf
+    version: 6.1.0
+direct_dependencies:
+- espressif/esp_jpeg
+- idf
+manifest_hash: 35ef3e4fa8dba164c47acb278aff96fc5a359c677fb60678d56bda14cb9892a9
+target: esp32s3
+version: 3.0.0

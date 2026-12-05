@@ -6,7 +6,9 @@ English Sphinx / Read the Docs project for the 3-, 4-, 7- and 11-item ESP32-S3 N
 - Installer: https://leo266.github.io/opendot-web-flasher/
 - Installer source: https://github.com/leo266/opendot-web-flasher
 
-The entrance has four approved product-image cards. Every kit has its own complete path: Step 1 hardware specifications and manual, Step 2 connections, Step 3 factory function tests, Step 4 online/offline recovery and source. Kits4/7/11 ship programmed. No kit requires customers to find instructions in shared pages.
+The entrance has four approved product-image cards. Every kit has its own complete path: Step 1 hardware specifications and manual, Step 2 connections, Step 3 function tests, Step 4 online/offline installation and source. Kits4/7/11 ship programmed. No kit requires customers to find instructions in shared pages.
+
+Kit3 adds the standalone **AP Camera 1.0.0-apcam** application. The board creates **ESP32S3 CAM**, an open hotspot with **no password**. A connected phone or Wi-Fi-equipped computer opens **http://192.168.4.1** to view the GC0308 picture, pause/resume, reconnect or save a fresh JPEG. Its complete source ZIP includes the camera/JPEG components, local English UI, licenses and Windows build/flash scripts. See the validation record for the distinction between camera/USB browser checks and wireless acceptance.
 
 Kit11 version2.5.3-aiot11.3 provides two firmware profiles. Both retain BOOT0 click-to-talk, voice/vision, servo14 and DHT11 DATA3. RGB uses strip DIN48; ultrasonic uses TRIG48/ECHO46 with the strip disconnected. All supplied peripherals use Shield3V3 and common ground in the tested setup; the supplied ultrasonic module is 3.3–5V-compatible and uses direct ECHO at3.3V. LCD, microphone and amplifier assignments are unchanged.
 
@@ -28,7 +30,7 @@ All customer tutorial content is served by RTD. GitHub hosts the source reposito
 
 ## Firmware source
 
-The 4-item preview and 7-item assistant retain their original supplied release versions. The complete Kit11 dual-firmware source is attached to v1.3.0. It includes application code, models, UI resources, vendored dependencies, licenses, and build/flash scripts. ESP-IDF6.1.x and compiler installation are separate.
+The 4-item preview and 7-item assistant retain their original supplied release versions. Kit3 AP Camera is packaged for v1.4.0. Its review source is in firmware/ap-camera; the complete source ZIP also bundles its components. The complete Kit11 dual-firmware source remains attached to v1.3.0. It includes application code, models, UI resources, vendored dependencies, licenses, and build/flash scripts. ESP-IDF6.1.x and compiler installation are separate.
 
 The firmware/aiot11 directory contains the board, Kconfig/configuration, build entry scripts and integration patch for review. Build the full source ZIP, not this board directory alone:
 

@@ -191,6 +191,4 @@ Replace COM9 with the actual CH343 port. The build produces **opendot-ap-camera.
 
 The preview is **320 × 240 color** at JPEG quality 60. HTTP GET **/** serves the page, **/stream** provides continuous MJPEG on port 81, **/status** reports the stream frame counter and readiness, and **/capture** returns a fresh JPEG. A failed capture returns an error; the page retries instead of showing a false success. Images stay on the local connection and are not uploaded to a cloud service.
 
-See the [validation record](../../validation.md) for the actual firmware, browser and wireless test scope.
-
 **Continue:** [Step 3 — Connect to the hotspot and test the camera](functions.md).

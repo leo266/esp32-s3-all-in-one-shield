@@ -21,7 +21,6 @@ Project 1–4 binaries are build-verified release images; each focused image has
 - **Checksums:** {download}`SHA256SUMS.txt <../../_static/downloads/SHA256SUMS.txt>`.
 - **Complete five-project source:** [ESP32S3_AIoT11_Five_Project_Source.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.5.0/ESP32S3_AIoT11_Five_Project_Source.zip).
 - **Hardware wiring:** [Step 2 — standard Project 5 connections](connections.md); each focused project has its wiring directly in [Step 3](functions.md).
-- **Build and hardware notes:** [validation record](../../validation.md).
 
 The online and offline tools install the same merged BIN at offset **0x0**. The LCD on LCD2/BL38, audio, GC0308 camera ribbon and GPIO0 BOOT button remain fixed. The camera is initialized only in Projects 3 and 5; DHT11 is initialized only in Project 5.
 ## 4.2 Method A — Install online with opendot

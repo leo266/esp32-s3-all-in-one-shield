@@ -170,7 +170,15 @@ Reference access choice. Read the current service terms before choosing Start Us
 
 ### 3.1.9 Configure the voice, language and role
 
-Open the agent's role settings. Give it a recognizable name, set **English** as the dialogue language, choose an available voice and model, and enter the behavior you want.
+Open the agent's role settings. Give it a recognizable name, choose your preferred dialogue language (**English** is used in this tutorial's examples), select an available voice and model, and enter the behavior you want.
+
+```{tip}
+**Choose the language you want to speak with XiaoZhi.** The **Dialogue Language** setting controls the main language of your conversations. For example, for a Spanish conversation, select **Spanish / Español**, choose a voice for that language and preview it.
+
+Common dialogue-language choices include **English, Spanish, Mandarin Chinese, Cantonese, Japanese, Korean, French, German, Italian, Portuguese, Russian, Arabic, Vietnamese, Indonesian, Hindi, Thai, Turkish, Polish, Dutch and Malay**. Check the language dropdown in your own [XiaoZhi Console](https://xiaozhi.me/console/agents) for the available choices; languages and voices can vary with the selected service and account.
+
+Make the role's reply-language instruction match your selection. For Spanish, change the example's first line from `Answer in English.` to `Answer in Spanish.` Click **Save**, reconnect or restart the device, then try a short conversation in your chosen language. Speak the tutorial's example commands in that language too. See the [official role, voice and model settings guide](https://docs.xiaozhi.me/en/console/).
+```
 
 ```{figure} ../../_static/annotated/reference-role.svg
 :alt: Dialogue language, voice and role configuration
@@ -204,7 +212,7 @@ Save the role configuration. Choose from the models available to your own accoun
 
 ### 3.1.10 Test the first conversation
 
-Wait for standby. Say **Hi ESP**, then “Hello. Please answer in English.” You can also short-press BOOT in standby. Check speech recognition, speaker playback and the display's conversation state.
+Wait for standby, then say **Hi ESP** or short-press BOOT. Start a conversation in the language you selected. For English, say “Hello. Please answer in English.” For Spanish, try “Hola. Por favor, responde en español.” Check speech recognition, speaker playback and the display's conversation state.
 
 The following cases show how to test conversation, camera questions and the available hardware. Check each visible result yourself.
 

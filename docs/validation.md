@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Validation and physical test record
 
 ## Three-item AP Camera, 2026-12-05

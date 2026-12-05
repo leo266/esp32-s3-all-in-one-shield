@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Sources, provenance and limits
 
 The instructions are based on local engineering files and rewritten for this hardware. Product cards and illustrated lessons use the user-approved high-resolution kit image set; some product artwork was AI-assisted and is not an electrical wiring authority. Use the pin tables and source configuration for wiring.

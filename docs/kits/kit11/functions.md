@@ -172,7 +172,15 @@ Reference access choice. Read the current service terms before choosing Start Us
 
 ### 3.1.9 Configure the voice, language and role
 
-Open the agent's role settings. Give it a recognizable name, set **English** as the dialogue language, choose an available voice and model, and enter the behavior you want.
+Open the agent's role settings. Give it a recognizable name, choose your preferred dialogue language (**English** is used in this tutorial's examples), select an available voice and model, and enter the behavior you want.
+
+```{tip}
+**Choose the language you want to speak with XiaoZhi.** The **Dialogue Language** setting controls the main language of your conversations. For example, for a Spanish conversation, select **Spanish / Español**, choose a voice for that language and preview it.
+
+Common dialogue-language choices include **English, Spanish, Mandarin Chinese, Cantonese, Japanese, Korean, French, German, Italian, Portuguese, Russian, Arabic, Vietnamese, Indonesian, Hindi, Thai, Turkish, Polish, Dutch and Malay**. Check the language dropdown in your own [XiaoZhi Console](https://xiaozhi.me/console/agents) for the available choices; languages and voices can vary with the selected service and account.
+
+Make the role's reply-language instruction match your selection. For Spanish, change the example's first line from `Answer in English.` to `Answer in Spanish.` Click **Save**, reconnect or restart the device, then try a short conversation in your chosen language. Speak the tutorial's example commands in that language too. See the [official role, voice and model settings guide](https://docs.xiaozhi.me/en/console/).
+```
 
 ```{figure} ../../_static/annotated/reference-role.svg
 :alt: Dialogue language, voice and role configuration
@@ -206,7 +214,7 @@ The supplied peripherals use device-side MCP tools over the existing XiaoZhi con
 
 ### 3.1.10 Test the first conversation
 
-Wait for standby. Say **Hi ESP**, then “Hello. Please answer in English.” You can also short-press BOOT in standby. Check speech recognition, speaker playback and the display's conversation state.
+Wait for standby, then say **Hi ESP** or short-press BOOT. Start a conversation in the language you selected. For English, say “Hello. Please answer in English.” For Spanish, try “Hola. Por favor, responde en español.” Check speech recognition, speaker playback and the display's conversation state.
 
 The following cases show how to test conversation, camera questions and the available hardware. Check each visible result yourself.
 
@@ -245,7 +253,7 @@ Confirm **strip DIN → S48**, **servo signal → S14**, and **DHT11 DATA → S3
 
 ### Test RGB, servo and room temperature/humidity
 
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
+```{figure} ../../_static/approved/kit11/project5-temperature-servo.png
 :alt: Example integrated Project 5 dialogue using room temperature, humidity and the servo.
 :width: 760px
 :align: center
@@ -282,7 +290,7 @@ Compare any claimed current forecast with a current weather source. A plausible 
 
 The factory Project 5 also includes camera conversation. Keep the GC0308 cable seated and wait for XiaoZhi to reach standby.
 
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI识别车辆与舵机开门_英文应用场景_v2_去标志.png
+```{figure} ../../_static/approved/kit11/project5-camera-servo.png
 :alt: Project 5 camera dialogue example. Ask for a new image and check the answer yourself.
 :width: 760px
 :align: center
@@ -298,17 +306,25 @@ Project 5 camera example. Request a fresh capture and check its description agai
 
 If the assistant cannot see, check that your selected XiaoZhi model/service supports images and that the role permits camera tool use. Each camera question captures a still image for the configured vision service. Point the camera only at a scene you intend to send to that service, and check its description yourself.
 
-### Try ordinary and multilingual conversation
+### Test the RGB LED strip with MCP
 
-Use the same microphone and speaker to ask general questions or practice a language. This standard XiaoZhi conversation works alongside the Project 5 MCP tools. The illustration is a dialogue example; its text is not a measurement from this particular kit.
+Use your voice to control the eight-pixel RGB strip while keeping all Project 5 peripherals connected. Confirm **DIN → S48**, **power → 3V3** and **GND → G** against the Step 2 wiring diagram before powering on.
 
-```{figure} ../../_static/approved/kit11/xiaozhi_AI多语言对话_英文应用场景_v1.png
-:alt: Example general multilingual XiaoZhi conversation on the integrated factory firmware.
+```{figure} ../../_static/approved/kit11/project5-rgb-strip.png
+:alt: Project 5 RGB strip conversation example: ask XiaoZhi to turn all eight LEDs blue using an MCP tool.
 :width: 760px
 :align: center
 
-Example multilingual dialogue on Project 5.
+Project 5 RGB example — ask for blue and check all eight LEDs. Use the Step 2 diagram for the actual pin connections.
 ```
+
+1. Wait for standby, then say **Hi ESP** or short-press BOOT.
+2. Say “Turn the LED strip blue.” Check that all eight pixels turn blue.
+3. Ask for red, then green, and check the strip after each request.
+4. Say “Set strip pixel index 0 to red,” then “Set strip pixel index 7 to blue.” These are the first and eighth LEDs.
+5. Say “Turn the LED strip off” and confirm the pixels go dark.
+
+The assistant should use `self.strip.set_color`, `self.strip.set_pixel` and `self.strip.off`. A spoken reply should be followed by the visible change on the strip. Project 5 limits each RGB channel to 64/255, and the onboard RGB LED mirrors strip pixel 0. If the strip does not respond, power off and check DIN direction, GPIO48, 3V3 and the ground connection.
 
 **Optional learning projects:** Projects 1–4 below test individual peripherals and camera/servo functions. You can skip them when using the factory Project 5 application. Each project includes its own wiring and firmware selection. We provide the source code in [Step 4](firmware.md) so you can study the implementation and adapt it for your own projects.
 
@@ -437,7 +453,7 @@ Power off before wiring. Connect the supplied **3.3–5 V-compatible** sensor **
 
 The firmware should call `self.ultrasonic.read_distance`. It uses a nominal 343 m/s sound speed and accepts pulses corresponding to 2–400 cm. The worker waits at most 50 ms and rejects stale samples. These limits do not guarantee accuracy over the full range; target shape, angle and room conditions affect the echo. Power off before changing the sensor wires.
 
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_超声波测距_英文应用场景_v1.png
+```{figure} ../../_static/approved/kit11/project4-ultrasonic-mcp.png
 :alt: Example MCP distance measurement dialogue. Compare the reported distance with your ruler measurement.
 :width: 760px
 :align: center

@@ -42,7 +42,7 @@ Open the 7-item tutorial →
 :link-type: doc
 :img-top: _static/approved/kit11/主图.png
 
-Use voice and camera conversation with either RGB + servo + DHT11 or ultrasonic + servo + DHT11 firmware.
+Start with the preinstalled Project 5: voice, camera, RGB strip, servo and DHT11. Explore four standalone projects when you want to learn each function.
 +++
 Open the 11-item tutorial →
 :::
@@ -56,13 +56,13 @@ Open the 11-item tutorial →
 | Microphone, amplifier and speaker | — | — | Yes | Yes |
 | Local Wi-Fi browser camera | Yes, AP Camera | Separate AP Camera application | Separate AP Camera application | Separate AP Camera application |
 | Cloud conversation and camera questions | — | — | Yes | Yes |
-| Servo, temperature/humidity, distance and RGB tools | — | — | — | Two selectable peripheral firmwares |
+| Servo, temperature/humidity, distance and RGB tools | — | — | — | Five selectable project firmwares |
 
 The 3-item AP Camera program creates **ESP32S3 CAM** with **no password**. Join its Wi-Fi and open **http://192.168.4.1**; install the matched program from its Step 4 if needed.
 
 Each kit includes its own online/offline flashing instructions and matched source downloads in Step 4. Select the package above and follow that tutorial in order.
 
-The 11-item kit uses two peripheral profiles because GPIO48 connects to the strip DIN or ultrasonic TRIG. BOOT remains available in both. The live-preview and cloud-assistant programs are separate applications. Installing one replaces the other. In the assistant, a camera question takes a still image for analysis; the assistant screen does not continuously show the preview application.
+The 11-item kit ships with integrated **Project 5**. Its optional Projects 1–4 let you test individual functions with their own wiring and source code. GPIO48 is used for strip DIN in Projects 1 and 5, or ultrasonic TRIG in Project 4; connect only the peripherals listed for your selected project. BOOT remains available. The live-preview and cloud-assistant programs are separate applications. Installing one replaces the other. In the assistant, a camera question takes a still image for analysis; the assistant screen does not continuously show the preview application.
 
 ```{toctree}
 :maxdepth: 2
@@ -72,12 +72,4 @@ kits/kit3/index
 kits/kit4/index
 kits/kit7/index
 kits/kit11/index
-```
-
-```{toctree}
-:maxdepth: 1
-:caption: Reference information
-
-validation
-references
 ```

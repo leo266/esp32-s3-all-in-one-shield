@@ -33,7 +33,7 @@ Use CH343 USB-C. Release BOOT before pressing RESET to start the installed appli
 |---|---|
 | Wi-Fi network / SSID | **ESP32S3 CAM** |
 | Password | **None — open hotspot** |
-| Network | 2.4 GHz local camera hotspot |
+| Network | 2.4 GHz local camera hotspot, channel 9 |
 | Internet access | Not provided; this is normal |
 
 1. Open Wi-Fi settings on the viewing device and select **ESP32S3 CAM**.
@@ -72,7 +72,9 @@ Check the camera picture, live connection indicator and increasing frame count.
 2. Move it slowly, then move your hand into and out of view.
 3. Confirm the displayed scene changes. Keep the board powered and check the connection for at least one minute.
 
-The default image is **320 × 240**. The sensor supplies RGB565, which the board converts to JPEG for the browser. Refresh speed depends on capture, encoding, signal and the viewing device. Some delay is normal; this is not an Internet video stream or a USB webcam.
+The current firmware sends **320 × 240 color** frames as a continuous MJPEG stream. GC0308 sends YUV422 pixels to the ESP32-S3 JPEG encoder; JPEG quality is set to 60. The board-side capture-and-encode benchmark averaged **30.6 frames per second** over 1,200 frames. An on-board TCP loopback test delivered **26.2 frames per second**; neither test uses a phone over Wi-Fi. Your browser shows the live stream rate. The actual wireless rate depends on the phone, distance and radio conditions.
+
+For the best live rate, use one viewer at a time, keep the browser page in the foreground, stay near the board, and use bright, even lighting. Small text and fine details may look soft at this resolution. Select **Pause live view** when you do not need a moving picture. This local camera does not record video or act as a USB webcam.
 
 ## 3.5 Pause and resume
 

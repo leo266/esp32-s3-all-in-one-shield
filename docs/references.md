@@ -10,6 +10,7 @@ The instructions are based on local engineering files and rewritten for this har
 | ESP32S3_Xiaozhi_MCP_Control v2.5.3 | GC0308 voice/vision, English resources, Hi ESP, audio pins and existing servo control |
 | New gotry-shield-aiot11 board | Two peripheral profiles, retained BOOT, DHT11, ultrasonic and WS2812 tools |
 | New opendot AP Camera main/main.cc and main/index.html | Kit 3 GC0308 capture, open ESP32S3 CAM hotspot, DHCP, local browser UI and photo download |
+| [AP camera sample firmware ZIP](https://lafvin-smart-robot-car-with-camera.readthedocs.io/en/latest/_static/ESP32S3_Cam_Main_V1.zip) supplied by the product owner | Compared its OV3660 JPEG-output pipeline and tested 2.4 GHz AP settings. The kit uses GC0308, which supports YUV422/RGB565 but not JPEG sensor output, so its capture and encoding path is adapted to GC0308 rather than copied from the OV3660 example. |
 
 The old schematic preview contains a “6–9 V to 5 V” block title. The later approved product notes specify 7–12 V DC, which this manual follows. They do not establish a universal barrel connector size, polarity or board continuous-current rating.
 

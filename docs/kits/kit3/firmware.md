@@ -9,12 +9,12 @@ If this application is already installed, use [Step 3](functions.md). Installing
 | Item | This kit |
 |---|---|
 | Application | local Wi-Fi browser camera |
-| Version | 1.0.0-apcam |
+| Version | 1.3.0-apcam |
 | Target | ESP32-S3 N16R8, GC0308 |
 | Firmware | {download}`opendot-ap-camera.bin <../../_static/downloads/opendot-ap-camera.bin>` |
 | Write address | **0x0**, merged image |
 | Hash manifest | {download}`SHA256SUMS.txt <../../_static/downloads/SHA256SUMS.txt>` |
-| Complete source | [Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.0.0.zip) |
+| Complete source | [Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip) |
 
 ## 4.2 Method A — Install online with opendot
 
@@ -32,7 +32,7 @@ Use CH343 for either installation method; BOOT and RESET are used only if downlo
 
 ### A2. Select this device, firmware and version
 
-Open [the preselected 3-item opendot installer](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit3&demo=ap-camera). In Flash Pipeline, confirm your package picture under **Select device**, the matched **Firmware**, and version **1.0.0-apcam**. Open Version Notes to review the hardware requirements.
+Open [the preselected 3-item opendot installer](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit3&demo=ap-camera). In Flash Pipeline, confirm your package picture under **Select device**, the matched **Firmware**, and version **1.3.0-apcam**. Open Version Notes to review the hardware requirements.
 
 ```{figure} ../../_static/annotated/opendot-device-kit3.svg
 :alt: Choose this kit by its package picture.
@@ -170,7 +170,7 @@ Press RESET with BOOT released. Return to [Step 3](functions.md) and repeat this
 
 ## 4.4 Understand and build the complete source
 
-Download [ESP32S3_AP_Camera_v1.0.0.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.0.0.zip). It contains the application, English web UI, camera/JPEG dependencies and licenses. ESP-IDF **6.1.x** and its compiler are installed separately.
+Download [ESP32S3_AP_Camera_v1.3.0.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip). It contains the application, English web UI, camera/JPEG dependencies and licenses. ESP-IDF **6.1.x** and its compiler are installed separately.
 
 Extract the entire archive to a short path, for example **C:\esp\opendot_ap_camera**. In an activated ESP-IDF terminal:
 
@@ -183,13 +183,13 @@ Replace COM9 with the actual CH343 port. The build produces **opendot-ap-camera.
 
 | Source entry | What it does |
 |---|---|
-| main/main.cc — initialize_camera / capture_jpeg | Configure GC0308 pins, capture RGB565 and encode fresh JPEGs |
-| start_ap / start_web | Create the open ESP32S3 CAM hotspot, DHCP at 192.168.4.1 and local HTTP server |
-| main/index.html | Serve the complete browser UI, live view, pause/resume, reconnect and photo download |
+| main/main.cc — initialize_camera / capture_jpeg | Configure GC0308, capture 320 × 240 YUV422 and encode JPEG frames with Espressif esp_new_jpeg |
+| start_ap / start_web / stream_handler | Create the open ESP32S3 CAM hotspot, DHCP at 192.168.4.1 and continuous MJPEG stream on port 81 |
+| main/index.html | Serve the complete browser UI, stream status, pause/resume, reconnect and photo download |
 | sdkconfig.defaults / partitions.csv | ESP32-S3 N16R8 settings and factory application layout |
 | components | Bundled camera and JPEG components with original notices |
 
-The default preview is 320 × 240. HTTP GET **/** serves the page, **/status** reports readiness, and **/capture** returns a fresh JPEG. A failed capture returns an error; the page retries instead of showing a false success. The board does not upload images to a cloud service.
+The preview is **320 × 240 color** at JPEG quality 60. HTTP GET **/** serves the page, **/stream** provides continuous MJPEG on port 81, **/status** reports the stream frame counter and readiness, and **/capture** returns a fresh JPEG. A failed capture returns an error; the page retries instead of showing a false success. Images stay on the local connection and are not uploaded to a cloud service.
 
 See the [validation record](../../validation.md) for the actual firmware, browser and wireless test scope.
 

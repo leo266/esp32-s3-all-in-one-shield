@@ -2,19 +2,19 @@
 
 ## Three-item AP Camera, 2026-12-05
 
-**1.0.0-apcam** is a separate ESP-IDF 6.1 application for the supplied N16R8 / GC0308 board. It uses the three kit items, with no display or audio modules. Its network is **ESP32S3 CAM**, open authentication with no password, at **http://192.168.4.1**.
+**1.3.0-apcam** is a separate ESP-IDF 6.1 application for the supplied N16R8 / GC0308 board. It uses the three kit items, with no display or audio modules. Its 2.4 GHz network is **ESP32S3 CAM**, open authentication with no password, at **http://192.168.4.1**. It uses Wi-Fi channel 9 and 19.5 dBm transmit power to match the user-tested camera reference settings.
 
 | Check | Evidence and result |
 |---|---|
-| Build and delivery | ESP-IDF 6.1 build succeeded. The merged 0x0 image is 1,017,024 bytes, SHA-256 `19638e783f6442fca62dbe5e291e03341091592bfb41525a100209878ebbba4c`. The public image has blank NVS and matches the documentation download and installer catalog. |
-| Actual GC0308 capture | The final build produced 484 real 320 × 240 JPEGs through its UART diagnostic path during the browser session, with zero capture failures in that recorded interval. Decoding confirmed the image dimensions. Free heap remained approximately 8.45 MB. This verifies the camera/capture path, not wireless throughput. |
-| Browser controls | The built-in browser loaded the unmodified embedded HTML through a development-only COM9 USB bridge. Live view, pause/resume, reconnect and Save photo were exercised against real camera captures; the downloaded JPEG decoded at 320 × 240. Published interface screenshots come from this session. The bridge is absent from customer setup and the complete firmware archive. |
-| Online installation | The local opendot release candidate physically wrote this exact image to COM9 through Chrome Web Serial at 460800. The 1,017,024-byte write completed with matching file/device MD5 and successful reset. The tutorial includes real progress and verified completion captures for the selected AP Camera application. |
-| Offline installation | Espressif Flash Download Tool 3.9.11 wrote the same merged image at 0x0 on COM9 at 460800 and reached FINISH. A separate captured status detail records this AP Camera write. After leaving download mode, the application reported camera ready and DHCP running. |
-| Hotspot connection correction | An earlier prototype allowed association but did not restart DHCP after setting the static AP address. The application now explicitly restarts the DHCP server. Post-reset diagnostics confirm `dhcp_running: true`; the previous failed phone connection is not counted as a pass. |
-| Wireless acceptance | **Pending phone retest after the DHCP correction.** The development computer has no Wi-Fi adapter. USB camera/UI tests do not establish a working phone-to-board wireless session. This release candidate remains under validation until association, address assignment and changing browser pictures are confirmed. |
+| Build and delivery | ESP-IDF 6.1 build succeeded. The merged 0x0 image is 1,136,128 bytes, SHA-256 `3a66b7a748543bcb4d5d4c73a85414bda6449b35908e0b572758a131d06390ed`. Its NVS region is blank. |
+| Actual GC0308 capture | COM9 diagnostics confirmed GC0308, 320 × 240 YUV422 input, camera ready and DHCP running. A real JPEG decoded at 320 × 240 with zero capture failures. The board no longer converts a 160 × 120 RGB565 frame before encoding. |
+| Capture and encode benchmark | 1,200 frames completed in 39,188,397 µs (30.6 fps), with 19,018,044 µs capture time, 20,141,598 µs encode time and zero repeated timestamps. |
+| Stream transport benchmark | An on-board TCP loopback received 262 MJPEG frames in 10,006,167 µs (26.2 fps) with no stream error. This routes through the board's HTTP and TCP stack but is not a phone Wi-Fi measurement. |
+| Prior phone result | The owner tested 1.2.0 over the phone and reported stuttering and poor detail at 160 × 120. That result is not counted as a pass. |
+| Wireless acceptance | The owner retested 1.3.0 on a phone and confirmed the picture is noticeably smoother and 320 × 240 detail is acceptable. The exact phone FPS and signal conditions were not provided, so no numeric Wi-Fi rate is recorded. |
+| Installation screenshots | The AP Camera online/offline screenshots currently document the actual v1.0.0 installation flows. The latest v1.3.0 image has been written by esptool on COM9; no v1.3.0 browser or offline-tool write is claimed. |
 
-The complete source package includes the application, embedded English page, camera/JPEG components, original licenses, build/flash scripts and this same merged BIN. The source ZIP passed CRC and required-file checks. Private settings backups, raw serial logs and the USB bridge are not published.
+The complete source package passed CRC validation and a clean ESP-IDF 6.1 build from its extracted source. It includes the application, embedded English page, camera/JPEG components, original licenses, build/flash scripts and the same merged BIN. Private settings backups, raw serial logs and the USB bridge are not published. Installation screenshots still show the historical v1.0.0 installer flow, as recorded above.
 
 ## Two 11-item firmwares, 2026-12-04–05
 

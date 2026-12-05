@@ -5,21 +5,21 @@
 <meta name="theme-color" content="#eff9fc">
 <title>opendot · Wi-Fi Camera</title>
 <style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#132d3a;background:#eff5f8;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:0 auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;background:#fff;border:1px solid #dce7ed;border-radius:18px}.brand{font-weight:800;font-size:28px;letter-spacing:-1px}.brand i{color:#00a5db;font-style:normal;margin-right:10px}.local{font-size:13px;color:#49717f;background:#eaf8fc;border:1px solid #c4e6ef;padding:8px 12px;border-radius:30px}.intro{margin:28px 0 20px}h1{font-size:32px;margin:0 0 10px}p{line-height:1.55;color:#536a77}.intro p{margin:0}.card{background:#fff;border:1px solid #dce7ed;border-radius:18px;padding:24px;margin-bottom:18px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}h2{font-size:19px;margin:0}.status{font-size:13px;padding:7px 11px;border-radius:24px;background:#edf3f6;color:#496572}.status.ok{background:#e4f7ef;color:#18764e}.status.bad{background:#fff0eb;color:#a74229}.screen{background:#101c25;border-radius:12px;min-height:250px;aspect-ratio:4/3;position:relative;overflow:hidden;max-width:720px;margin:auto;display:flex;align-items:center;justify-content:center}.screen img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.screen img[hidden]{display:none}.empty{color:#c3d2db;text-align:center;padding:25px;max-width:500px}.empty strong{display:block;font-size:20px;color:white;margin-bottom:12px}.controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}button{font:600 15px Arial,Helvetica,sans-serif;border-radius:10px;padding:14px 22px;border:1px solid #b5dce8;background:#eefaff;color:#17465c;cursor:pointer}button.primary{background:#00a5df;border-color:#00a5df;color:white}button:focus-visible{outline:3px solid #2455bd;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}.message{min-height:25px;margin:16px 0 0;font-size:14px}.details{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.details span{display:block;font-size:12px;color:#6f8591;margin-bottom:7px}.details strong{font-size:15px}.help p{font-size:14px;margin:10px 0 0}.help code{color:#17465c}footer{text-align:center;color:#78909d;font-size:12px;margin:26px 0 10px}@media(max-width:600px){main{padding:12px}header{padding:18px}.brand{font-size:25px}.local{font-size:11px;padding:7px}h1{font-size:27px}.card{padding:16px}.details{grid-template-columns:repeat(2,1fr)}.controls button{flex:1;padding:14px 12px}.screen{min-height:190px}.status{max-width:170px;text-align:center}}
+:root{font-family:Arial,Helvetica,sans-serif;color:#132d3a;background:#eff5f8;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:0 auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;background:#fff;border:1px solid #dce7ed;border-radius:18px}.brand{font-weight:800;font-size:28px;letter-spacing:-1px}.brand i{color:#00a5db;font-style:normal;margin-right:10px}.local{font-size:13px;color:#49717f;background:#eaf8fc;border:1px solid #c4e6ef;padding:8px 12px;border-radius:30px}.intro{margin:28px 0 20px}h1{font-size:32px;margin:0 0 10px}p{line-height:1.55;color:#536a77}.intro p{margin:0}.card{background:#fff;border:1px solid #dce7ed;border-radius:18px;padding:24px;margin-bottom:18px}.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}h2{font-size:19px;margin:0}.status{font-size:13px;padding:7px 11px;border-radius:24px;background:#edf3f6;color:#496572}.status.ok{background:#e4f7ef;color:#18764e}.status.bad{background:#fff0eb;color:#a74229}.screen{background:#101c25;border-radius:12px;min-height:250px;aspect-ratio:1/1;position:relative;overflow:hidden;max-width:480px;margin:auto;display:flex;align-items:center;justify-content:center}.screen img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.screen img[hidden],.screen canvas[hidden]{display:none}.screen canvas{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.empty{color:#c3d2db;text-align:center;padding:25px;max-width:500px}.empty strong{display:block;font-size:20px;color:white;margin-bottom:12px}.controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}button{font:600 15px Arial,Helvetica,sans-serif;border-radius:10px;padding:14px 22px;border:1px solid #b5dce8;background:#eefaff;color:#17465c;cursor:pointer}button.primary{background:#00a5df;border-color:#00a5df;color:white}button:focus-visible{outline:3px solid #2455bd;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}.message{min-height:25px;margin:16px 0 0;font-size:14px}.details{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.details span{display:block;font-size:12px;color:#6f8591;margin-bottom:7px}.details strong{font-size:15px}.help p{font-size:14px;margin:10px 0 0}.help code{color:#17465c}footer{text-align:center;color:#78909d;font-size:12px;margin:26px 0 10px}@media(max-width:600px){main{padding:12px}header{padding:18px}.brand{font-size:25px}.local{font-size:11px;padding:7px}h1{font-size:27px}.card{padding:16px}.details{grid-template-columns:repeat(2,1fr)}.controls button{flex:1;padding:14px 12px}.screen{min-height:190px}.status{max-width:170px;text-align:center}}
 </style>
 </head>
 <body><main>
-<header><div class="brand"><i>◉</i>opendot</div><span class="local">Local Wi-Fi · no cloud</span></header>
+<header><div class="brand"><i>◉</i>opendot</div><span class="local">Fast color stream</span></header>
 <section class="intro"><h1>Wi-Fi Camera</h1><p>Your ESP32-S3 CAM live view. Stay connected to <strong>ESP32S3 CAM</strong>.</p></section>
 <section class="card" aria-labelledby="liveTitle">
 <div class="card-title"><h2 id="liveTitle">Live camera view</h2><span class="status" id="status" role="status">Connecting…</span></div>
-<div class="screen"><div class="empty" id="empty"><strong>Waiting for the camera</strong>The live picture starts automatically. Keep the board powered and remain on its Wi-Fi.</div><img id="camera" alt="Live image from the connected GC0308 camera" hidden></div>
+<div class="screen"><div class="empty" id="empty"><strong>Waiting for the camera</strong>The live picture starts automatically. Keep the board powered and remain on its Wi-Fi.</div><canvas id="still" hidden></canvas><img crossorigin="anonymous" id="camera" alt="Live image from the connected GC0308 camera" hidden></div>
 <div class="controls"><button class="primary" id="toggle">Pause live view</button><button id="photo">Save photo</button><button id="retry">Reconnect</button></div>
 <p class="message" id="message" aria-live="polite">Opening the camera…</p>
 </section>
 <section class="card details" aria-label="Camera information">
-<div><span>Connection</span><strong>192.168.4.1</strong></div><div><span>Camera</span><strong>GC0308 · 320 × 240</strong></div>
-<div><span>This session</span><strong id="frames">0 frames</strong></div><div><span>Firmware</span><strong id="version">Checking…</strong></div>
+ <div><span>Connection</span><strong>192.168.4.1</strong></div><div><span>Camera</span><strong>GC0308 · 320 × 240 · color</strong></div>
+<div><span>Stream output</span><strong id="frames">0 frames</strong></div><div><span>Firmware</span><strong id="version">Checking…</strong></div>
 </section>
 <section class="card help"><h2>Stay on the camera Wi-Fi</h2><p>“No Internet” is normal for this local hotspot. Choose to stay connected. If the picture stops, check USB power, remain on <strong>ESP32S3 CAM</strong> and select <strong>Reconnect</strong>.</p><p><strong>Save photo</strong> downloads a fresh JPEG to your browser. This page does not record video or upload pictures.</p></section>
 <footer>opendot · ESP32-S3 CAM · GC0308</footer>
@@ -27,48 +27,51 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-let running=true,generation=0,controller=null,timer=null,frames=0,objectUrl=null,started=performance.now();
+const camera=$('camera'),still=$('still');
+let running=true,generation=0,retryTimer=null,lastSample=null,baseline=null;
 function status(text,kind=''){ $('status').textContent=text;$('status').className='status '+kind; }
-function cancel(){generation++;clearTimeout(timer);controller?.abort();controller=null;}
-async function requestPhoto(signal){
- const response=await fetch('/capture?t='+Date.now(),{cache:'no-store',signal});
- if(!response.ok)throw Error(response.status===503?'Camera unavailable. Check the camera ribbon with power disconnected, then press RESET.':'Camera request failed.');
- if(!(response.headers.get('Content-Type')||'').startsWith('image/jpeg'))throw Error('Unexpected camera response.');
- return response.blob();
+function freeze(){
+ if(camera.naturalWidth){
+  try{still.width=camera.naturalWidth;still.height=camera.naturalHeight;still.getContext('2d').drawImage(camera,0,0);still.hidden=false;}catch(error){}
+ }
+ camera.onload=null;camera.onerror=null;camera.removeAttribute('src');camera.hidden=true;
 }
-async function nextFrame(token){
- if(!running||token!==generation)return;
- const request=new AbortController();controller=request;const timeout=setTimeout(()=>request.abort(),7000);
+function disconnect(){generation++;clearTimeout(retryTimer);freeze();}
+function connect(){
+ disconnect();if(!running||document.hidden)return;
+ const token=generation;lastSample=null;baseline=null;
+ status('Connecting…');$('frames').textContent='Starting stream…';
+ camera.onload=()=>{if(token!==generation||!running)return;camera.hidden=false;still.hidden=true;$('empty').hidden=true;status('Live · camera connected','ok');};
+ camera.onerror=()=>{if(token!==generation||!running)return;status('Reconnecting…','bad');$('message').textContent='Stay on ESP32S3 CAM and check USB power. Retrying…';retryTimer=setTimeout(connect,1500);};
+ camera.src='http://'+location.hostname+':81/stream?t='+Date.now();
+ $('message').textContent='320 × 240 color mode for a clearer live view. Use one viewer and stay close to the board.';
+}
+async function sample(){
+ if(!running||document.hidden)return;
+ const token=generation,abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),3000);
  try{
-  const blob=await requestPhoto(request.signal);
-  if(token!==generation||!running)return;
-  const next=URL.createObjectURL(blob),previous=objectUrl;
-  $('camera').src=next;
-  try{await $('camera').decode();}catch(error){URL.revokeObjectURL(next);throw error;}
-  objectUrl=next;if(previous)URL.revokeObjectURL(previous);
-  if(token!==generation||!running)return;
-  $('camera').hidden=false;$('empty').hidden=true;frames++;
-  $('frames').textContent=frames+' frames · '+(frames*1000/(performance.now()-started)).toFixed(1)+' fps';
-  status('Live · camera connected','ok');$('message').textContent='Move an object in front of the lens and watch the picture change.';
-  timer=setTimeout(()=>nextFrame(token),100);
- }catch(error){
-  if(token!==generation||!running)return;
-  status('Reconnecting…','bad');$('message').textContent=(error.message.includes('Camera unavailable')?error.message:'Stay on ESP32S3 CAM and check USB power.')+' Retrying…';
-  timer=setTimeout(()=>nextFrame(token),2000);
- }finally{clearTimeout(timeout);if(controller===request)controller=null;}
+  const response=await fetch('/status',{cache:'no-store',signal:abort.signal});if(!response.ok)throw Error();
+  const s=await response.json();if(token!==generation||!running)return;
+  $('version').textContent=s.version;
+  if(baseline===null||s.streamed<baseline){baseline=s.streamed;lastSample=null;}
+  const now=performance.now();
+  if(lastSample&&s.streamed>=lastSample.frames){const fps=(s.streamed-lastSample.frames)*1000/(now-lastSample.time);$('frames').textContent=(s.streamed-baseline)+' frames · '+fps.toFixed(1)+' fps';}
+  lastSample={time:now,frames:s.streamed};
+  if(!s.camera_ready){status('Camera unavailable','bad');$('message').textContent='Power off, check the camera ribbon, reconnect USB, then press RESET.';}
+  else if(s.streaming&&camera.naturalWidth){camera.hidden=false;still.hidden=true;$('empty').hidden=true;status('Live · camera connected','ok');}
+ }catch(error){if(token===generation&&running)status('Reconnecting…','bad');}
+ finally{clearTimeout(timeout);}
 }
-function start(){cancel();running=true;started=performance.now();frames=0;$('toggle').textContent='Pause live view';status('Connecting…');nextFrame(generation);}
-$('toggle').onclick=()=>{if(running){running=false;cancel();$('toggle').textContent='Start live view';status('Paused');$('message').textContent='Live view is paused. Select Start live view to continue.';}else start();};
-$('retry').onclick=start;
+$('toggle').onclick=()=>{running=!running;if(running){$('toggle').textContent='Pause live view';connect();}else{disconnect();$('toggle').textContent='Start live view';status('Paused');$('message').textContent='Live view is paused. Select Start live view to continue.';}};
+$('retry').onclick=()=>{running=true;$('toggle').textContent='Pause live view';connect();};
 $('photo').onclick=async()=>{
- const button=$('photo');button.disabled=true;
- const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),10000);
- try{const blob=await requestPhoto(abort.signal),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='opendot-camera-'+Date.now()+'.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);$('message').textContent='Photo downloaded. Check your browser Downloads.';}
+ const button=$('photo');button.disabled=true;const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),7000);
+ try{const response=await fetch('/capture?t='+Date.now(),{cache:'no-store',signal:abort.signal});if(!response.ok||!(response.headers.get('Content-Type')||'').startsWith('image/jpeg'))throw Error();const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='opendot-camera-'+Date.now()+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);$('message').textContent='Photo downloaded. Check your browser Downloads.';}
  catch(error){$('message').textContent='Photo not saved. Check your camera Wi-Fi and try again.';}
  finally{clearTimeout(timeout);button.disabled=false;}
 };
-fetch('/status',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(s=>{$('version').textContent=s.version;if(!s.camera_ready){status('Camera unavailable','bad');$('message').textContent='Power off, check the camera ribbon, reconnect USB, then press RESET.';}}).catch(()=>{$('version').textContent='Unavailable';});
-window.addEventListener('pagehide',()=>{running=false;cancel();if(objectUrl)URL.revokeObjectURL(objectUrl);});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();}else if(running)nextFrame(generation);});
-nextFrame(generation);
+window.addEventListener('pagehide',()=>{running=false;disconnect();});
+window.addEventListener('pageshow',e=>{if(e.persisted){running=true;$('toggle').textContent='Pause live view';connect();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)disconnect();else if(running)connect();});
+setInterval(sample,2000);connect();sample();
 </script></body></html>

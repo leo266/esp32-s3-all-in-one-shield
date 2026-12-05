@@ -12,6 +12,6 @@ dependencies:
 direct_dependencies:
 - espressif/esp_jpeg
 - idf
-manifest_hash: 35ef3e4fa8dba164c47acb278aff96fc5a359c677fb60678d56bda14cb9892a9
+manifest_hash: 1069eace96c94527bf3ea920480ba317eb84427e18925755144e5310049e3820
 target: esp32s3
 version: 3.0.0

@@ -386,12 +386,12 @@ With power off, connect the servo **signal → S14**, **V+ → 3V3**, and **GND 
 
 The assistant should call `self.servo.set_angle`; the response from `self.servo.get_angle` is the last commanded angle, not measured shaft feedback. The firmware uses 50 Hz PWM and maps 0–180 degrees to 500–2500 μs. Stop if the horn binds or the servo strains.
 
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI对话_温湿度与舵机_英文应用场景_v1.png
-:alt: Example servo dialogue. Move an unloaded horn through the middle positions and check visible movement.
+```{figure} ../../_static/approved/kit11/project2-servo-mcp.png
+:alt: Project 2 servo-only MCP conversation: set the SG90 target to 90 degrees and ask for the last commanded angle.
 :width: 760px
 :align: center
 
-Example servo commands. Verify the visible horn movement yourself.
+Project 2 servo-only example — command an angle and check the horn movement. Follow the project wiring diagram for the actual signal and power connections.
 ```
 
 (kit11-project3)=
@@ -420,7 +420,7 @@ With power off, connect servo **signal → S14**, **V+ → 3V3**, and **GND → 
 
 The camera conversation asks the configured XiaoZhi vision service to analyze a still image from the GC0308. If the assistant says it cannot see, check that the account's selected model/service supports images. A still-image question is not the camera's continuous display mode. Only point the camera at a scene you intend to send to your chosen service, and check the answer yourself.
 
-```{figure} ../../_static/approved/kit11/xiaozhi_MCP_AI识别车辆与舵机开门_英文应用场景_v2_去标志.png
+```{figure} ../../_static/approved/kit11/project5-camera-servo.png
 :alt: Example camera-based conversation with a separate servo action. Check the camera answer and observe servo movement independently.
 :width: 760px
 :align: center

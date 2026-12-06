@@ -6,8 +6,6 @@
 
 The assistant firmware is preinstalled. Complete the following account, network and binding actions inside this kit tutorial. If no assistant application starts after the Step 2 wiring checks, go to [Step 4](firmware.md), restore the matched image, then return here.
 
-The platform pictures below reuse the existing illustrated steps in the [setup tutorial selected by the product owner](https://lafvin-desktop-ai-gimbal-robot.readthedocs.io/en/latest/ConfigureXiaozhi.html). They show the common XiaoZhi backend. Follow this kit's hardware instructions and use your own account, current codes and hotspot name. Platform labels and appearance may change.
-
 ### 3.1.1 Open XiaoZhi Console
 
 Visit [xiaozhi.me](https://xiaozhi.me/), select English if needed, and click **Console**. This is the public service used by the supplied assistant firmware.
@@ -227,7 +225,7 @@ The following cases show how to test conversation, camera questions and the avai
 | Activation code fails | Obtain a fresh code from this device |
 | Voice works but camera/tools do not | Model capabilities, role, firmware and actual hardware |
 
-These are reference captures reused at the product owner's request, rather than evidence of a newly activated local device. Original image URLs are recorded with the project assets. Wi-Fi entry behavior follows this board's code and the [official binding guide](https://docs.xiaozhi.me/en/getting-started/wifi-and-binding.html).
+These are reference captures reused at the product owner's request, rather than evidence of a newly activated local device. Wi-Fi entry behavior follows this board's code and the [official binding guide](https://docs.xiaozhi.me/en/getting-started/wifi-and-binding.html).
 
 
 ## 3.2 Test a basic English conversation

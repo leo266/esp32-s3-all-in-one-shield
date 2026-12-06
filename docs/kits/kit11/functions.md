@@ -229,7 +229,7 @@ The following cases show how to test conversation, camera questions and the avai
 | Activation code fails | Obtain a fresh code from this device |
 | Voice works but camera/tools do not | Model capabilities, role, firmware and actual hardware |
 
-These are reference captures reused at the product owner's request, rather than evidence of a newly activated local device. Original image URLs are recorded with the project assets. Wi-Fi entry behavior follows this board's code and the [official binding guide](https://docs.xiaozhi.me/en/getting-started/wifi-and-binding.html).
+These are reference captures reused at the product owner's request, rather than evidence of a newly activated local device. Wi-Fi entry behavior follows this board's code and the [official binding guide](https://docs.xiaozhi.me/en/getting-started/wifi-and-binding.html).
 
 (kit11-project5)=
 

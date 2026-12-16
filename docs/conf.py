@@ -2,11 +2,18 @@ project = 'opendot ESP32-S3 CAM Kits'
 author = 'opendot'
 copyright = '2026, opendot'
 release = '1.5.0'
-extensions = ['myst_parser', 'sphinx_design']
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / '_ext'))
+extensions = ['myst_parser', 'sphinx_design', 'kit_i18n']
 source_suffix = {'.md': 'markdown'}
 root_doc = 'index'
 language = 'en'
-exclude_patterns = ['_build']
+locale_dirs = ['locales/']
+gettext_compact = True
+gettext_additional_targets = ['raw', 'literal-block']
+exclude_patterns = ['_build', 'locales']
 templates_path = ['_templates']
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']

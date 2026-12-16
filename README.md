@@ -1,8 +1,10 @@
 # opendot ESP32-S3 CAM: four complete kit tutorials
 
-English Sphinx / Read the Docs project for the 3-, 4-, 7- and 11-item ESP32-S3 N16R8 / GC0308 kits.
+English, Russian and Portuguese Sphinx / Read the Docs project for the 3-, 4-, 7- and 11-item ESP32-S3 N16R8 / GC0308 kits.
 
 - Tutorial: https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/
+- Russian: https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/ru/
+- Portuguese: https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/pt/
 - Installer: https://leo266.github.io/opendot-web-flasher/
 - Installer source: https://github.com/leo266/opendot-web-flasher
 
@@ -20,11 +22,17 @@ XiaoZhi account, Wi-Fi, binding and role screenshots reuse the product owner's s
 
 ```text
 python -m pip install -r docs/requirements.txt
-python -m sphinx -b html -n -W --keep-going docs docs/_build/html
-python tools/check_html.py docs/_build/html
+python tools/build_multilingual.py --output docs/_build/html
 ```
 
 Open docs/_build/html/index.html. Root .readthedocs.yaml uses docs/conf.py and pinned requirements. The public GitHub repository is connected to Read the Docs; pushes to main trigger builds through its configured webhook.
+
+The entrance has prominent English / Русский / Português buttons. All three
+editions include the full entrance and 20 kit pages, independent search indexes
+and article-level language switching. Identical images, firmware and downloads
+are shared. See `docs/locales/README.md` for catalog maintenance. A source change
+without its two translations fails CI instead of silently publishing English
+fallback text in a translated article.
 
 All customer tutorial content is served by RTD. GitHub hosts the source repository and downloadable release archives. Each kit's Step4 provides its own firmware/source links. The full RTD release ZIP contains the publishable project, approved images, diagrams, downloads and hosting configuration.
 

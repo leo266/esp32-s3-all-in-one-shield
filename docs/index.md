@@ -1,6 +1,6 @@
 # opendot ESP32-S3 CAM Kit Tutorials
 
-Open your package, choose its picture below and follow the lessons in order. Each kit has its own complete **All-in-One Shield and ESP32-S3 CAM GC0308 hardware manual**. Customer instructions are in English.
+Open your package, choose its picture below and follow the lessons in order. Each kit has its own complete **All-in-One Shield and ESP32-S3 CAM GC0308 hardware manual**. Complete tutorials are available in English, Russian and Portuguese.
 
 Each kit has its own complete four-step path: **1. Hardware specifications → 2. Hardware connections → 3. Function tests → 4. Firmware restoration and source**. Kits 4, 7 and 11 ship with firmware already installed. Use Steps 1–3 first; Step 4 is for recovery or development.
 

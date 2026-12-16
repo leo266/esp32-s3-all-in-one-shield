@@ -1,0 +1,24 @@
+{% extends "!layout.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% for item in kit_languages %}
+  <link rel="alternate" hreflang="{{ item.html_code }}" href="{{ item.url }}" />
+  {% endfor %}
+{% endblock %}
+
+{% block document %}
+<nav class="kit-languages{% if kit_is_home %} kit-languages--home{% endif %}" aria-label="{{ kit_language_title }}">
+  <div class="kit-languages__heading">
+    <strong>{{ kit_language_title }}</strong>
+    {% if kit_is_home %}<span>{{ kit_language_subtitle }}</span>{% endif %}
+  </div>
+  <div class="kit-languages__buttons">
+    {% for item in kit_languages %}
+    <a href="{{ item.url }}" lang="{{ item.html_code }}" hreflang="{{ item.html_code }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.name }}</a>
+    {% endfor %}
+  </div>
+</nav>
+{{ super() }}
+{% if kit_is_home %}<p class="kit-language-image-note">{{ kit_image_note }}</p>{% endif %}
+{% endblock %}

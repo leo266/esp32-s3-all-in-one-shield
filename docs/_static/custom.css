@@ -1,4 +1,16 @@
 :root { --kit-green:#458224; }
+.kit-languages {margin:0 0 1.8rem;padding:1rem 1.2rem;border:2px solid #26796c;border-radius:12px;background:#eef9f5;}
+.kit-languages__heading {display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;color:#153f39;}
+.kit-languages__heading span {font-size:.95rem;}
+.kit-languages__buttons {display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.75rem;}
+.rst-content .kit-languages__buttons a {display:flex;align-items:center;justify-content:center;flex:1 1 150px;min-width:150px;min-height:48px;padding:.6rem 1rem;border:2px solid #26796c;border-radius:8px;background:#fff;color:#135e51;font-size:1.1rem;font-weight:700;text-decoration:none;white-space:nowrap;overflow-wrap:normal;}
+.rst-content .kit-languages__buttons a[aria-current="page"] {background:#176657;color:#fff;}
+.rst-content .kit-languages__buttons a:hover {background:#d1efdf;color:#124a3c;}
+.rst-content .kit-languages__buttons a:focus-visible {outline:3px solid #e4a400;outline-offset:3px;}
+.kit-languages--home {padding:1.5rem;border-width:3px;box-shadow:0 5px 20px #17665718;}
+.kit-languages--home .kit-languages__heading strong {font-size:1.4rem;}
+.rst-content .kit-languages--home .kit-languages__buttons a {min-height:64px;font-size:1.35rem;}
+.kit-language-image-note {padding:.85rem 1rem;background:#f5f7f8;border-left:4px solid #5e777b;font-size:.95rem;color:#496269;}
 .wy-nav-content {max-width:1120px;}
 .wy-side-nav-search {background:#132c35;}
 .wy-menu-vertical a:hover {background:#264550;}
@@ -89,7 +101,7 @@
   color: #304a50;
   font-size: .86rem;
   line-height: 1.45;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
 .rst-content .setup-flow__steps a:hover,
@@ -116,7 +128,7 @@
   font-size: .87rem;
   color: #405e65;
 }
-@media (max-width: 700px) {
+@media (max-width: 1050px) {
   .setup-flow {padding: 1rem;}
   .rst-content ol.setup-flow__steps {
     grid-template-columns: minmax(0, 1fr);

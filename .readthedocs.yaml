@@ -3,6 +3,12 @@ build:
   os: ubuntu-24.04
   tools:
     python: "3.12"
+  jobs:
+    build:
+      html:
+        - python tools/build_multilingual.py --output "$READTHEDOCS_OUTPUT/html"
+      htmlzip:
+        - python tools/build_multilingual.py --output "$READTHEDOCS_OUTPUT/html" --archive-only --archive "$READTHEDOCS_OUTPUT/htmlzip/opendot-kit-tutorials.zip"
 sphinx:
   configuration: docs/conf.py
   fail_on_warning: true

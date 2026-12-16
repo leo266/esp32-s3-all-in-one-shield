@@ -17,43 +17,32 @@ Disconnect USB, the DC adapter and external peripheral power before moving a mod
 Locate CH343 USB-C, RESET, BOOT and the LCD2 / BL38 position.
 ```
 
-## 2.2 Connect the display to LCD2
+(kit11-display-wiring)=
+
+(kit11-audio-wiring)=
+
+## 2.2 Connect the display, microphone, amplifier and speaker
 
 Use the connector row marked **LCD2**, whose backlight pin is **GPIO38**. Match each signal name instead of relying on wire color or reversing an eight-pin connector.
 
-| Display signal | Shield connection |
-|---|---|
-| GND | GND |
-| VCC | 3.3 V |
-| SCL / SCK | GPIO19, SPI clock |
-| SDA / MOSI | GPIO20, SPI data |
-| RST / RES | GPIO21 |
-| DC | GPIO47 |
-| CS | GPIO45 |
-| BL / BLK | **GPIO38, LCD2** |
-
-The labels SCL/SDA are SPI signals on this display. Remove the TF card because GPIO38/39/40 overlap with the display/audio projects. Do not use the mainboard's native USB port: GPIO19/20 are occupied by the LCD. Use CH343 USB-UART.
-
-```{figure} ../../_static/approved/kit11/08_Camera_LCD.png
-:alt: Check the LCD connection before applying power. The preview scene illustrates the camera display function.
-:width: 760px
-:align: center
-
-Check the LCD connection before applying power. The preview scene illustrates the camera display function.
-```
-
-## 2.3 Connect microphone, amplifier and speaker
+Use the following table to connect the LCD, microphone, amplifier and speaker.
 
 | Module | Signal | Connection |
 |---|---|---|
+| ST7789 LCD | GND | GND |
+| ST7789 LCD | VCC | 3.3 V |
+| ST7789 LCD | SCL / SCK | GPIO19, SPI clock |
+| ST7789 LCD | SDA / MOSI | GPIO20, SPI data |
+| ST7789 LCD | RST / RES | GPIO21 |
+| ST7789 LCD | DC | GPIO47 |
+| ST7789 LCD | CS | GPIO45 |
+| ST7789 LCD | BL / BLK | **GPIO38, LCD2** |
 | INMP441 | VDD / GND | 3.3 V / GND |
 | INMP441 | WS / SCK / SD | GPIO1 / GPIO2 / GPIO42 |
 | INMP441 | L/R | GND, left channel |
 | MAX98357A | VDD / GND | Dedicated Shield 3.3 V / GND |
 | MAX98357A | LRC / BCLK / DIN | GPIO41 / GPIO40 / GPIO39 |
 | Speaker | Two speaker leads | Amplifier speaker + and − |
-
-Check every label before inserting a module. Keep the microphone opening unobstructed and away from the speaker. Start with low volume. Neither speaker output connects to ESP32 ground or GPIO; the two outputs form a bridge.
 
 ```{figure} ../../_static/annotated/audio-headers.svg
 :alt: Use the named microphone and amplifier headers. Keep the display on LCD2 / BL38.
@@ -63,10 +52,18 @@ Check every label before inserting a module. Keep the microphone opening unobstr
 Use the named microphone and amplifier headers. Keep the display on LCD2 / BL38.
 ```
 
-(kit11-peripheral-wiring)=
-## 2.4 Connect the Project 5 factory peripherals
+```{figure} ../../_static/screenshots/xiaozhi-setup/hardware-connect-new.png
+:alt: The 11-item kit base assembly with the display, microphone, amplifier and speaker connected.
+:width: 760px
+:align: center
 
-The 11-item kit is shipped with **Project 5 integrated firmware installed**. Connect the **RGB strip, SG90 servo and DHT11** as shown in the complete wiring diagram below. Keep the camera ribbon, display, microphone, amplifier and speaker fitted as shown in Sections 2.1–2.3.
+Base assembly with the display, microphone, amplifier and speaker connected. Add the Project 5 peripherals in Section 2.3.
+```
+
+(kit11-peripheral-wiring)=
+## 2.3 Connect the Project 5 factory peripherals
+
+The 11-item kit is shipped with **Project 5 integrated firmware installed**. Connect the **RGB strip, SG90 servo and DHT11** as shown in the complete wiring diagram below. Keep the camera ribbon, display, microphone, amplifier and speaker fitted as shown in Sections 2.1–2.2.
 
 ```{figure} ../../_static/diagrams/kit11-project5-wiring.png
 :alt: Complete Project 5 factory wiring: DHT11 DATA to GPIO3, SG90 servo signal to GPIO14 and RGB strip DIN to GPIO48. All three modules use Shield 3V3 and GND. The camera, display, microphone, amplifier and speaker remain fitted.

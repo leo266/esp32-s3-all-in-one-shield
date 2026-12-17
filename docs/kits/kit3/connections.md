@@ -2,12 +2,24 @@
 
 Disconnect USB, the DC adapter and external peripheral power before moving a module or wire. Work on a clean, nonconductive surface.
 
-## 2.1 Fit the mainboard onto the Shield
+## 2.1 Install the camera and fit the ESP32 mainboard onto the Shield
 
-1. Locate the mainboard sockets on the Shield.
-2. Match the mainboard 5V, 3V3 and GND labels with their corresponding sockets.
-3. Check both rows from the side for any one-pin offset.
-4. Press down evenly and keep the PCB antenna clear of metal. Leave the camera ribbon seated; do not pull it while powered.
+If the camera is already fitted securely, leave it connected.
+
+1. With power disconnected, open the camera connector latch.
+2. Insert the ribbon end **fully and straight**, parallel to the board. Keep both edges at the same depth; do not leave a long contact section exposed or insert it at an angle.
+3. Close the latch without shifting the ribbon.
+4. Match **5V, 3V3 and GND** and align **both 20-pin rows**, then press the ESP32 mainboard evenly into the Shield.
+
+```{figure} ../../_static/assembly/kit3-assembly-v1.gif
+:alt: Install the camera, fit the ESP32 mainboard onto the Shield, then insert the CH343 USB-C cable.
+:width: 1000px
+:align: center
+
+Install the camera, fit the ESP32 mainboard onto the Shield, then insert the CH343 USB-C cable.
+```
+
+[Open the animation with playback controls](../../_static/assembly/kit3-assembly-v1.mp4).
 
 ```{figure} ../../_static/annotated/hardware-connect.svg
 :alt: Locate CH343 USB-C, RESET, BOOT and the LCD2 / BL38 position.

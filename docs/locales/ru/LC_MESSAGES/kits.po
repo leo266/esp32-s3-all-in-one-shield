@@ -607,6 +607,15 @@ msgstr "19/20 (синхронизация SPI/MOSI)"
 msgid "2.1 Fit the mainboard onto the Shield"
 msgstr "2.1 Установите материнскую плату на Shield."
 
+msgid "2.1 Install the camera and fit the ESP32 mainboard onto the Shield"
+msgstr "2.1 Установите камеру и основную плату ESP32 на Shield"
+
+msgid "2.1 Install the camera, mainboard and display"
+msgstr "2.1 Установите камеру, основную плату и дисплей"
+
+msgid "2.2 Check the connections and connect USB"
+msgstr "2.2 Проверьте соединения и подключите USB"
+
 #: ../../kits/kit4/connections.md:20
 msgid "2.2 Connect the display to LCD2"
 msgstr "2.2 Подключите дисплей к LCD2."
@@ -1200,6 +1209,9 @@ msgstr ""
 msgid "A useful starting role for this kit is:"
 msgstr "Полезная стартовая роль для этого комплекта:"
 
+msgid "A. Connect the GC0308 camera ribbon"
+msgstr "A. Подключите шлейф камеры GC0308"
+
 #: ../../kits/kit11/firmware.md:28 ../../kits/kit3/firmware.md:21 ../../kits/kit4/firmware.md:19
 #: ../../kits/kit7/firmware.md:19
 msgid "A1. Prepare the USB connection"
@@ -1328,6 +1340,13 @@ msgstr ""
 #: ../../kits/kit11/functions.md:216 ../../kits/kit7/functions.md:212
 msgid "Add Device on the Agents page"
 msgstr "Add Device на странице «Агенты»"
+
+msgid ""
+"After connecting USB, the display shows the XiaoZhi Wi-Fi hotspot name. Use the name shown on "
+"your own device."
+msgstr ""
+"После подключения USB на экране отображается имя точки доступа Wi-Fi XiaoZhi. Используйте имя, "
+"указанное на вашем устройстве."
 
 #: ../../kits/kit3/functions.md:19
 msgid "After installing firmware, release BOOT and press **RESET** once."
@@ -1503,6 +1522,9 @@ msgstr "Сборка и мощность"
 msgid "Audio module specifications"
 msgstr "Характеристики аудиомодуля"
 
+msgid "B. Fit the mainboard onto the Shield"
+msgstr "B. Установите основную плату на Shield"
+
 #: ../../kits/kit11/firmware.md:121 ../../kits/kit3/firmware.md:121 ../../kits/kit4/firmware.md:119
 #: ../../kits/kit7/firmware.md:119
 msgid "B1. Download and open the official Windows tool"
@@ -1581,6 +1603,9 @@ msgstr "CS"
 msgid "Camera and LCD application reference. The supplied firmware uses LCD2 / BL38."
 msgstr "Справочник по камере и приложению LCD. В поставляемой прошивке используется LCD2/BL38."
 
+msgid "Camera installation animation: lift the black latch, insert the GC0308 ribbon and close the latch."
+msgstr "Установка камеры: поднимите чёрную планку, вставьте шлейф GC0308 и закройте планку."
+
 #: ../../kits/kit11/hardware.md:124 ../../kits/kit3/hardware.md:124 ../../kits/kit4/hardware.md:124
 #: ../../kits/kit7/hardware.md:124
 msgid "Camera interface"
@@ -1591,6 +1616,13 @@ msgstr "Интерфейс камеры"
 msgid "Camera pin map"
 msgstr "Карта контактов камеры"
 
+msgid ""
+"Camera ribbon with a black T-shaped end inserted straight, latch closed, then the ESP32 mainboard"
+" fitted onto the Shield."
+msgstr ""
+"Шлейф камеры с чёрным Т-образным концом вставляется прямо, фиксатор закрывается, затем плата "
+"ESP32 устанавливается на Shield."
+
 #: ../../kits/kit3/functions.md:115
 msgid "Camera unavailable"
 msgstr "Камера недоступна"
@@ -1598,6 +1630,14 @@ msgstr "Камера недоступна"
 #: ../../kits/kit4/firmware.md:157
 msgid "Capture, display, return buffer and error counters"
 msgstr "Захват, отображение, возврат буфера и счетчики ошибок"
+
+msgid ""
+"Check all nine peripheral connections, then connect the **CH343 USB-C** data cable. The display "
+"should show the Wi-Fi setup screen, as illustrated below."
+msgstr ""
+"Проверьте все девять соединений периферийных устройств, затем подключите кабель передачи данных к"
+" разъёму **CH343 USB-C**. На экране должно появиться меню настройки Wi-Fi, как на иллюстрации "
+"ниже."
 
 #: ../../kits/kit11/connections.md:9 ../../kits/kit3/connections.md:9 ../../kits/kit4/connections.md:9
 #: ../../kits/kit7/connections.md:9
@@ -1696,6 +1736,9 @@ msgstr ""
 "отпустите BOOT и повторите попытку. Держите кабель подключенным посредством записи и проверки. "
 "Дождитесь успешного состояния **FINISH**. Если инструмент сообщает об ошибке, проверьте кабель, "
 "порт и выбранный файл/адрес; ошибка не является успешным завершением."
+
+msgid "Close the latch without shifting the ribbon."
+msgstr "Закройте фиксатор, не сдвигая шлейф."
 
 #: ../../kits/kit11/functions.md:347
 msgid ""
@@ -1852,6 +1895,9 @@ msgstr ""
 "Подключите **CH343 USB-C** к компьютеру или подходящему USB-источнику питания. Начните с питания "
 "только через USB."
 
+msgid "Connect USB and check the Wi-Fi hotspot"
+msgstr "Подключите USB и проверьте точку доступа Wi-Fi"
+
 #: ../../kits/kit3/functions.md:40
 msgid "Connect directly; **no password is required**."
 msgstr "Подключайтесь напрямую; **пароль не требуется**."
@@ -1865,6 +1911,32 @@ msgid ""
 msgstr ""
 "Подключите порт CH343 до того, как Flash станет доступен. Функция «Стереть Flash» не является "
 "обязательной и сбрасывает настройки."
+
+msgid ""
+"Connect the DHT11 to GPIO3, servo signal to GPIO14 and RGB DIN to GPIO48. Each module uses 3V3 "
+"and GND."
+msgstr ""
+"Подключите DHT11 к GPIO3, сигнальный провод сервопривода к GPIO14, а RGB DIN к GPIO48. Каждый "
+"модуль использует 3V3 и GND."
+
+msgid ""
+"Connect the DHT11 to GPIO3, servo signal to GPIO14 and RGB DIN to GPIO48. Use 3V3 and GND, then "
+"connect the CH343 USB-C cable."
+msgstr ""
+"Подключите DHT11 к GPIO3, сигнальный провод сервопривода к GPIO14, а RGB DIN к GPIO48. "
+"Используйте 3V3 и GND, затем подключите кабель к разъёму CH343 USB-C."
+
+msgid "Connect the LCD, microphone, amplifier and white speaker plug, then insert the CH343 USB-C cable."
+msgstr ""
+"Подключите LCD, микрофон, усилитель и белый штекер динамика, затем вставьте кабель в разъём CH343"
+" USB-C."
+
+msgid ""
+"Connect the LCD, microphone, amplifier and white speaker plug. Keep USB disconnected until "
+"Section 2.3 is complete."
+msgstr ""
+"Подключите LCD, микрофон, усилитель и белый штекер динамика. Не подключайте USB до завершения "
+"раздела 2.3."
 
 #: ../../kits/kit4/functions.md:8
 msgid "Connect the assembled kit through CH343 USB-C using the data cable."
@@ -2225,6 +2297,26 @@ msgstr "Прошивка"
 msgid "Firmware features"
 msgstr "Особенности прошивки"
 
+msgid "Fit the display to **LCD2 / GPIO38**. Match all eight signal names before pressing it into place."
+msgstr ""
+"Установите дисплей в разъём **LCD2 / GPIO38**. Перед установкой совместите все восемь контактов "
+"по названиям сигналов."
+
+msgid ""
+"Fit the microphone and amplifier to their named headers. Insert the speaker's white plug into the"
+" amplifier socket. Connect USB after all modules are fitted."
+msgstr ""
+"Вставьте микрофон и усилитель в разъёмы с соответствующими названиями. Подключите белый штекер "
+"динамика к гнезду усилителя. Подключайте USB после установки всех модулей."
+
+msgid ""
+"Fit the microphone and amplifier to their named headers. Insert the speaker's white plug into the"
+" amplifier socket. Keep USB disconnected until the Project 5 wiring in Section 2.3 is complete."
+msgstr ""
+"Вставьте микрофон и усилитель в разъёмы с соответствующими названиями. Подключите белый штекер "
+"динамика к гнезду усилителя. Не подключайте USB до завершения подключения Project 5 в разделе "
+"2.3."
+
 #: ../../kits/kit7/firmware.md:157
 msgid "Fixed microphone, amplifier, display and GC0308 pins"
 msgstr "Фиксированный микрофон, усилитель, дисплей и контакты GC0308"
@@ -2403,6 +2495,13 @@ msgstr "GPIO45"
 msgid "GPIO47"
 msgstr "GPIO47"
 
+msgid ""
+"Gently lift **only the black locking bar**. The white socket stays fixed to the PCB; do not pull "
+"or lift the whole connector."
+msgstr ""
+"Осторожно поднимите **только чёрную фиксирующую планку**. Белый корпус разъёма остаётся на плате;"
+" не тяните и не поднимайте весь разъём."
+
 #: ../../kits/kit11/connections.md:78
 msgid "Ground"
 msgstr "Земля"
@@ -2431,6 +2530,21 @@ msgid ""
 msgstr ""
 "Историческое реальное подтверждение установки заводского образа, полученное до того, как он был "
 "помечен как Project 5 в селекторе встроенного ПО."
+
+msgid ""
+"Hold the PCB edges and press both sides down evenly. Stop if a pin misses its hole or the board "
+"resists. Do not press on the camera lens, ribbon or ribbon connector."
+msgstr ""
+"Держите плату за края и равномерно прижимайте обе стороны. Остановитесь, если контакт не попал в "
+"гнездо или плата не вставляется свободно. Не давите на объектив, шлейф или разъём камеры."
+
+msgid ""
+"Hold the ribbon by its reinforced end. Match its metal contacts to the socket contacts, then "
+"slide it in straight and evenly. Do not twist the ribbon or force it into a closed socket."
+msgstr ""
+"Держите шлейф за усиленный конец. Совместите металлические контакты шлейфа с контактами разъёма и"
+" вставьте его прямо и равномерно. Не перекручивайте шлейф и не вставляйте его силой в закрытый "
+"разъём."
 
 #: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
 msgid "INMP441"
@@ -2545,6 +2659,9 @@ msgstr ""
 "фиксирует неподвижное изображение для настроенной службы машинного зрения. Наведите камеру только"
 " на ту сцену, которую вы собираетесь отправить в этот сервис, и сами проверьте ее описание."
 
+msgid "If the camera is already fitted securely, leave it connected."
+msgstr "Если камера уже надёжно подключена, оставьте её на месте."
+
 #: ../../kits/kit11/functions.md:112 ../../kits/kit7/functions.md:108
 msgid ""
 "If the device already has saved Wi-Fi settings and does not show the setup screen, restart it and"
@@ -2657,6 +2774,24 @@ msgstr ""
 msgid "InitializeDisplay / DisplayFrame"
 msgstr "Инициализироватьдисплей/дисплейфрейм"
 
+msgid "Insert fully. Keep both edges level. Then fit the mainboard onto the Shield."
+msgstr "Вставьте шлейф до упора и без перекоса. Затем установите основную плату на Shield."
+
+msgid ""
+"Insert the ribbon end **fully and straight**, parallel to the board. Keep both edges at the same "
+"depth; do not leave a long contact section exposed or insert it at an angle."
+msgstr ""
+"Вставьте конец шлейфа **прямо и до упора**, параллельно плате. Оба края должны входить на "
+"одинаковую глубину. Не оставляйте длинный участок контактов снаружи и не вставляйте шлейф с "
+"перекосом."
+
+msgid ""
+"Inspect both rows from the side. The mainboard should sit level with both rows fully seated. Keep"
+" the antenna area clear of metal and leave the USB sockets accessible."
+msgstr ""
+"Осмотрите оба ряда сбоку. Основная плата должна стоять ровно, а оба ряда — полностью войти в "
+"разъёмы. Не закрывайте антенну металлом и оставьте доступ к USB-разъёмам."
+
 #: ../../kits/kit3/firmware.md:3
 msgid ""
 "Install **opendot AP Camera** for this 3-item lesson. After installation the board creates "
@@ -2667,6 +2802,23 @@ msgstr ""
 " **ESP32S3 CAM** — открытую точку доступа Wi-Fi **без пароля**. Подключите устройство просмотра к"
 " этой сети и откройте **http://192.168.4.1**. Экран LCD, микрофон, усилитель, маршрутизатор и "
 "облачная учётная запись не требуются."
+
+msgid "Install the camera and mainboard, connect the LCD to LCD2, then insert the CH343 USB-C cable."
+msgstr ""
+"Установите камеру и основную плату, подключите LCD к LCD2, затем вставьте кабель в разъём CH343 "
+"USB-C."
+
+msgid ""
+"Install the camera and mainboard, then the LCD, microphone, amplifier and white speaker plug. "
+"Insert the CH343 USB-C cable last."
+msgstr ""
+"Установите камеру и основную плату, затем LCD, микрофон, усилитель и белый штекер динамика. "
+"Кабель к разъёму CH343 USB-C подключайте в последнюю очередь."
+
+msgid "Install the camera, fit the ESP32 mainboard onto the Shield, then insert the CH343 USB-C cable."
+msgstr ""
+"Установите камеру, вставьте основную плату ESP32 в Shield, затем подключите кабель к разъёму "
+"CH343 USB-C."
 
 #: ../../kits/kit3/functions.md:22
 msgid "Internet access"
@@ -2727,6 +2879,13 @@ msgstr ""
 "Оставьте **DoNotChgBin** включенным, если он доступен, чтобы сохранить исходный заголовок "
 "изображения. В 3.9.10 и более поздних версиях режим/скорость SPI обычно соответствуют настройкам "
 "сборки образа. Выберите фактический порт **COM** и **460800 BAUD**."
+
+msgid ""
+"Keep USB disconnected while adding these jumper wires. Connect USB only after checking all nine "
+"connections."
+msgstr ""
+"При подключении этих перемычек USB должен быть отключён. Подключайте USB только после проверки "
+"всех девяти соединений."
 
 #: ../../kits/kit11/functions.md:214 ../../kits/kit7/functions.md:210
 msgid ""
@@ -2809,6 +2968,13 @@ msgstr ""
 "Оставьте антенну на печатной плате свободной от металла и кабелей. Не сгибайте и не тяните ленту "
 "камеры."
 
+msgid ""
+"Lift the black latch → insert the ribbon straight → close the latch. The enlarged view shows the "
+"locking bar; the white socket does not move."
+msgstr ""
+"Поднимите чёрную планку → вставьте шлейф прямо → закройте планку. На увеличенном изображении "
+"показана фиксирующая планка; белый разъём не перемещается."
+
 #: ../../kits/kit7/functions.md:331
 msgid "Listen for the requested language and a clear explanation."
 msgstr "Слушайте запрошенный язык и четкое объяснение."
@@ -2830,6 +2996,15 @@ msgstr "Найдите CH343 USB-C, RESET, BOOT и позицию LCD2 / BL38."
 msgid "Locate GPIO3, GPIO14 and GPIO48"
 msgstr "Найдите GPIO3, GPIO14 и GPIO48."
 
+msgid ""
+"Locate its two long mainboard sockets. Match the ESP32 mainboard **5V, 3V3 and GND** labels with "
+"the corresponding Shield labels. The mainboard antenna points toward the Shield display "
+"connectors."
+msgstr ""
+"Найдите два длинных разъёма для основной платы. Совместите обозначения **5V, 3V3 и GND** на плате"
+" ESP32 с соответствующими обозначениями Shield. Антенна основной платы направлена к разъёмам "
+"экрана Shield."
+
 #: ../../kits/kit11/connections.md:7 ../../kits/kit3/connections.md:7 ../../kits/kit4/connections.md:7
 #: ../../kits/kit7/connections.md:7
 msgid "Locate the mainboard sockets on the Shield."
@@ -2838,6 +3013,14 @@ msgstr "Найдите разъемы материнской платы на Shi
 #: ../../kits/kit4/functions.md:10
 msgid "Look for that object on the 240 × 240 display."
 msgstr "Найдите этот объект на дисплее 240 × 240."
+
+msgid ""
+"Lower the black bar evenly until it lies flat. Check that both ribbon edges are level and the "
+"ribbon is secured. Support the camera module; do not pull on the ribbon or press the lens."
+msgstr ""
+"Равномерно опустите чёрную планку до плоского положения. Проверьте, что оба края шлейфа вставлены"
+" на одинаковую глубину и шлейф зафиксирован. Поддерживайте модуль камеры; не тяните за шлейф и не"
+" давите на объектив."
 
 #: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
 msgid "MAX98357A"
@@ -2875,6 +3058,13 @@ msgstr "МИКРОФОН ВДД / GND / Л-П"
 msgid "MIC WS / SCK / SD"
 msgstr "МИК WS/СКК/СД"
 
+msgid ""
+"Mainboard installation animation: move the ESP32-S3 CAM over the empty Shield, align both 20-pin "
+"rows and seat the board."
+msgstr ""
+"Установка основной платы: переместите ESP32-S3 CAM над пустой Shield, совместите оба ряда по 20 "
+"контактов и установите плату."
+
 #: ../../kits/kit11/hardware.md:168 ../../kits/kit11/hardware.md:173 ../../kits/kit3/hardware.md:168
 #: ../../kits/kit3/hardware.md:173 ../../kits/kit4/hardware.md:168 ../../kits/kit4/hardware.md:173
 #: ../../kits/kit7/hardware.md:168 ../../kits/kit7/hardware.md:173
@@ -2899,6 +3089,13 @@ msgstr ""
 "**Save**, переподключите или перезапустите устройство и попробуйте короткий диалог на выбранном "
 "языке. Произносите примеры команд из руководства на этом же языке. См. [официальное руководство "
 "по настройке роли, голоса и модели](https://docs.xiaozhi.me/en/console/)."
+
+msgid ""
+"Match **5V, 3V3 and GND** and align **both 20-pin rows**, then press the ESP32 mainboard evenly "
+"into the Shield."
+msgstr ""
+"Совместите **5V, 3V3 и GND**, выровняйте **оба ряда по 20 контактов** и равномерно установите "
+"основную плату ESP32 в Shield."
 
 #: ../../kits/kit11/hardware.md:81 ../../kits/kit3/hardware.md:81 ../../kits/kit4/hardware.md:81
 #: ../../kits/kit7/hardware.md:81
@@ -2955,9 +3152,25 @@ msgstr "Модуль"
 msgid "Move a lightweight horn"
 msgstr "Перемещение лёгкой качалки сервопривода"
 
+msgid ""
+"Move into position → check both 20-pin rows → press down evenly. The camera stays connected "
+"throughout."
+msgstr ""
+"Расположите плату над разъёмами → проверьте оба ряда по 20 контактов → равномерно прижмите. "
+"Камера остаётся подключённой на протяжении всей установки."
+
 #: ../../kits/kit3/functions.md:72
 msgid "Move it slowly, then move your hand into and out of view."
 msgstr "Двигайте медленно, затем перемещайте руку в поле зрения и из поля зрения."
+
+msgid ""
+"Move the camera-equipped mainboard directly over both sockets, keeping the camera ribbon "
+"connected. Check **all 20 pins on each side** before pressing. No pin should be outside a socket "
+"or shifted by one position."
+msgstr ""
+"Расположите основную плату с камерой точно над обоими разъёмами, не отсоединяя шлейф. Перед "
+"нажатием проверьте **все 20 контактов с каждой стороны**. Ни один контакт не должен оказаться "
+"снаружи разъёма или быть смещён на одну позицию."
 
 #: ../../kits/kit4/functions.md:23
 msgid "Move the object closer and farther away without touching the lens."
@@ -3229,6 +3442,20 @@ msgstr ""
 #: ../../kits/kit7/functions.md:362
 msgid "Place a recognizable object in even light and keep it still in front of the camera."
 msgstr "Поместите узнаваемый объект в ровный свет и держите его неподвижно перед камерой."
+
+msgid ""
+"Place the empty Shield with **LCD1/LCD2 at the top** and the **DC input at the bottom**. Keep USB"
+" and the DC adapter disconnected."
+msgstr ""
+"Расположите пустую плату Shield так, чтобы **LCD1/LCD2 находились сверху**, а **вход питания DC —"
+" снизу**. USB и адаптер питания должны оставаться отключёнными."
+
+msgid ""
+"Place the unpowered ESP32-S3 mainboard on a clean, nonconductive surface. Locate the **white "
+"camera ribbon socket** and its **black locking bar**."
+msgstr ""
+"Положите обесточенную плату ESP32-S3 на чистую непроводящую поверхность. Найдите **белый разъём "
+"шлейфа камеры** и его **чёрную фиксирующую планку**."
 
 #: ../../kits/kit4/functions.md:30
 msgid ""
@@ -3512,6 +3739,13 @@ msgstr ""
 #: ../../kits/kit11/connections.md:78
 msgid "Project 5 module"
 msgstr "Модуль проекта 5"
+
+msgid ""
+"Project 5 peripherals connected and USB power applied. The display shows the XiaoZhi Wi-Fi "
+"hotspot name."
+msgstr ""
+"Периферийные устройства Project 5 подключены, питание подаётся через USB. На экране отображается "
+"имя точки доступа Wi-Fi XiaoZhi."
 
 #: ../../kits/kit11/functions.md:349
 msgid ""
@@ -4309,6 +4543,15 @@ msgstr ""
 "не режим непрерывного отображения камеры. Наведите камеру только на сцену, которую собираетесь "
 "отправить в выбранный вами сервис, и сами проверьте ответ."
 
+msgid ""
+"The camera may arrive already connected. If its ribbon is straight and securely locked, leave it "
+"fitted and continue with **B. Fit the mainboard** below. The animation shows how to connect it "
+"when installation is needed."
+msgstr ""
+"Камера может поставляться уже подключённой. Если шлейф вставлен ровно и надёжно зафиксирован, "
+"оставьте его на месте и перейдите к разделу **B. Установите основную плату** ниже. Анимация "
+"показывает подключение камеры, если оно необходимо."
+
 #: ../../kits/kit11/hardware.md:187 ../../kits/kit3/hardware.md:187 ../../kits/kit4/hardware.md:187
 #: ../../kits/kit7/hardware.md:187
 msgid ""
@@ -4693,6 +4936,13 @@ msgstr "Ультразвуковой модуль, 3.3–5 V-совместим�
 msgid "Ultrasonic sensor only: TRIG48, ECHO46, 3V3, G"
 msgstr "Только ультразвуковой датчик: TRIG48, ECHO46, 3V3, G"
 
+msgid ""
+"Unplug USB before adding these jumper wires. Reconnect USB only after checking all nine "
+"connections."
+msgstr ""
+"Перед подключением этих перемычек отключите USB. Подключите USB снова только после проверки всех "
+"девяти соединений."
+
 #: ../../kits/kit3/functions.md:22 ../../kits/kit3/functions.md:27
 msgid "Use CH343 USB-C. Release BOOT before pressing RESET to start the installed application."
 msgstr ""
@@ -4978,6 +5228,9 @@ msgstr "Беспроводная связь"
 msgid "With power disconnected, inspect the camera ribbon and latch"
 msgstr "При отключенном питании осмотрите шлейф и защелку камеры."
 
+msgid "With power disconnected, open the camera connector latch."
+msgstr "Отключите питание и откройте фиксатор разъёма камеры."
+
 #: ../../kits/kit11/functions.md:426
 msgid ""
 "With power off, connect **DIN → S48**, **VCC → Shield 3V3**, and **GND → Shield G**. Use the "
@@ -5110,6 +5363,60 @@ msgid ""
 msgstr ""
 "[Скачать исходный ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
 "shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip)"
+
+msgid ""
+"[Open the animation with playback controls](../../_static/assembly/camera-and-shield-"
+"install-v3.mp4)."
+msgstr ""
+"[Открыть анимацию с управлением воспроизведением](../../_static/assembly/camera-and-shield-"
+"install-v3.mp4)."
+
+msgid ""
+"[Open the animation with playback controls](../../_static/assembly/kit11-step22-display-"
+"audio-v1.mp4)."
+msgstr ""
+"[Открыть анимацию с управлением воспроизведением](../../_static/assembly/kit11-step22-display-"
+"audio-v1.mp4)."
+
+msgid "[Open the animation with playback controls](../../_static/assembly/kit3-assembly-v1.mp4)."
+msgstr "[Открыть анимацию с управлением воспроизведением](../../_static/assembly/kit3-assembly-v1.mp4)."
+
+msgid "[Open the animation with playback controls](../../_static/assembly/kit4-assembly-v1.mp4)."
+msgstr "[Открыть анимацию с управлением воспроизведением](../../_static/assembly/kit4-assembly-v1.mp4)."
+
+msgid "[Open the animation with playback controls](../../_static/assembly/kit7-assembly-v1.mp4)."
+msgstr "[Открыть анимацию с управлением воспроизведением](../../_static/assembly/kit7-assembly-v1.mp4)."
+
+msgid ""
+"[Open the animation with playback controls](../../_static/assembly/kit7-step22-display-audio-"
+"usb-v1.mp4)."
+msgstr ""
+"[Открыть анимацию с управлением воспроизведением](../../_static/assembly/kit7-step22-display-"
+"audio-usb-v1.mp4)."
+
+msgid ""
+"[Open the wiring animation with playback controls](../../_static/assembly/kit11-sensor-"
+"wiring-v1.mp4)."
+msgstr ""
+"[Открыть анимацию подключения с управлением воспроизведением](../../_static/assembly/kit11"
+"-sensor-wiring-v1.mp4)."
+
+msgid ""
+"[Open the wiring animation with playback controls](../../_static/assembly/kit11-step23-sensors-"
+"usb-v1.mp4)."
+msgstr ""
+"[Открыть анимацию подключения с управлением воспроизведением](../../_static/assembly/kit11-step23"
+"-sensors-usb-v1.mp4)."
+
+msgid "[Open this animation with playback controls](../../_static/assembly/camera-ribbon-install.mp4)."
+msgstr ""
+"[Открыть эту анимацию с управлением воспроизведением](../../_static/assembly/camera-ribbon-"
+"install.mp4)."
+
+msgid "[Open this animation with playback controls](../../_static/assembly/mainboard-shield-install.mp4)."
+msgstr ""
+"[Открыть эту анимацию с управлением воспроизведением](../../_static/assembly/mainboard-shield-"
+"install.mp4)."
 
 #: ../../kits/kit11/firmware.md:46
 msgid ""

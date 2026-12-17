@@ -2,22 +2,25 @@
 
 Disconnect USB, the DC adapter and external peripheral power before moving a module or wire. Work on a clean, nonconductive surface.
 
-## 2.1 Fit the mainboard onto the Shield
+## 2.1 Install the camera, mainboard and display
 
-1. Locate the mainboard sockets on the Shield.
-2. Match the mainboard 5V, 3V3 and GND labels with their corresponding sockets.
-3. Check both rows from the side for any one-pin offset.
-4. Press down evenly and keep the PCB antenna clear of metal. Leave the camera ribbon seated; do not pull it while powered.
+If the camera is already fitted securely, leave it connected.
 
-```{figure} ../../_static/annotated/hardware-connect.svg
-:alt: Locate CH343 USB-C, RESET, BOOT and the LCD2 / BL38 position.
-:width: 760px
+1. With power disconnected, open the camera connector latch.
+2. Insert the ribbon end **fully and straight**, parallel to the board. Keep both edges at the same depth; do not leave a long contact section exposed or insert it at an angle.
+3. Close the latch without shifting the ribbon.
+4. Match **5V, 3V3 and GND** and align **both 20-pin rows**, then press the ESP32 mainboard evenly into the Shield.
+5. Fit the display to **LCD2 / GPIO38**. Match all eight signal names before pressing it into place.
+
+```{figure} ../../_static/assembly/kit4-assembly-v1.gif
+:alt: Install the camera and mainboard, connect the LCD to LCD2, then insert the CH343 USB-C cable.
+:width: 1000px
 :align: center
 
-Locate CH343 USB-C, RESET, BOOT and the LCD2 / BL38 position.
+Install the camera and mainboard, connect the LCD to LCD2, then insert the CH343 USB-C cable.
 ```
 
-## 2.2 Connect the display to LCD2
+[Open the animation with playback controls](../../_static/assembly/kit4-assembly-v1.mp4).
 
 Use the connector row marked **LCD2**, whose backlight pin is **GPIO38**. Match each signal name instead of relying on wire color or reversing an eight-pin connector.
 
@@ -42,7 +45,7 @@ The labels SCL/SDA are SPI signals on this display. Remove the TF card because G
 Check the LCD connection before applying power. The preview scene illustrates the camera display function.
 ```
 
-## Final connection check and USB power
+## 2.2 Check the connections and connect USB
 
 1. Confirm there are no shifted headers, loose power leads or exposed connections touching metal.
 2. Connect the mainboard's **CH343 USB-C** socket to the computer using a data cable.

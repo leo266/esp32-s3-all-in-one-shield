@@ -80,6 +80,13 @@ msgstr ""
 "Подключите своего помощника к Wi-Fi и XiaoZhi, разговаривайте с ним и спрашивайте о реальных "
 "объектах."
 
+msgid ""
+"Each kit has its own complete four-step path: **1. Hardware specifications → 2. Hardware "
+"connections → 3. Function tests → 4. Firmware restoration and source**."
+msgstr ""
+"Для каждого набора предусмотрены четыре полных шага: **1. Характеристики оборудования → 2. "
+"Подключение оборудования → 3. Проверка функций → 4. Восстановление прошивки и исходный код**."
+
 #: ../../index.md:5
 msgid ""
 "Each kit has its own complete four-step path: **1. Hardware specifications → 2. Hardware "

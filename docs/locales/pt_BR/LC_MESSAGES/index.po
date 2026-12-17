@@ -77,6 +77,13 @@ msgstr ""
 msgid "Connect your assistant to Wi-Fi and XiaoZhi, talk to it and ask about real objects."
 msgstr "Conecte seu assistente ao Wi-Fi e ao XiaoZhi, converse com ele e pergunte sobre objetos reais."
 
+msgid ""
+"Each kit has its own complete four-step path: **1. Hardware specifications → 2. Hardware "
+"connections → 3. Function tests → 4. Firmware restoration and source**."
+msgstr ""
+"Cada kit tem seu próprio roteiro completo de quatro etapas: **1. Especificações do hardware → 2. "
+"Conexões do hardware → 3. Testes de funções → 4. Restauração do firmware e código-fonte**."
+
 #: ../../index.md:5
 msgid ""
 "Each kit has its own complete four-step path: **1. Hardware specifications → 2. Hardware "

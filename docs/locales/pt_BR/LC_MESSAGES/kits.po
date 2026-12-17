@@ -601,6 +601,15 @@ msgstr "19 / 20 (relógio SPI / MOSI)"
 msgid "2.1 Fit the mainboard onto the Shield"
 msgstr "2.1 Encaixe a placa-mãe no Shield"
 
+msgid "2.1 Install the camera and fit the ESP32 mainboard onto the Shield"
+msgstr "2.1 Instale a câmera e encaixe a placa ESP32 no Shield"
+
+msgid "2.1 Install the camera, mainboard and display"
+msgstr "2.1 Instale a câmera, a placa principal e a tela"
+
+msgid "2.2 Check the connections and connect USB"
+msgstr "2.2 Verifique as conexões e conecte o USB"
+
 #: ../../kits/kit4/connections.md:20
 msgid "2.2 Connect the display to LCD2"
 msgstr "2.2 Conecte o monitor ao LCD2"
@@ -1196,6 +1205,9 @@ msgstr ""
 msgid "A useful starting role for this kit is:"
 msgstr "Uma função inicial útil para este kit é:"
 
+msgid "A. Connect the GC0308 camera ribbon"
+msgstr "A. Conecte o cabo flat da câmera GC0308"
+
 #: ../../kits/kit11/firmware.md:28 ../../kits/kit3/firmware.md:21 ../../kits/kit4/firmware.md:19
 #: ../../kits/kit7/firmware.md:19
 msgid "A1. Prepare the USB connection"
@@ -1324,6 +1336,13 @@ msgstr ""
 #: ../../kits/kit11/functions.md:216 ../../kits/kit7/functions.md:212
 msgid "Add Device on the Agents page"
 msgstr "Add Device na página Agentes"
+
+msgid ""
+"After connecting USB, the display shows the XiaoZhi Wi-Fi hotspot name. Use the name shown on "
+"your own device."
+msgstr ""
+"Após conectar o USB, a tela mostra o nome do ponto de acesso Wi-Fi do XiaoZhi. Use o nome exibido"
+" no seu próprio dispositivo."
 
 #: ../../kits/kit3/functions.md:19
 msgid "After installing firmware, release BOOT and press **RESET** once."
@@ -1495,6 +1514,9 @@ msgstr "Montagem e poder"
 msgid "Audio module specifications"
 msgstr "Especificações do módulo de áudio"
 
+msgid "B. Fit the mainboard onto the Shield"
+msgstr "B. Encaixe a placa principal no Shield"
+
 #: ../../kits/kit11/firmware.md:121 ../../kits/kit3/firmware.md:121 ../../kits/kit4/firmware.md:119
 #: ../../kits/kit7/firmware.md:119
 msgid "B1. Download and open the official Windows tool"
@@ -1573,6 +1595,11 @@ msgstr "CS"
 msgid "Camera and LCD application reference. The supplied firmware uses LCD2 / BL38."
 msgstr "Referência da câmera e do aplicativo LCD. O firmware fornecido usa LCD2/BL38."
 
+msgid "Camera installation animation: lift the black latch, insert the GC0308 ribbon and close the latch."
+msgstr ""
+"Animação de instalação da câmera: levante a trava preta, insira o cabo flat GC0308 e feche a "
+"trava."
+
 #: ../../kits/kit11/hardware.md:124 ../../kits/kit3/hardware.md:124 ../../kits/kit4/hardware.md:124
 #: ../../kits/kit7/hardware.md:124
 msgid "Camera interface"
@@ -1583,6 +1610,13 @@ msgstr "Interface da câmera"
 msgid "Camera pin map"
 msgstr "Mapa de pinos da câmera"
 
+msgid ""
+"Camera ribbon with a black T-shaped end inserted straight, latch closed, then the ESP32 mainboard"
+" fitted onto the Shield."
+msgstr ""
+"O cabo flat da câmera com ponta preta em T é inserido reto, a trava é fechada e a placa ESP32 é "
+"encaixada no Shield."
+
 #: ../../kits/kit3/functions.md:115
 msgid "Camera unavailable"
 msgstr "Câmera indisponível"
@@ -1590,6 +1624,13 @@ msgstr "Câmera indisponível"
 #: ../../kits/kit4/firmware.md:157
 msgid "Capture, display, return buffer and error counters"
 msgstr "Captura, exibição, buffer de retorno e contadores de erros"
+
+msgid ""
+"Check all nine peripheral connections, then connect the **CH343 USB-C** data cable. The display "
+"should show the Wi-Fi setup screen, as illustrated below."
+msgstr ""
+"Verifique todas as nove conexões dos periféricos e, em seguida, conecte o cabo de dados à porta "
+"**CH343 USB-C**. A tela deverá mostrar a configuração de Wi-Fi, conforme ilustrado abaixo."
 
 #: ../../kits/kit11/connections.md:9 ../../kits/kit3/connections.md:9 ../../kits/kit4/connections.md:9
 #: ../../kits/kit7/connections.md:9
@@ -1690,6 +1731,9 @@ msgstr ""
 "BOOT e tente novamente. Mantenha o cabo conectado por escrito e verificação. Aguarde o estado "
 "**FINISH** bem-sucedido. Se a ferramenta reportar um erro, verifique o cabo, a porta e o "
 "arquivo/endereço selecionado; um erro não é uma conclusão bem-sucedida."
+
+msgid "Close the latch without shifting the ribbon."
+msgstr "Feche a trava sem deslocar o cabo."
 
 #: ../../kits/kit11/functions.md:347
 msgid ""
@@ -1840,6 +1884,9 @@ msgstr "Confirme este kit, sua aplicação e a versão correspondente antes de e
 msgid "Connect **CH343 USB-C** to a computer or suitable USB supply. Begin with USB power alone."
 msgstr "Conecte **CH343 USB-C** a um computador ou fonte USB adequada. Comece apenas com alimentação USB."
 
+msgid "Connect USB and check the Wi-Fi hotspot"
+msgstr "Conecte o USB e verifique o ponto de acesso Wi-Fi"
+
 #: ../../kits/kit3/functions.md:40
 msgid "Connect directly; **no password is required**."
 msgstr "Conecte-se diretamente; **nenhuma senha é necessária**."
@@ -1853,6 +1900,32 @@ msgid ""
 msgstr ""
 "Conecte a porta CH343 antes que o Flash fique disponível. Apagar Flash é opcional e limpa as "
 "configurações."
+
+msgid ""
+"Connect the DHT11 to GPIO3, servo signal to GPIO14 and RGB DIN to GPIO48. Each module uses 3V3 "
+"and GND."
+msgstr ""
+"Conecte o DHT11 ao GPIO3, o sinal do servo ao GPIO14 e o RGB DIN ao GPIO48. Cada módulo usa 3V3 e"
+" GND."
+
+msgid ""
+"Connect the DHT11 to GPIO3, servo signal to GPIO14 and RGB DIN to GPIO48. Use 3V3 and GND, then "
+"connect the CH343 USB-C cable."
+msgstr ""
+"Conecte o DHT11 ao GPIO3, o sinal do servo ao GPIO14 e o RGB DIN ao GPIO48. Use 3V3 e GND; "
+"depois, conecte o cabo à porta CH343 USB-C."
+
+msgid "Connect the LCD, microphone, amplifier and white speaker plug, then insert the CH343 USB-C cable."
+msgstr ""
+"Conecte o LCD, o microfone, o amplificador e o conector branco do alto-falante; depois, conecte o"
+" cabo à porta CH343 USB-C."
+
+msgid ""
+"Connect the LCD, microphone, amplifier and white speaker plug. Keep USB disconnected until "
+"Section 2.3 is complete."
+msgstr ""
+"Conecte o LCD, o microfone, o amplificador e o conector branco do alto-falante. Mantenha o USB "
+"desconectado até concluir a seção 2.3."
 
 #: ../../kits/kit4/functions.md:8
 msgid "Connect the assembled kit through CH343 USB-C using the data cable."
@@ -2209,6 +2282,26 @@ msgstr "Firmware"
 msgid "Firmware features"
 msgstr "Recursos de firmware"
 
+msgid "Fit the display to **LCD2 / GPIO38**. Match all eight signal names before pressing it into place."
+msgstr ""
+"Encaixe a tela no conector **LCD2 / GPIO38**. Confira os nomes dos oito sinais antes de "
+"pressioná-la no lugar."
+
+msgid ""
+"Fit the microphone and amplifier to their named headers. Insert the speaker's white plug into the"
+" amplifier socket. Connect USB after all modules are fitted."
+msgstr ""
+"Encaixe o microfone e o amplificador nos conectores identificados. Insira o conector branco do "
+"alto-falante no soquete do amplificador. Conecte o USB após instalar todos os módulos."
+
+msgid ""
+"Fit the microphone and amplifier to their named headers. Insert the speaker's white plug into the"
+" amplifier socket. Keep USB disconnected until the Project 5 wiring in Section 2.3 is complete."
+msgstr ""
+"Encaixe o microfone e o amplificador nos conectores identificados. Insira o conector branco do "
+"alto-falante no soquete do amplificador. Mantenha o USB desconectado até concluir as conexões do "
+"Project 5 na seção 2.3."
+
 #: ../../kits/kit7/firmware.md:157
 msgid "Fixed microphone, amplifier, display and GC0308 pins"
 msgstr "Microfone fixo, amplificador, display e pinos GC0308"
@@ -2387,6 +2480,13 @@ msgstr "GPIO45"
 msgid "GPIO47"
 msgstr "GPIO47"
 
+msgid ""
+"Gently lift **only the black locking bar**. The white socket stays fixed to the PCB; do not pull "
+"or lift the whole connector."
+msgstr ""
+"Levante cuidadosamente **somente a trava preta**. O conector branco deve permanecer fixo à placa;"
+" não puxe nem levante o conector inteiro."
+
 #: ../../kits/kit11/connections.md:78
 msgid "Ground"
 msgstr "Chão"
@@ -2416,6 +2516,20 @@ msgid ""
 msgstr ""
 "Confirmação histórica de instalação real para a imagem de fábrica, capturada antes de ser "
 "rotulada como Projeto 5 no seletor de firmware."
+
+msgid ""
+"Hold the PCB edges and press both sides down evenly. Stop if a pin misses its hole or the board "
+"resists. Do not press on the camera lens, ribbon or ribbon connector."
+msgstr ""
+"Segure pelas bordas da placa e pressione os dois lados por igual. Pare se algum pino não entrar "
+"no encaixe ou se houver resistência. Não pressione a lente, o cabo flat nem o conector da câmera."
+
+msgid ""
+"Hold the ribbon by its reinforced end. Match its metal contacts to the socket contacts, then "
+"slide it in straight and evenly. Do not twist the ribbon or force it into a closed socket."
+msgstr ""
+"Segure o cabo flat pela ponta reforçada. Alinhe os contatos metálicos com os contatos do conector"
+" e insira a ponta reta e uniformemente. Não torça o cabo nem force a entrada com a trava fechada."
 
 #: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
 msgid "INMP441"
@@ -2528,6 +2642,9 @@ msgstr ""
 "imagem estática do serviço de visão configurado. Aponte a câmera apenas para a cena que você "
 "pretende enviar para aquele serviço e verifique você mesmo sua descrição."
 
+msgid "If the camera is already fitted securely, leave it connected."
+msgstr "Se a câmera já estiver bem conectada, mantenha-a assim."
+
 #: ../../kits/kit11/functions.md:112 ../../kits/kit7/functions.md:108
 msgid ""
 "If the device already has saved Wi-Fi settings and does not show the setup screen, restart it and"
@@ -2635,6 +2752,23 @@ msgstr ""
 msgid "InitializeDisplay / DisplayFrame"
 msgstr "InicializarDisplay/DisplayFrame"
 
+msgid "Insert fully. Keep both edges level. Then fit the mainboard onto the Shield."
+msgstr "Insira até o fim, sem deixar o cabo torto. Depois, encaixe a placa principal no Shield."
+
+msgid ""
+"Insert the ribbon end **fully and straight**, parallel to the board. Keep both edges at the same "
+"depth; do not leave a long contact section exposed or insert it at an angle."
+msgstr ""
+"Insira a ponta do cabo flat **reta e até o fim**, paralela à placa. As duas bordas devem entrar "
+"na mesma profundidade. Não deixe uma longa área de contatos exposta nem insira o cabo torto."
+
+msgid ""
+"Inspect both rows from the side. The mainboard should sit level with both rows fully seated. Keep"
+" the antenna area clear of metal and leave the USB sockets accessible."
+msgstr ""
+"Inspecione os dois lados. A placa deve ficar nivelada, com as duas fileiras totalmente "
+"encaixadas. Mantenha a área da antena longe de metal e deixe as portas USB acessíveis."
+
 #: ../../kits/kit3/firmware.md:3
 msgid ""
 "Install **opendot AP Camera** for this 3-item lesson. After installation the board creates "
@@ -2645,6 +2779,23 @@ msgstr ""
 "placa cria **ESP32S3 CAM**, uma rede Wi-Fi aberta **sem senha**. Conecte o dispositivo de "
 "visualização a essa rede e abra **http://192.168.4.1**. Não é necessário LCD, microfone, "
 "amplificador, roteador nem conta na nuvem."
+
+msgid "Install the camera and mainboard, connect the LCD to LCD2, then insert the CH343 USB-C cable."
+msgstr ""
+"Instale a câmera e a placa principal, conecte o LCD ao LCD2 e, em seguida, conecte o cabo à porta"
+" CH343 USB-C."
+
+msgid ""
+"Install the camera and mainboard, then the LCD, microphone, amplifier and white speaker plug. "
+"Insert the CH343 USB-C cable last."
+msgstr ""
+"Instale a câmera e a placa principal, depois o LCD, o microfone, o amplificador e o conector "
+"branco do alto-falante. Conecte o cabo à porta CH343 USB-C por último."
+
+msgid "Install the camera, fit the ESP32 mainboard onto the Shield, then insert the CH343 USB-C cable."
+msgstr ""
+"Instale a câmera, encaixe a placa ESP32 no Shield e, em seguida, conecte o cabo à porta CH343 "
+"USB-C."
 
 #: ../../kits/kit3/functions.md:22
 msgid "Internet access"
@@ -2705,6 +2856,13 @@ msgstr ""
 "Mantenha **DoNotChgBin** ativado quando disponível para que o cabeçalho da imagem original seja "
 "preservado. Em 3.9.10 e posterior, o modo/velocidade SPI normalmente segue as configurações de "
 "criação de imagem. Selecione a porta **COM** real e **460800 BAUD**."
+
+msgid ""
+"Keep USB disconnected while adding these jumper wires. Connect USB only after checking all nine "
+"connections."
+msgstr ""
+"Mantenha o USB desconectado ao adicionar estes fios jumper. Conecte o USB somente após verificar "
+"todas as nove conexões."
 
 #: ../../kits/kit11/functions.md:214 ../../kits/kit7/functions.md:210
 msgid ""
@@ -2785,6 +2943,13 @@ msgstr "LRC/BCLK/DIN"
 msgid "Leave the PCB antenna clear of metal and cables. Do not bend or pull the camera ribbon."
 msgstr "Deixe a antena PCB livre de metais e cabos. Não dobre nem puxe a fita da câmera."
 
+msgid ""
+"Lift the black latch → insert the ribbon straight → close the latch. The enlarged view shows the "
+"locking bar; the white socket does not move."
+msgstr ""
+"Levante a trava preta → insira o cabo reto → feche a trava. A ampliação mostra a trava; o "
+"conector branco não se move."
+
 #: ../../kits/kit7/functions.md:331
 msgid "Listen for the requested language and a clear explanation."
 msgstr "Ouça o idioma solicitado e uma explicação clara."
@@ -2806,6 +2971,15 @@ msgstr "Localize CH343 USB-C, RESET, BOOT e a posição LCD2/BL38."
 msgid "Locate GPIO3, GPIO14 and GPIO48"
 msgstr "Localize GPIO3, GPIO14 e GPIO48"
 
+msgid ""
+"Locate its two long mainboard sockets. Match the ESP32 mainboard **5V, 3V3 and GND** labels with "
+"the corresponding Shield labels. The mainboard antenna points toward the Shield display "
+"connectors."
+msgstr ""
+"Localize os dois conectores longos da placa principal. Alinhe as marcações **5V, 3V3 e GND** da "
+"placa ESP32 com as marcações correspondentes do Shield. A antena aponta para os conectores de "
+"visor do Shield."
+
 #: ../../kits/kit11/connections.md:7 ../../kits/kit3/connections.md:7 ../../kits/kit4/connections.md:7
 #: ../../kits/kit7/connections.md:7
 msgid "Locate the mainboard sockets on the Shield."
@@ -2814,6 +2988,14 @@ msgstr "Localize os soquetes da placa-mãe no Shield."
 #: ../../kits/kit4/functions.md:10
 msgid "Look for that object on the 240 × 240 display."
 msgstr "Procure esse objeto no display 240 × 240."
+
+msgid ""
+"Lower the black bar evenly until it lies flat. Check that both ribbon edges are level and the "
+"ribbon is secured. Support the camera module; do not pull on the ribbon or press the lens."
+msgstr ""
+"Abaixe a trava preta por igual até ficar plana. Confira se as duas bordas do cabo estão na mesma "
+"profundidade e se o cabo ficou preso. Apoie o módulo da câmera; não puxe o cabo nem pressione a "
+"lente."
 
 #: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
 msgid "MAX98357A"
@@ -2851,6 +3033,13 @@ msgstr "MIC VDD / GND / L-R"
 msgid "MIC WS / SCK / SD"
 msgstr "MIC WS/SCK/SD"
 
+msgid ""
+"Mainboard installation animation: move the ESP32-S3 CAM over the empty Shield, align both 20-pin "
+"rows and seat the board."
+msgstr ""
+"Animação de instalação da placa: mova a ESP32-S3 CAM sobre o Shield vazio, alinhe as duas "
+"fileiras de 20 pinos e encaixe a placa."
+
 #: ../../kits/kit11/hardware.md:168 ../../kits/kit11/hardware.md:173 ../../kits/kit3/hardware.md:168
 #: ../../kits/kit3/hardware.md:173 ../../kits/kit4/hardware.md:168 ../../kits/kit4/hardware.md:173
 #: ../../kits/kit7/hardware.md:168 ../../kits/kit7/hardware.md:173
@@ -2875,6 +3064,13 @@ msgstr ""
 "Spanish.` Clique em **Save**, reconecte ou reinicie o dispositivo e teste uma conversa curta no "
 "idioma escolhido. Diga também os comandos de exemplo nesse idioma. Consulte o [guia oficial de "
 "configuração de papel, voz e modelo](https://docs.xiaozhi.me/en/console/)."
+
+msgid ""
+"Match **5V, 3V3 and GND** and align **both 20-pin rows**, then press the ESP32 mainboard evenly "
+"into the Shield."
+msgstr ""
+"Alinhe **5V, 3V3 e GND** e **as duas fileiras de 20 pinos**. Depois, pressione a placa ESP32 por "
+"igual para encaixá-la no Shield."
 
 #: ../../kits/kit11/hardware.md:81 ../../kits/kit3/hardware.md:81 ../../kits/kit4/hardware.md:81
 #: ../../kits/kit7/hardware.md:81
@@ -2931,9 +3127,25 @@ msgstr "Módulo"
 msgid "Move a lightweight horn"
 msgstr "Movimentar um braço leve do servo"
 
+msgid ""
+"Move into position → check both 20-pin rows → press down evenly. The camera stays connected "
+"throughout."
+msgstr ""
+"Mova para a posição → confira as duas fileiras de 20 pinos → pressione por igual. A câmera "
+"permanece conectada durante todo o processo."
+
 #: ../../kits/kit3/functions.md:72
 msgid "Move it slowly, then move your hand into and out of view."
 msgstr "Mova-o lentamente e, em seguida, mova sua mão para dentro e fora de vista."
+
+msgid ""
+"Move the camera-equipped mainboard directly over both sockets, keeping the camera ribbon "
+"connected. Check **all 20 pins on each side** before pressing. No pin should be outside a socket "
+"or shifted by one position."
+msgstr ""
+"Mova a placa com a câmera para cima dos dois conectores, mantendo o cabo flat conectado. Antes de"
+" pressionar, confira **os 20 pinos de cada lado**. Nenhum pino pode ficar fora do conector ou "
+"deslocado em uma posição."
 
 #: ../../kits/kit4/functions.md:23
 msgid "Move the object closer and farther away without touching the lens."
@@ -3203,6 +3415,20 @@ msgstr ""
 #: ../../kits/kit7/functions.md:362
 msgid "Place a recognizable object in even light and keep it still in front of the camera."
 msgstr "Coloque um objeto reconhecível sob luz uniforme e mantenha-o imóvel na frente da câmera."
+
+msgid ""
+"Place the empty Shield with **LCD1/LCD2 at the top** and the **DC input at the bottom**. Keep USB"
+" and the DC adapter disconnected."
+msgstr ""
+"Posicione o Shield vazio com **LCD1/LCD2 na parte superior** e a **entrada DC na parte "
+"inferior**. Mantenha o USB e o adaptador DC desconectados."
+
+msgid ""
+"Place the unpowered ESP32-S3 mainboard on a clean, nonconductive surface. Locate the **white "
+"camera ribbon socket** and its **black locking bar**."
+msgstr ""
+"Coloque a placa ESP32-S3 desligada sobre uma superfície limpa e não condutora. Localize o "
+"**conector branco do cabo flat da câmera** e a **trava preta**."
 
 #: ../../kits/kit4/functions.md:30
 msgid ""
@@ -3480,6 +3706,13 @@ msgstr ""
 #: ../../kits/kit11/connections.md:78
 msgid "Project 5 module"
 msgstr "Módulo do projeto 5"
+
+msgid ""
+"Project 5 peripherals connected and USB power applied. The display shows the XiaoZhi Wi-Fi "
+"hotspot name."
+msgstr ""
+"Periféricos do Project 5 conectados e alimentação USB aplicada. A tela mostra o nome do ponto de "
+"acesso Wi-Fi do XiaoZhi."
 
 #: ../../kits/kit11/functions.md:349
 msgid ""
@@ -4270,6 +4503,15 @@ msgstr ""
 "contínua da câmera. Aponte a câmera apenas para a cena que você pretende enviar ao serviço "
 "escolhido e verifique você mesmo a resposta."
 
+msgid ""
+"The camera may arrive already connected. If its ribbon is straight and securely locked, leave it "
+"fitted and continue with **B. Fit the mainboard** below. The animation shows how to connect it "
+"when installation is needed."
+msgstr ""
+"A câmera pode vir conectada de fábrica. Se o cabo flat estiver reto e bem travado, mantenha-o "
+"instalado e siga para **B. Encaixe a placa principal** abaixo. A animação mostra como conectar a "
+"câmera quando necessário."
+
 #: ../../kits/kit11/hardware.md:187 ../../kits/kit3/hardware.md:187 ../../kits/kit4/hardware.md:187
 #: ../../kits/kit7/hardware.md:187
 msgid ""
@@ -4659,6 +4901,13 @@ msgstr "Módulo ultrassônico, variante compatível com 3.3–5 V"
 msgid "Ultrasonic sensor only: TRIG48, ECHO46, 3V3, G"
 msgstr "Somente sensor ultrassônico: TRIG48, ECHO46, 3V3, G"
 
+msgid ""
+"Unplug USB before adding these jumper wires. Reconnect USB only after checking all nine "
+"connections."
+msgstr ""
+"Desconecte o USB antes de adicionar estes fios jumper. Reconecte o USB somente após verificar "
+"todas as nove conexões."
+
 #: ../../kits/kit3/functions.md:22 ../../kits/kit3/functions.md:27
 msgid "Use CH343 USB-C. Release BOOT before pressing RESET to start the installed application."
 msgstr "Utilize CH343 USB-C. Solte BOOT antes de pressionar RESET para iniciar o aplicativo instalado."
@@ -4939,6 +5188,9 @@ msgstr "Sem fio"
 msgid "With power disconnected, inspect the camera ribbon and latch"
 msgstr "Com a energia desconectada, inspecione a fita e a trava da câmera"
 
+msgid "With power disconnected, open the camera connector latch."
+msgstr "Com a alimentação desligada, abra a trava do conector da câmera."
+
 #: ../../kits/kit11/functions.md:426
 msgid ""
 "With power off, connect **DIN → S48**, **VCC → Shield 3V3**, and **GND → Shield G**. Use the "
@@ -5071,6 +5323,60 @@ msgid ""
 msgstr ""
 "[Baixe o ZIP da fonte](https://github.com/leo266/esp32-s3-all-in-one-"
 "shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip)"
+
+msgid ""
+"[Open the animation with playback controls](../../_static/assembly/camera-and-shield-"
+"install-v3.mp4)."
+msgstr ""
+"[Abra a animação com controles de reprodução](../../_static/assembly/camera-and-shield-"
+"install-v3.mp4)."
+
+msgid ""
+"[Open the animation with playback controls](../../_static/assembly/kit11-step22-display-"
+"audio-v1.mp4)."
+msgstr ""
+"[Abra a animação com controles de reprodução](../../_static/assembly/kit11-step22-display-"
+"audio-v1.mp4)."
+
+msgid "[Open the animation with playback controls](../../_static/assembly/kit3-assembly-v1.mp4)."
+msgstr "[Abra a animação com controles de reprodução](../../_static/assembly/kit3-assembly-v1.mp4)."
+
+msgid "[Open the animation with playback controls](../../_static/assembly/kit4-assembly-v1.mp4)."
+msgstr "[Abra a animação com controles de reprodução](../../_static/assembly/kit4-assembly-v1.mp4)."
+
+msgid "[Open the animation with playback controls](../../_static/assembly/kit7-assembly-v1.mp4)."
+msgstr "[Abra a animação com controles de reprodução](../../_static/assembly/kit7-assembly-v1.mp4)."
+
+msgid ""
+"[Open the animation with playback controls](../../_static/assembly/kit7-step22-display-audio-"
+"usb-v1.mp4)."
+msgstr ""
+"[Abra a animação com controles de reprodução](../../_static/assembly/kit7-step22-display-audio-"
+"usb-v1.mp4)."
+
+msgid ""
+"[Open the wiring animation with playback controls](../../_static/assembly/kit11-sensor-"
+"wiring-v1.mp4)."
+msgstr ""
+"[Abra a animação de conexão com controles de reprodução](../../_static/assembly/kit11-sensor-"
+"wiring-v1.mp4)."
+
+msgid ""
+"[Open the wiring animation with playback controls](../../_static/assembly/kit11-step23-sensors-"
+"usb-v1.mp4)."
+msgstr ""
+"[Abra a animação de conexão com controles de reprodução](../../_static/assembly/kit11-step23"
+"-sensors-usb-v1.mp4)."
+
+msgid "[Open this animation with playback controls](../../_static/assembly/camera-ribbon-install.mp4)."
+msgstr ""
+"[Abra esta animação com controles de reprodução](../../_static/assembly/camera-ribbon-"
+"install.mp4)."
+
+msgid "[Open this animation with playback controls](../../_static/assembly/mainboard-shield-install.mp4)."
+msgstr ""
+"[Abra esta animação com controles de reprodução](../../_static/assembly/mainboard-shield-"
+"install.mp4)."
 
 #: ../../kits/kit11/firmware.md:46
 msgid ""

@@ -49,8 +49,6 @@ Open the 11-item tutorial →
 
 ::::
 
-**[Firmware and complete source downloads](firmware-downloads.md)**
-
 | What you can use | 3 items | 4 items | 7 items | 11 items |
 |---|---|---|---|---|
 | Shield + S3 CAM + USB data cable | Yes | Yes | Yes | Yes |
@@ -68,5 +66,4 @@ kits/kit3/index
 kits/kit4/index
 kits/kit7/index
 kits/kit11/index
-firmware-downloads
 ```

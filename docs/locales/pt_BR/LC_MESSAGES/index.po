@@ -19,10 +19,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../index.md:52
-msgid "**[Firmware and complete source downloads](firmware-downloads.md)**"
-msgstr "**[Downloads de firmware e código-fonte completo](firmware-downloads.md)**"
-
 #: ../../index.md:41
 msgid "11 items"
 msgstr "11 itens"

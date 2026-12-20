@@ -28,7 +28,7 @@ html_title = 'opendot ESP32-S3 CAM Kit Tutorials'
 kit_redirects = {
     'guides/assembly': 'index', 'guides/web-flash': 'index',
     'guides/flash': 'index', 'guides/xiaozhi': 'index',
-    'guides/vision': 'index', 'guides/troubleshooting': 'index', 'downloads': 'firmware-downloads',
+    'guides/vision': 'index', 'guides/troubleshooting': 'index', 'downloads': 'index',
     'kits/kit3/basics': 'kits/kit3/functions',
     'kits/kit4/preview': 'kits/kit4/functions',
     'kits/kit7/conversation': 'kits/kit7/functions',

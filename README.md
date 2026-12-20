@@ -3,7 +3,6 @@
 Complete English, Russian and Portuguese tutorials for ESP32-S3 N16R8 / GC0308 kits. Each kit has its own hardware manual, assembly steps, function tests, online/offline firmware installation and source downloads.
 
 - [Tutorial entrance](https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/)
-- [All final firmware and complete source downloads](https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/firmware-downloads.html)
 - [opendot online installer](https://leo266.github.io/opendot-web-flasher/)
 - [Current release v1.6.0](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/tag/v1.6.0)
 

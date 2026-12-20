@@ -6,9 +6,13 @@ Standalone ESP-IDF 6.1.x application for the supplied ESP32-S3 N16R8 / GC0308 ma
 2. Join **ESP32S3 CAM**, **no password**, using a phone/tablet or Wi-Fi-equipped computer. Keep the local network when the operating system reports no Internet.
 3. Type **http://192.168.4.1** into the browser address bar. The camera view starts automatically. Pause/resume, reconnect and save-photo controls are on the page.
 
-Version: **1.3.0-apcam**. The GC0308 outputs **320 × 240 YUV422** and Espressif `esp_new_jpeg` encodes color JPEG at quality 60. Port 81 sends continuous MJPEG frames without one HTTP request per frame. A board-side capture-plus-encode run averaged **30.6 fps over 1,200 frames**; an on-board TCP loopback averaged **26.2 fps**. Neither measurement is a phone Wi-Fi test. Use one active viewer, stay near the board and keep the page in the foreground for the best rate. No external website resources are needed. Save photo downloads a fresh JPEG; it does not record video.
+Version: **1.4.0-apcam**. The GC0308 outputs **320 × 240 YUV422** and Espressif `esp_new_jpeg` encodes color JPEG at quality 60. Port 81 sends continuous MJPEG frames without one HTTP request per frame. A board-side capture-plus-encode run averaged **30.6 fps over 1,200 frames**; an on-board TCP loopback averaged **26.2 fps**. Neither measurement is a phone Wi-Fi test. Use one active viewer, stay near the board and keep the page in the foreground for the best rate. No external website resources are needed. Save photo downloads a fresh JPEG; it does not record video.
 
 The AP is 2.4 GHz, channel 9, open authentication (no password), with up to four associated clients. Wi-Fi transmit power is set to 19.5 dBm. Start with one active camera viewer. Its fixed local IP is 192.168.4.1/24. DHCP assigns client addresses. The application does not request or store a home Wi-Fi password.
+
+## Startup light
+
+After Wi-Fi is ready, the onboard RGB slowly blinks blue if no usable camera is detected, or purple after the camera captures a valid frame. Both colors use 50% brightness, 1 second on / 1 second off.
 
 ## Hardware
 
@@ -20,7 +24,7 @@ The AP is 2.4 GHz, channel 9, open authentication (no password), with up to four
 | VSYNC / HREF | 6 / 7 |
 | SCCB SDA / SCL | 4 / 5 |
 
-20 MHz XCLK, two framebuffers in Octal PSRAM, no PSRAM DMA. GC0308 YCbYCr bytes go directly to the JPEG encoder. The code verifies the sensor PID and frame dimensions. GPIO0, external sensor GPIOs, LCD and audio are not configured by this application. Power and flash through CH343 USB-C.
+20 MHz XCLK, two framebuffers in Octal PSRAM, no PSRAM DMA. GC0308 YCbYCr bytes go directly to the JPEG encoder. The code verifies the sensor PID and frame dimensions. GPIO48 drives the onboard factory status RGB. GPIO0, the other external sensor GPIOs, LCD and audio are not configured by this application. Power and flash through CH343 USB-C.
 
 ## Build and flash
 
@@ -45,4 +49,4 @@ HTTP GET `/` serves the UI; `/status` reports camera readiness and counters; `ht
 
 CH343 diagnostics at 115200 baud accept newline-terminated `opendot:status` and `opendot:photo`. Photos are base64-framed for factory/support inspection. Diagnostic capture uses the same mutex-protected framebuffer and JPEG conversion as HTTP, but a serial photo alone does not validate a wireless browser session. These commands are not needed for normal customer use.
 
-The application code is Apache-2.0; third-party files retain their own notices. Physical acceptance and browser/Wi-Fi test scope are recorded in the published tutorial's validation page.
+The application code is Apache-2.0; third-party files retain their own notices. The release notes distinguish serial checks from owner-observed behavior.

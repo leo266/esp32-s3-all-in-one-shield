@@ -1,0 +1,62 @@
+{
+  "release": "v1.6.0",
+  "brightness_channels": 128,
+  "on_ms": 1000,
+  "off_ms": 1000,
+  "kits": [
+    {
+      "kit": "kit3",
+      "version": "1.4.0-apcam",
+      "demo": "ap-camera",
+      "binary": "opendot-ap-camera.bin",
+      "bytes": 1164144,
+      "sha256": "4458c38e4dd5431d1045b9cb2cabd6c2f81b801a81971f871f5f11547bdb627d",
+      "source": "ESP32S3_AP_Camera_v1.4.0.zip",
+      "source_url": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip",
+      "source_bytes": 11646754,
+      "source_sha256": "143dc503604e93c89aa696828a691363e109c89df06dcc59e1c1300db266c7f1"
+    },
+    {
+      "kit": "kit4",
+      "version": "1.1.0",
+      "demo": "camera-preview",
+      "binary": "camera-live-preview.bin",
+      "bytes": 422464,
+      "sha256": "9916805b6be1b7acb17f5573145bfa981239712b10a44cbfc27b2a10e2baf7d0",
+      "source": "ESP32S3_Camera_Live_Preview_v1.1.0.zip",
+      "source_url": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip",
+      "source_bytes": 1025272,
+      "source_sha256": "5cb64c651a5e7336fe6e6b0ea588a4352eed9d6f0c7f4a600307627588ddbdaf"
+    },
+    {
+      "kit": "kit7",
+      "version": "2.5.4-factory",
+      "demo": "voice-vision",
+      "binary": "xiaozhi-peripheral-control.bin",
+      "bytes": 9651461,
+      "sha256": "d045eb151daed3aeee3c05283285a9af117de558baf18e3394db26260b32abed",
+      "source": "ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip",
+      "source_url": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip",
+      "source_bytes": 374795291,
+      "source_sha256": "ebfe119dfe914a38a8e7c7fd93f877ecae23eb9f73ca206cc2cc848e36159745"
+    },
+    {
+      "kit": "kit11",
+      "version": "2.5.3-aiot11.5",
+      "demo": "aiot11-project5",
+      "binary": "opendot-aiot11-project5.bin",
+      "bytes": 9651461,
+      "sha256": "3fa1f26677e1573c5772cdaf96d3d4ce155bb8062e647d698a5531d650b5de51",
+      "source": "ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip",
+      "source_url": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip",
+      "source_bytes": 393734809,
+      "source_sha256": "1be3a6e6152ba60f2214b92a5a1644a1336773cdeb0fe5eb721a2eb8890a59e1"
+    }
+  ],
+  "all_source": {
+    "file": "ESP32S3_Four_Kits_Final_Source_v1.6.0.zip",
+    "bytes": 781202784,
+    "sha256": "cf8d4dbb9f2c48fca3bd0ff62110d2ec709f7ddc5ab5115d36e3cfcc5cda9f2c",
+    "url": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_Four_Kits_Final_Source_v1.6.0.zip"
+  }
+}

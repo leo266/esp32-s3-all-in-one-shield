@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: opendot ESP32-S3 CAM Kits VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-17 00:00+0000\n"
-"PO-Revision-Date: 2026-12-17 00:00+0000\n"
+"POT-Creation-Date: 2026-12-20 00:00+0000\n"
+"PO-Revision-Date: 2026-12-20 00:00+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
 "Language-Team: pt_BR <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../kits/kit11/firmware.md:189
+#: ../../kits/kit11/firmware.md:195
 msgid ""
 "# Build any one of the five project variants\n"
 ".\\build.cmd -Variant project1\n"
@@ -88,14 +88,14 @@ msgstr ""
 #: ../../kits/kit11/firmware.md:22
 msgid ""
 "**Complete five-project source:** "
-"[ESP32S3_AIoT11_Five_Project_Source.zip](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.5.0/ESP32S3_AIoT11_Five_Project_Source.zip)."
+"[ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip](https://github.com/leo266/esp32-s3-all-"
+"in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip)."
 msgstr ""
 "**Fonte completa de cinco projetos:** "
-"[ESP32S3_AIoT11_Five_Project_Source.zip](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.5.0/ESP32S3_AIoT11_Five_Project_Source.zip)."
+"[ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip](https://github.com/leo266/esp32-s3-all-"
+"in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip)."
 
-#: ../../kits/kit11/firmware.md:212 ../../kits/kit4/firmware.md:189 ../../kits/kit7/firmware.md:191
+#: ../../kits/kit11/firmware.md:218 ../../kits/kit4/firmware.md:193 ../../kits/kit7/firmware.md:195
 msgid "**Continue:** [Return to Step 3 and test the restored program](functions.md)."
 msgstr "**Continuar:** [Retorne à Etapa 3 e teste o programa restaurado](functions.md)."
 
@@ -104,12 +104,12 @@ msgstr "**Continuar:** [Retorne à Etapa 3 e teste o programa restaurado](functi
 msgid "**Continue:** [Step 2 — Connect your hardware](connections.md)."
 msgstr "**Continuar:** [Etapa 2 – Conecte seu hardware](connections.md)."
 
-#: ../../kits/kit3/firmware.md:194
+#: ../../kits/kit3/firmware.md:198
 msgid "**Continue:** [Step 3 — Connect to the hotspot and test the camera](functions.md)."
 msgstr "**Continuar:** [Etapa 3 – Conecte-se ao ponto de acesso e teste a câmera](functions.md)."
 
-#: ../../kits/kit3/connections.md:27 ../../kits/kit4/connections.md:54
-#: ../../kits/kit7/connections.md:72
+#: ../../kits/kit3/connections.md:39 ../../kits/kit4/connections.md:57
+#: ../../kits/kit7/connections.md:87
 msgid "**Continue:** [Step 3 — Use and test your kit](functions.md)."
 msgstr "**Continuar:** [Etapa 3 — Use e teste seu kit](functions.md)."
 
@@ -301,22 +301,10 @@ msgstr ""
 msgid "**From power-on to your first conversation**"
 msgstr "**Desde a inicialização até sua primeira conversa**"
 
-#: ../../kits/kit11/connections.md:78
-msgid "**GPIO14**"
-msgstr "**GPIO14**"
-
-#: ../../kits/kit11/connections.md:78
-msgid "**GPIO3**"
-msgstr "**GPIO3**"
-
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "**GPIO38, LCD2**"
 msgstr "**GPIO38, LCD2**"
-
-#: ../../kits/kit11/connections.md:78
-msgid "**GPIO48**"
-msgstr "**GPIO48**"
 
 #: ../../kits/kit11/firmware.md:23
 msgid ""
@@ -435,8 +423,8 @@ msgid "**Project 4 — Ultrasonic**"
 msgstr "**Projeto 4 — Ultrassônico**"
 
 #: ../../kits/kit11/firmware.md:20
-msgid "**Project 5 factory version:** 2.5.3-aiot11.3."
-msgstr "**Versão de fábrica do projeto 5:** 2.5.3-aiot11.3."
+msgid "**Project 5 factory version:** 2.5.3-aiot11.5."
+msgstr "**Versão de fábrica do projeto 5:** 2.5.3-aiot11.5."
 
 #: ../../kits/kit11/functions.md:3
 #, python-brace-format
@@ -468,7 +456,7 @@ msgstr ""
 " após verificar a fiação e a alimentação, [vá para a etapa 4](firmware.md) para restaurá-lo e "
 "retorne aqui."
 
-#: ../../kits/kit4/connections.md:52 ../../kits/kit7/connections.md:70
+#: ../../kits/kit4/connections.md:55 ../../kits/kit7/connections.md:77
 msgid ""
 "**The factory firmware is already installed. Continue with Step 3 to use it; do not reinstall "
 "firmware for a normal first start.**"
@@ -488,7 +476,7 @@ msgstr ""
 "programa estiver ausente ou a placa tiver sido usada para outro aplicativo, [vá para a etapa "
 "4](firmware.md) para restaurá-lo e retorne aqui."
 
-#: ../../kits/kit11/connections.md:79
+#: ../../kits/kit11/connections.md:111
 #, python-brace-format
 msgid ""
 "**Try all factory functions first.** After completing all the connections in Step 2, go straight "
@@ -536,7 +524,7 @@ msgstr ""
 "3](functions.md). A instalação de um aplicativo diferente substitui o atual e pode substituir as "
 "configurações/Wi-Fi salvas."
 
-#: ../../kits/kit3/firmware.md:177 ../../kits/kit4/firmware.md:175 ../../kits/kit7/firmware.md:175
+#: ../../kits/kit3/firmware.md:181 ../../kits/kit4/firmware.md:179 ../../kits/kit7/firmware.md:179
 msgid ""
 ".\\build.cmd\n"
 ".\\flash.cmd COM9\n"
@@ -550,12 +538,12 @@ msgid "1 / 2 / 42"
 msgstr "1 / 2 / 42"
 
 #: ../../kits/kit4/firmware.md
-msgid "1.0.0"
-msgstr "1.0.0"
+msgid "1.1.0"
+msgstr "1.1.0"
 
 #: ../../kits/kit3/firmware.md
-msgid "1.3.0-apcam"
-msgstr "1.3.0-apcam"
+msgid "1.4.0-apcam"
+msgstr "1.4.0-apcam"
 
 #: ../../kits/kit11/hardware.md:124 ../../kits/kit3/hardware.md:124 ../../kits/kit4/hardware.md:124
 #: ../../kits/kit7/hardware.md:124
@@ -596,29 +584,23 @@ msgstr "Flash 16 MB / 8 MB Octal PSRAM; Configuração N16R8"
 msgid "19 / 20 (SPI clock / MOSI)"
 msgstr "19 / 20 (relógio SPI / MOSI)"
 
-#: ../../kits/kit11/connections.md:5 ../../kits/kit3/connections.md:5 ../../kits/kit4/connections.md:5
-#: ../../kits/kit7/connections.md:5
-msgid "2.1 Fit the mainboard onto the Shield"
-msgstr "2.1 Encaixe a placa-mãe no Shield"
-
+#: ../../kits/kit11/connections.md:5 ../../kits/kit3/connections.md:5 ../../kits/kit7/connections.md:5
 msgid "2.1 Install the camera and fit the ESP32 mainboard onto the Shield"
 msgstr "2.1 Instale a câmera e encaixe a placa ESP32 no Shield"
 
+#: ../../kits/kit4/connections.md:5
 msgid "2.1 Install the camera, mainboard and display"
 msgstr "2.1 Instale a câmera, a placa principal e a tela"
 
+#: ../../kits/kit4/connections.md:48
 msgid "2.2 Check the connections and connect USB"
 msgstr "2.2 Verifique as conexões e conecte o USB"
 
-#: ../../kits/kit4/connections.md:20
-msgid "2.2 Connect the display to LCD2"
-msgstr "2.2 Conecte o monitor ao LCD2"
-
-#: ../../kits/kit11/connections.md:24 ../../kits/kit7/connections.md:24
+#: ../../kits/kit11/connections.md:28 ../../kits/kit7/connections.md:28
 msgid "2.2 Connect the display, microphone, amplifier and speaker"
 msgstr "2.2 Conecte o monitor, microfone, amplificador e alto-falante"
 
-#: ../../kits/kit11/connections.md:64
+#: ../../kits/kit11/connections.md:72
 msgid "2.3 Connect the Project 5 factory peripherals"
 msgstr "2.3 Conecte os periféricos de fábrica do Projeto 5"
 
@@ -632,8 +614,8 @@ msgid "2.4 GHz local camera hotspot, channel 9"
 msgstr "Hotspot de câmera local 2.4 GHz, canal 9"
 
 #: ../../kits/kit7/firmware.md
-msgid "2.5.3"
-msgstr "2.5.3"
+msgid "2.5.4-factory"
+msgstr "2.5.4-factory"
 
 #: ../../kits/kit11/hardware.md:124 ../../kits/kit3/hardware.md:124 ../../kits/kit4/hardware.md:124
 #: ../../kits/kit7/hardware.md:124
@@ -724,13 +706,13 @@ msgstr "3.3 Abra a página da câmera"
 msgid "3.3 Test multilingual dialogue"
 msgstr "3.3 Teste o diálogo multilíngue"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "3.3 V"
 msgstr "3.3 V"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit11/hardware.md:59 ../../kits/kit3/hardware.md:59
-#: ../../kits/kit4/hardware.md:59 ../../kits/kit7/connections.md:12 ../../kits/kit7/hardware.md:59
+#: ../../kits/kit11/connections.md:14 ../../kits/kit11/hardware.md:59 ../../kits/kit3/hardware.md:59
+#: ../../kits/kit4/hardware.md:59 ../../kits/kit7/connections.md:14 ../../kits/kit7/hardware.md:59
 msgid "3.3 V / GND"
 msgstr "3.3 V / GND"
 
@@ -793,10 +775,6 @@ msgstr "3.8 Resolva problemas comuns"
 msgid "34 physically exposed signals, 17 per side, with Signal / 3.3 V / GND rows"
 msgstr "Sinais fisicamente expostos 34, 17 por lado, com linhas Signal / 3.3 V / GND"
 
-#: ../../kits/kit11/connections.md:78
-msgid "3V3"
-msgstr "3V3"
-
 #: ../../kits/kit11/hardware.md:168 ../../kits/kit3/hardware.md:168 ../../kits/kit4/hardware.md:168
 #: ../../kits/kit7/hardware.md:168
 msgid "4 / 5"
@@ -819,18 +797,18 @@ msgstr "4.1 Baixar firmware por projeto"
 msgid "4.1 Download the firmware for this kit"
 msgstr "4.1 Baixe o firmware deste kit"
 
-#: ../../kits/kit11/firmware.md:26 ../../kits/kit3/firmware.md:19 ../../kits/kit4/firmware.md:17
-#: ../../kits/kit7/firmware.md:17
+#: ../../kits/kit11/firmware.md:32 ../../kits/kit3/firmware.md:23 ../../kits/kit4/firmware.md:21
+#: ../../kits/kit7/firmware.md:21
 msgid "4.2 Method A — Install online with opendot"
 msgstr "4.2 Método A - Instale online com opendot"
 
-#: ../../kits/kit11/firmware.md:119 ../../kits/kit3/firmware.md:119 ../../kits/kit4/firmware.md:117
-#: ../../kits/kit7/firmware.md:117
+#: ../../kits/kit11/firmware.md:125 ../../kits/kit3/firmware.md:123 ../../kits/kit4/firmware.md:121
+#: ../../kits/kit7/firmware.md:121
 msgid "4.3 Method B — Install offline with ESP Flash Download Tool"
 msgstr "4.3 Método B – Instalar offline com ESP Flash Download Tool"
 
-#: ../../kits/kit11/firmware.md:183 ../../kits/kit3/firmware.md:171 ../../kits/kit4/firmware.md:169
-#: ../../kits/kit7/firmware.md:169
+#: ../../kits/kit11/firmware.md:189 ../../kits/kit3/firmware.md:175 ../../kits/kit4/firmware.md:173
+#: ../../kits/kit7/firmware.md:173
 msgid "4.4 Understand and build the complete source"
 msgstr "4.4 Entenda e construa a fonte completa"
 
@@ -1205,31 +1183,28 @@ msgstr ""
 msgid "A useful starting role for this kit is:"
 msgstr "Uma função inicial útil para este kit é:"
 
-msgid "A. Connect the GC0308 camera ribbon"
-msgstr "A. Conecte o cabo flat da câmera GC0308"
-
-#: ../../kits/kit11/firmware.md:28 ../../kits/kit3/firmware.md:21 ../../kits/kit4/firmware.md:19
-#: ../../kits/kit7/firmware.md:19
+#: ../../kits/kit11/firmware.md:34 ../../kits/kit3/firmware.md:25 ../../kits/kit4/firmware.md:23
+#: ../../kits/kit7/firmware.md:23
 msgid "A1. Prepare the USB connection"
 msgstr "A1. Prepare a conexão USB"
 
-#: ../../kits/kit11/firmware.md:42 ../../kits/kit3/firmware.md:33 ../../kits/kit4/firmware.md:31
-#: ../../kits/kit7/firmware.md:31
+#: ../../kits/kit11/firmware.md:48 ../../kits/kit3/firmware.md:37 ../../kits/kit4/firmware.md:35
+#: ../../kits/kit7/firmware.md:35
 msgid "A2. Select this device, firmware and version"
 msgstr "A2. Selecione este dispositivo, firmware e versão"
 
-#: ../../kits/kit11/firmware.md:53 ../../kits/kit3/firmware.md:53 ../../kits/kit4/firmware.md:51
-#: ../../kits/kit7/firmware.md:51
+#: ../../kits/kit11/firmware.md:59 ../../kits/kit3/firmware.md:57 ../../kits/kit4/firmware.md:55
+#: ../../kits/kit7/firmware.md:55
 msgid "A3. Check the file and connect your port"
 msgstr "A3. Verifique o arquivo e conecte sua porta"
 
-#: ../../kits/kit11/firmware.md:83 ../../kits/kit3/firmware.md:83 ../../kits/kit4/firmware.md:81
-#: ../../kits/kit7/firmware.md:81
+#: ../../kits/kit11/firmware.md:89 ../../kits/kit3/firmware.md:87 ../../kits/kit4/firmware.md:85
+#: ../../kits/kit7/firmware.md:85
 msgid "A4. Install the selected application"
 msgstr "A4. Instale o aplicativo selecionado"
 
-#: ../../kits/kit11/firmware.md:105 ../../kits/kit3/firmware.md:105 ../../kits/kit4/firmware.md:103
-#: ../../kits/kit7/firmware.md:103
+#: ../../kits/kit11/firmware.md:111 ../../kits/kit3/firmware.md:109 ../../kits/kit4/firmware.md:107
+#: ../../kits/kit7/firmware.md:107
 msgid "A5. Wait for verification, then restart"
 msgstr "A5. Aguarde a verificação e reinicie"
 
@@ -1247,25 +1222,25 @@ msgstr "AMP VDD/GND"
 msgid "Activation code fails"
 msgstr "O código de ativação falha"
 
-#: ../../kits/kit3/firmware.md:111 ../../kits/kit3/firmware.md:116
+#: ../../kits/kit3/firmware.md:115 ../../kits/kit3/firmware.md:120
 msgid "Actual 3-item application write on COM9: 100%, Flash write verified, and Flashing complete."
 msgstr ""
 "Gravação real do aplicativo do item 3 em COM9: 100%, gravação de Flash verificada e atualização "
 "concluída."
 
-#: ../../kits/kit4/firmware.md:109 ../../kits/kit4/firmware.md:114
+#: ../../kits/kit4/firmware.md:113 ../../kits/kit4/firmware.md:118
 msgid "Actual 4-item application write on COM9: 100%, Flash write verified, and Flashing complete."
 msgstr ""
 "Gravação real do aplicativo do item 4 em COM9: 100%, gravação de Flash verificada e atualização "
 "concluída."
 
-#: ../../kits/kit7/firmware.md:109 ../../kits/kit7/firmware.md:114
+#: ../../kits/kit7/firmware.md:113 ../../kits/kit7/firmware.md:118
 msgid "Actual 7-item application write on COM9: 100%, Flash write verified, and Flashing complete."
 msgstr ""
 "Gravação real do aplicativo do item 7 em COM9: 100%, gravação de Flash verificada e atualização "
 "concluída."
 
-#: ../../kits/kit3/firmware.md:159 ../../kits/kit3/firmware.md:164
+#: ../../kits/kit3/firmware.md:163 ../../kits/kit3/firmware.md:168
 msgid ""
 "Actual AP Camera offline write: FINISH indicates the tool completed the download. Release BOOT "
 "and press RESET to start the hotspot."
@@ -1273,13 +1248,13 @@ msgstr ""
 "Gravação offline real do AP Camera: FINISH indica que a ferramenta concluiu o download. Solte "
 "BOOT e pressione RESET para iniciar o hotspot."
 
-#: ../../kits/kit3/firmware.md:97 ../../kits/kit3/firmware.md:102
+#: ../../kits/kit3/firmware.md:101 ../../kits/kit3/firmware.md:106
 msgid "Actual AP Camera transfer on COM9. Keep USB connected and wait for the final verified result."
 msgstr ""
 "Transferência AP Camera real em COM9. Mantenha o USB conectado e aguarde o resultado final "
 "verificado."
 
-#: ../../kits/kit11/firmware.md:111
+#: ../../kits/kit11/firmware.md:117
 msgid ""
 "Actual COM9 verified write of the factory image version 2.5.3-aiot11.3, captured before that "
 "image was listed as Project 5."
@@ -1287,18 +1262,7 @@ msgstr ""
 "Gravação verificada COM9 real da versão da imagem de fábrica 2.5.3-aiot11.3, capturada antes "
 "dessa imagem ser listada como Projeto 5."
 
-#: ../../kits/kit11/firmware.md:116
-msgid ""
-"Actual COM9 write of the factory image version 2.5.3-aiot11.3: 100%, Flash write verified, and "
-"Flashing complete. This same image is now listed as **Project 5**. Projects 1–4 use the same "
-"write and verification sequence with their own firmware selection and wiring."
-msgstr ""
-"Gravação COM9 real da versão da imagem de fábrica 2.5.3-aiot11.3: 100%, gravação de Flash "
-"verificada e flash concluído. Esta mesma imagem agora está listada como **Projeto 5**. Os "
-"projetos 1–4 usam a mesma sequência de gravação e verificação com sua própria seleção e fiação de"
-" firmware."
-
-#: ../../kits/kit11/firmware.md:157
+#: ../../kits/kit11/firmware.md:163
 msgid ""
 "Actual ESP Flash Download Tool screenshot for the Project 5 factory merged image at 0x0, with "
 "DoNotChgBin, COM9 and 460800 baud."
@@ -1306,7 +1270,7 @@ msgstr ""
 "Captura de tela real da ferramenta de download do ESP Flash para a imagem mesclada de fábrica do "
 "Projeto 5 em 0x0, com baud DoNotChgBin, COM9 e 460800."
 
-#: ../../kits/kit11/firmware.md:171 ../../kits/kit11/firmware.md:176
+#: ../../kits/kit11/firmware.md:177 ../../kits/kit11/firmware.md:182
 msgid ""
 "Actual offline Project 5 factory write: FINISH indicates the tool completed the download. Select "
 "the matching Project 1–5 BIN before installing another project."
@@ -1314,8 +1278,8 @@ msgstr ""
 "Gravação de fábrica do projeto off-line real 5: FINISH indica que a ferramenta concluiu o "
 "download. Selecione o BIN do projeto 1–5 correspondente antes de instalar outro projeto."
 
-#: ../../kits/kit4/firmware.md:157 ../../kits/kit4/firmware.md:162 ../../kits/kit7/firmware.md:157
-#: ../../kits/kit7/firmware.md:162
+#: ../../kits/kit4/firmware.md:161 ../../kits/kit4/firmware.md:166 ../../kits/kit7/firmware.md:161
+#: ../../kits/kit7/firmware.md:166
 msgid ""
 "Actual offline RGB write: FINISH indicates the tool completed the download. This status example "
 "applies to the same tool workflow; the file selection above must match your kit."
@@ -1324,8 +1288,8 @@ msgstr ""
 "status se aplica ao mesmo fluxo de trabalho de ferramenta; a seleção de arquivo acima deve "
 "corresponder ao seu kit."
 
-#: ../../kits/kit11/firmware.md:97 ../../kits/kit11/firmware.md:102 ../../kits/kit4/firmware.md:95
-#: ../../kits/kit4/firmware.md:100 ../../kits/kit7/firmware.md:95 ../../kits/kit7/firmware.md:100
+#: ../../kits/kit11/firmware.md:103 ../../kits/kit11/firmware.md:108 ../../kits/kit4/firmware.md:99
+#: ../../kits/kit4/firmware.md:104 ../../kits/kit7/firmware.md:99 ../../kits/kit7/firmware.md:104
 msgid ""
 "Actual transfer progress on COM9. Keep USB connected and wait for the final verified result; "
 "transfer time varies by firmware size."
@@ -1337,6 +1301,17 @@ msgstr ""
 msgid "Add Device on the Agents page"
 msgstr "Add Device na página Agentes"
 
+#: ../../kits/kit11/firmware.md:27 ../../kits/kit3/firmware.md:20 ../../kits/kit7/firmware.md:18
+msgid ""
+"After Wi-Fi is ready, the onboard RGB slowly blinks **blue** if no usable camera is detected, or "
+"**purple** after the camera captures a valid frame. Both colors use **50% brightness**, **1 "
+"second on / 1 second off**."
+msgstr ""
+"Quando o Wi-Fi estiver pronto, o RGB integrado pisca lentamente em **azul** se nenhuma câmera "
+"funcional for detectada, ou em **roxo** após a câmera capturar um quadro válido. As duas cores "
+"usam **50% de brilho**, com **1 segundo aceso / 1 segundo apagado**."
+
+#: ../../kits/kit7/connections.md:79 ../../kits/kit7/connections.md:84
 msgid ""
 "After connecting USB, the display shows the XiaoZhi Wi-Fi hotspot name. Use the name shown on "
 "your own device."
@@ -1347,6 +1322,16 @@ msgstr ""
 #: ../../kits/kit3/functions.md:19
 msgid "After installing firmware, release BOOT and press **RESET** once."
 msgstr "Após instalar o firmware, libere BOOT e pressione **RESET** uma vez."
+
+#: ../../kits/kit4/firmware.md:18
+msgid ""
+"After the camera captures a valid frame and sends it to the LCD, the onboard RGB slowly blinks "
+"**blue** at **50% brightness**, **1 second on / 1 second off**. This application does not need "
+"Wi-Fi."
+msgstr ""
+"Após a câmera capturar um quadro válido e enviá-lo ao LCD, o RGB integrado pisca lentamente em "
+"**azul**, com **50% de brilho** e **1 segundo aceso / 1 segundo apagado**. Este aplicativo não "
+"precisa de Wi-Fi."
 
 #: ../../kits/kit11/functions.md:202 ../../kits/kit7/functions.md:198
 msgid "Agents console after signing in"
@@ -1360,14 +1345,6 @@ msgid ""
 msgstr ""
 "Alinhe as etiquetas 5V, 3V3 e GND da placa-mãe com os soquetes Shield. Verifique se há "
 "deslocamento de um pino em ambas as linhas antes de empurrar para baixo uniformemente."
-
-#: ../../kits/kit11/connections.md:90
-msgid ""
-"All three peripheral power terminals use Shield **3V3**, and grounds connect to **G**. GPIO48 is "
-"assigned to the strip in the factory firmware."
-msgstr ""
-"Todos os três terminais de alimentação periféricos usam Shield **3V3** e os aterramentos são "
-"conectados a **G**. GPIO48 é atribuído à faixa no firmware de fábrica."
 
 #: ../../kits/kit11/hardware.md:17 ../../kits/kit3/hardware.md:17 ../../kits/kit4/hardware.md:17
 #: ../../kits/kit7/hardware.md:17
@@ -1390,7 +1367,7 @@ msgstr ""
 "Permita que a inicialização termine. Aponte a lente para um livro, um brinquedo ou para a sua mão"
 " sob uma boa iluminação ambiente."
 
-#: ../../kits/kit11/firmware.md:109 ../../kits/kit4/firmware.md:107 ../../kits/kit7/firmware.md:107
+#: ../../kits/kit11/firmware.md:115 ../../kits/kit4/firmware.md:111 ../../kits/kit7/firmware.md:111
 msgid ""
 "Allow the automatic reset or press RESET with BOOT released if requested. Then return to [Step "
 "3](functions.md) and repeat the visible function tests."
@@ -1398,7 +1375,7 @@ msgstr ""
 "Permita o reset automático ou pressione RESET com BOOT liberado se solicitado. Em seguida, "
 "retorne para [Etapa 3](functions.md) e repita os testes de função visíveis."
 
-#: ../../kits/kit3/firmware.md:109
+#: ../../kits/kit3/firmware.md:113
 msgid ""
 "Allow the automatic reset or press RESET with BOOT released. The board creates **ESP32S3 CAM** "
 "with **no password**. Join it, stay connected without Internet and open **http://192.168.4.1**. "
@@ -1414,7 +1391,7 @@ msgstr ""
 msgid "Amplifier interface"
 msgstr "Interface do amplificador"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "Amplifier speaker + and −"
 msgstr "Alto-falante amplificador + e -"
 
@@ -1501,10 +1478,6 @@ msgstr ""
 msgid "Ask “Set all eight strip LEDs to green,” then try a single pixel and switch the strip off."
 msgstr "Peça “Defina todas as oito faixas de LEDs como verdes”, tente um único pixel e desligue a faixa."
 
-#: ../../kits/kit7/connections.md:60
-msgid "Assembled kit with the display, microphone, amplifier and speaker connected."
-msgstr "Kit montado com display, microfone, amplificador e alto-falante conectados."
-
 #: ../../kits/kit11/hardware.md:92 ../../kits/kit3/hardware.md:92 ../../kits/kit4/hardware.md:92
 #: ../../kits/kit7/hardware.md:92
 msgid "Assembly and power"
@@ -1514,39 +1487,36 @@ msgstr "Montagem e poder"
 msgid "Audio module specifications"
 msgstr "Especificações do módulo de áudio"
 
-msgid "B. Fit the mainboard onto the Shield"
-msgstr "B. Encaixe a placa principal no Shield"
-
-#: ../../kits/kit11/firmware.md:121 ../../kits/kit3/firmware.md:121 ../../kits/kit4/firmware.md:119
-#: ../../kits/kit7/firmware.md:119
+#: ../../kits/kit11/firmware.md:127 ../../kits/kit3/firmware.md:125 ../../kits/kit4/firmware.md:123
+#: ../../kits/kit7/firmware.md:123
 msgid "B1. Download and open the official Windows tool"
 msgstr "B1. Baixe e abra a ferramenta oficial do Windows"
 
-#: ../../kits/kit11/firmware.md:125 ../../kits/kit3/firmware.md:125 ../../kits/kit4/firmware.md:123
-#: ../../kits/kit7/firmware.md:123
+#: ../../kits/kit11/firmware.md:131 ../../kits/kit3/firmware.md:129 ../../kits/kit4/firmware.md:127
+#: ../../kits/kit7/firmware.md:127
 msgid "B2. Choose this chip and connection type"
 msgstr "B2. Escolha este chip e tipo de conexão"
 
-#: ../../kits/kit11/firmware.md:139
+#: ../../kits/kit11/firmware.md:145
 msgid "B3. Load the selected project image at 0x0"
 msgstr "B3. Carregue a imagem do projeto selecionado em 0x0"
 
-#: ../../kits/kit3/firmware.md:137 ../../kits/kit4/firmware.md:135 ../../kits/kit7/firmware.md:135
+#: ../../kits/kit3/firmware.md:141 ../../kits/kit4/firmware.md:139 ../../kits/kit7/firmware.md:139
 msgid "B3. Load this kit’s merged image at 0x0"
 msgstr "B3. Carregue a imagem mesclada deste kit em 0x0"
 
-#: ../../kits/kit11/firmware.md:165 ../../kits/kit3/firmware.md:153 ../../kits/kit4/firmware.md:151
-#: ../../kits/kit7/firmware.md:151
+#: ../../kits/kit11/firmware.md:171 ../../kits/kit3/firmware.md:157 ../../kits/kit4/firmware.md:155
+#: ../../kits/kit7/firmware.md:155
 msgid "B4. Start writing and wait for FINISH"
 msgstr "B4. Comece a escrever e espere FINISH"
 
-#: ../../kits/kit11/firmware.md:179 ../../kits/kit3/firmware.md:167 ../../kits/kit4/firmware.md:165
-#: ../../kits/kit7/firmware.md:165
+#: ../../kits/kit11/firmware.md:185 ../../kits/kit3/firmware.md:171 ../../kits/kit4/firmware.md:169
+#: ../../kits/kit7/firmware.md:169
 msgid "B5. Start the application and repeat the test"
 msgstr "B5. Inicie o aplicativo e repita o teste"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "BL / BLK"
 msgstr "BL / PRETO"
 
@@ -1559,19 +1529,11 @@ msgstr "BOOT GPIO0, RESET"
 msgid "Backlight is off"
 msgstr "A luz de fundo está desligada"
 
-#: ../../kits/kit11/connections.md:60
-msgid ""
-"Base assembly with the display, microphone, amplifier and speaker connected. Add the Project 5 "
-"peripherals in Section 2.3."
-msgstr ""
-"Conjunto de base com display, microfone, amplificador e alto-falante conectados. Adicione os "
-"periféricos do Projeto 5 na Seção 2.3."
-
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit7/firmware.md:161
 msgid "Board .cc file"
 msgstr "Arquivo .cc da placa"
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "Bundled camera and JPEG components with original notices"
 msgstr "Câmera incluída e componentes JPEG com avisos originais"
 
@@ -1585,8 +1547,8 @@ msgstr "Botões e primeira recuperação"
 msgid "CH343 USB-UART for flashing/logging, and a separate native USB port"
 msgstr "CH343 USB-UART para gravar o firmware e ler os logs; uma porta USB nativa separada"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "CS"
 msgstr "CS"
 
@@ -1594,11 +1556,6 @@ msgstr "CS"
 #: ../../kits/kit4/hardware.md:203 ../../kits/kit7/hardware.md:198 ../../kits/kit7/hardware.md:203
 msgid "Camera and LCD application reference. The supplied firmware uses LCD2 / BL38."
 msgstr "Referência da câmera e do aplicativo LCD. O firmware fornecido usa LCD2/BL38."
-
-msgid "Camera installation animation: lift the black latch, insert the GC0308 ribbon and close the latch."
-msgstr ""
-"Animação de instalação da câmera: levante a trava preta, insira o cabo flat GC0308 e feche a "
-"trava."
 
 #: ../../kits/kit11/hardware.md:124 ../../kits/kit3/hardware.md:124 ../../kits/kit4/hardware.md:124
 #: ../../kits/kit7/hardware.md:124
@@ -1610,6 +1567,7 @@ msgstr "Interface da câmera"
 msgid "Camera pin map"
 msgstr "Mapa de pinos da câmera"
 
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid ""
 "Camera ribbon with a black T-shaped end inserted straight, latch closed, then the ESP32 mainboard"
 " fitted onto the Shield."
@@ -1621,21 +1579,17 @@ msgstr ""
 msgid "Camera unavailable"
 msgstr "Câmera indisponível"
 
-#: ../../kits/kit4/firmware.md:157
+#: ../../kits/kit4/firmware.md:161
 msgid "Capture, display, return buffer and error counters"
 msgstr "Captura, exibição, buffer de retorno e contadores de erros"
 
+#: ../../kits/kit11/connections.md:100
 msgid ""
 "Check all nine peripheral connections, then connect the **CH343 USB-C** data cable. The display "
 "should show the Wi-Fi setup screen, as illustrated below."
 msgstr ""
 "Verifique todas as nove conexões dos periféricos e, em seguida, conecte o cabo de dados à porta "
 "**CH343 USB-C**. A tela deverá mostrar a configuração de Wi-Fi, conforme ilustrado abaixo."
-
-#: ../../kits/kit11/connections.md:9 ../../kits/kit3/connections.md:9 ../../kits/kit4/connections.md:9
-#: ../../kits/kit7/connections.md:9
-msgid "Check both rows from the side for any one-pin offset."
-msgstr "Verifique ambas as linhas lateralmente para ver se há algum deslocamento de um pino."
 
 #: ../../kits/kit3/functions.md:115
 msgid "Check browser Downloads and retry while connected. Save photo creates a JPEG, not a video."
@@ -1651,7 +1605,7 @@ msgstr ""
 "Verifique se há câmera **ao vivo · conectada** e uma contagem crescente de quadros. Você deverá "
 "ver o objeto na frente do GC0308."
 
-#: ../../kits/kit4/connections.md:37 ../../kits/kit4/connections.md:42
+#: ../../kits/kit4/connections.md:40 ../../kits/kit4/connections.md:45
 msgid ""
 "Check the LCD connection before applying power. The preview scene illustrates the camera display "
 "function."
@@ -1677,12 +1631,12 @@ msgstr ""
 "Ponto de verificação: o console Agentes é aberto. Os detalhes do agente da conta de referência "
 "ficam ocultos."
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid "Checks DHT frames, ultrasonic range and RGB brightness limits"
 msgstr "Verifica quadros DHT, faixa ultrassônica e limites de brilho RGB"
 
-#: ../../kits/kit11/firmware.md:127 ../../kits/kit3/firmware.md:127 ../../kits/kit4/firmware.md:125
-#: ../../kits/kit7/firmware.md:125
+#: ../../kits/kit11/firmware.md:133 ../../kits/kit3/firmware.md:131 ../../kits/kit4/firmware.md:129
+#: ../../kits/kit7/firmware.md:129
 msgid ""
 "Choose **ChipType: ESP32-S3**, **WorkMode: Develop**, and **LoadMode: UART**, then open the "
 "download window. Keep the board on the CH343 connection."
@@ -1698,8 +1652,8 @@ msgstr "Escolha Add Device em seu console."
 msgid "Choose the dialogue language and voice, then write the agent role."
 msgstr "Escolha o idioma e a voz do diálogo e, em seguida, escreva a função do agente."
 
-#: ../../kits/kit3/firmware.md:37 ../../kits/kit3/firmware.md:42 ../../kits/kit4/firmware.md:35
-#: ../../kits/kit4/firmware.md:40 ../../kits/kit7/firmware.md:35 ../../kits/kit7/firmware.md:40
+#: ../../kits/kit3/firmware.md:41 ../../kits/kit3/firmware.md:46 ../../kits/kit4/firmware.md:39
+#: ../../kits/kit4/firmware.md:44 ../../kits/kit7/firmware.md:39 ../../kits/kit7/firmware.md:44
 msgid "Choose this kit by its package picture."
 msgstr "Escolha este kit pela foto da embalagem."
 
@@ -1707,8 +1661,8 @@ msgstr "Escolha este kit pela foto da embalagem."
 msgid "Choose your country code, then enter your own phone number."
 msgstr "Escolha o código do seu país e insira seu próprio número de telefone."
 
-#: ../../kits/kit11/firmware.md:87 ../../kits/kit3/firmware.md:87 ../../kits/kit4/firmware.md:85
-#: ../../kits/kit7/firmware.md:85
+#: ../../kits/kit11/firmware.md:93 ../../kits/kit3/firmware.md:91 ../../kits/kit4/firmware.md:89
+#: ../../kits/kit7/firmware.md:89
 msgid ""
 "Click **Flash**, read the selected release and connector requirements, select the acknowledgment "
 "checkbox, then click **Install**. Keep USB connected and the computer awake. If automatic "
@@ -1719,8 +1673,8 @@ msgstr ""
 "Se a entrada de download automático falhar, segure BOOT, pressione/solte RESET, solte BOOT e "
 "tente novamente."
 
-#: ../../kits/kit11/firmware.md:167 ../../kits/kit3/firmware.md:155 ../../kits/kit4/firmware.md:153
-#: ../../kits/kit7/firmware.md:153
+#: ../../kits/kit11/firmware.md:173 ../../kits/kit3/firmware.md:159 ../../kits/kit4/firmware.md:157
+#: ../../kits/kit7/firmware.md:157
 msgid ""
 "Click **START**. If download entry fails, hold BOOT, press/release RESET, release BOOT and retry."
 " Keep the cable connected through writing and verification. Wait for the successful **FINISH** "
@@ -1732,6 +1686,8 @@ msgstr ""
 "**FINISH** bem-sucedido. Se a ferramenta reportar um erro, verifique o cabo, a porta e o "
 "arquivo/endereço selecionado; um erro não é uma conclusão bem-sucedida."
 
+#: ../../kits/kit11/connections.md:11 ../../kits/kit3/connections.md:11
+#: ../../kits/kit4/connections.md:11 ../../kits/kit7/connections.md:11
 msgid "Close the latch without shifting the ribbon."
 msgstr "Feche a trava sem deslocar o cabo."
 
@@ -1788,7 +1744,7 @@ msgstr ""
 msgid "Compatible controller"
 msgstr "Controlador compatível"
 
-#: ../../kits/kit11/connections.md:73
+#: ../../kits/kit11/connections.md:93
 msgid ""
 "Complete Project 5 factory wiring, including module pinouts and individual signal, 3V3 and ground"
 " connections."
@@ -1796,7 +1752,7 @@ msgstr ""
 "Fiação completa de fábrica do Projeto 5, incluindo pinagem do módulo e sinal individual, 3V3 e "
 "conexões de aterramento."
 
-#: ../../kits/kit11/connections.md:68
+#: ../../kits/kit11/connections.md:88
 msgid ""
 "Complete Project 5 factory wiring: DHT11 DATA to GPIO3, SG90 servo signal to GPIO14 and RGB strip"
 " DIN to GPIO48. All three modules use Shield 3V3 and GND. The camera, display, microphone, "
@@ -1812,13 +1768,13 @@ msgstr "Conclua [Etapa 2](connections.md) e deixe a fita da câmera encaixada."
 
 #: ../../kits/kit3/firmware.md ../../kits/kit4/firmware.md ../../kits/kit7/firmware.md
 msgid "Complete source"
-msgstr "Fonte completa"
+msgstr "Código-fonte completo"
 
 #: ../../kits/kit11/functions.md:199 ../../kits/kit7/functions.md:195
 msgid "Complete the required profile fields if shown, then confirm."
 msgstr "Preencha os campos de perfil obrigatórios, se exibidos, e confirme."
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "Configure GC0308, capture 320 × 240 YUV422 and encode JPEG frames with Espressif esp_new_jpeg"
 msgstr "Configure GC0308, capture 320 × 240 YUV422 e codifique quadros JPEG com Espressif esp_new_jpeg"
 
@@ -1834,7 +1790,7 @@ msgstr ""
 "permanece em LCD2/BL38; microfone, amplificador e alto-falante continuam conectados conforme a "
 "Etapa 2."
 
-#: ../../kits/kit3/firmware.md:23
+#: ../../kits/kit3/firmware.md:27
 msgid ""
 "Confirm the Step 2 board alignment and camera ribbon, and use CH343 USB-C with a data cable. No "
 "display or audio modules are needed. Close other serial monitors. Open desktop Chrome or Edge "
@@ -1868,15 +1824,15 @@ msgstr ""
 "Confirme se o visualizador está em ESP32S3 CAM e digite **http://192.168.4.1** na barra de "
 "endereço. Um desktop sem Wi-Fi não pode conectar-se por meio do cabo de programação USB."
 
-#: ../../kits/kit3/connections.md:22 ../../kits/kit4/connections.md:47
-#: ../../kits/kit7/connections.md:65
+#: ../../kits/kit3/connections.md:34 ../../kits/kit4/connections.md:50
+#: ../../kits/kit7/connections.md:72
 msgid "Confirm there are no shifted headers, loose power leads or exposed connections touching metal."
 msgstr ""
 "Confirme que não há conectores deslocados, cabos de alimentação soltos ou conexões expostas "
 "tocando metal."
 
-#: ../../kits/kit3/firmware.md:45 ../../kits/kit3/firmware.md:50 ../../kits/kit4/firmware.md:43
-#: ../../kits/kit4/firmware.md:48 ../../kits/kit7/firmware.md:43 ../../kits/kit7/firmware.md:48
+#: ../../kits/kit3/firmware.md:49 ../../kits/kit3/firmware.md:54 ../../kits/kit4/firmware.md:47
+#: ../../kits/kit4/firmware.md:52 ../../kits/kit7/firmware.md:47 ../../kits/kit7/firmware.md:52
 msgid "Confirm this kit, its application and the matched version before writing."
 msgstr "Confirme este kit, sua aplicação e a versão correspondente antes de escrever."
 
@@ -1884,6 +1840,7 @@ msgstr "Confirme este kit, sua aplicação e a versão correspondente antes de e
 msgid "Connect **CH343 USB-C** to a computer or suitable USB supply. Begin with USB power alone."
 msgstr "Conecte **CH343 USB-C** a um computador ou fonte USB adequada. Comece apenas com alimentação USB."
 
+#: ../../kits/kit11/connections.md:98
 msgid "Connect USB and check the Wi-Fi hotspot"
 msgstr "Conecte o USB e verifique o ponto de acesso Wi-Fi"
 
@@ -1891,9 +1848,9 @@ msgstr "Conecte o USB e verifique o ponto de acesso Wi-Fi"
 msgid "Connect directly; **no password is required**."
 msgstr "Conecte-se diretamente; **nenhuma senha é necessária**."
 
-#: ../../kits/kit11/firmware.md:57 ../../kits/kit11/firmware.md:62 ../../kits/kit3/firmware.md:57
-#: ../../kits/kit3/firmware.md:62 ../../kits/kit4/firmware.md:55 ../../kits/kit4/firmware.md:60
-#: ../../kits/kit7/firmware.md:55 ../../kits/kit7/firmware.md:60
+#: ../../kits/kit11/firmware.md:63 ../../kits/kit11/firmware.md:68 ../../kits/kit3/firmware.md:61
+#: ../../kits/kit3/firmware.md:66 ../../kits/kit4/firmware.md:59 ../../kits/kit4/firmware.md:64
+#: ../../kits/kit7/firmware.md:59 ../../kits/kit7/firmware.md:64
 msgid ""
 "Connect the CH343 port before Flash becomes available. Erase Flash is optional and clears "
 "settings."
@@ -1901,13 +1858,7 @@ msgstr ""
 "Conecte a porta CH343 antes que o Flash fique disponível. Apagar Flash é opcional e limpa as "
 "configurações."
 
-msgid ""
-"Connect the DHT11 to GPIO3, servo signal to GPIO14 and RGB DIN to GPIO48. Each module uses 3V3 "
-"and GND."
-msgstr ""
-"Conecte o DHT11 ao GPIO3, o sinal do servo ao GPIO14 e o RGB DIN ao GPIO48. Cada módulo usa 3V3 e"
-" GND."
-
+#: ../../kits/kit11/connections.md:78 ../../kits/kit11/connections.md:83
 msgid ""
 "Connect the DHT11 to GPIO3, servo signal to GPIO14 and RGB DIN to GPIO48. Use 3V3 and GND, then "
 "connect the CH343 USB-C cable."
@@ -1915,11 +1866,13 @@ msgstr ""
 "Conecte o DHT11 ao GPIO3, o sinal do servo ao GPIO14 e o RGB DIN ao GPIO48. Use 3V3 e GND; "
 "depois, conecte o cabo à porta CH343 USB-C."
 
+#: ../../kits/kit7/connections.md:61 ../../kits/kit7/connections.md:66
 msgid "Connect the LCD, microphone, amplifier and white speaker plug, then insert the CH343 USB-C cable."
 msgstr ""
 "Conecte o LCD, o microfone, o amplificador e o conector branco do alto-falante; depois, conecte o"
 " cabo à porta CH343 USB-C."
 
+#: ../../kits/kit11/connections.md:61 ../../kits/kit11/connections.md:66
 msgid ""
 "Connect the LCD, microphone, amplifier and white speaker plug. Keep USB disconnected until "
 "Section 2.3 is complete."
@@ -1931,12 +1884,12 @@ msgstr ""
 msgid "Connect the assembled kit through CH343 USB-C using the data cable."
 msgstr "Conecte o kit montado através de CH343 USB-C usando o cabo de dados."
 
-#: ../../kits/kit3/connections.md:23 ../../kits/kit4/connections.md:48
-#: ../../kits/kit7/connections.md:66
+#: ../../kits/kit3/connections.md:35 ../../kits/kit4/connections.md:51
+#: ../../kits/kit7/connections.md:73
 msgid "Connect the mainboard's **CH343 USB-C** socket to the computer using a data cable."
 msgstr "Conecte o soquete **CH343 USB-C** da placa-mãe ao computador usando um cabo de dados."
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "Connection"
 msgstr "Conexão"
 
@@ -1954,7 +1907,7 @@ msgstr "Sinal do conector"
 msgid "Console entry on the XiaoZhi homepage"
 msgstr "Entrada do console na página inicial do XiaoZhi"
 
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit7/firmware.md:161
 msgid "Conversation state and network interaction"
 msgstr "Estado de conversação e interação de rede"
 
@@ -1980,11 +1933,11 @@ msgstr "Seletor de país e campo de número de telefone"
 msgid "Cover the lens briefly, then uncover it and allow exposure to recover."
 msgstr "Cubra a lente brevemente, depois descubra-a e deixe a exposição se recuperar."
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "Create the open ESP32S3 CAM hotspot, DHCP at 192.168.4.1 and continuous MJPEG stream on port 81"
 msgstr "Crie o hotspot ESP32S3 CAM aberto, DHCP em 192.168.4.1 e fluxo MJPEG contínuo na porta 81"
 
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit7/firmware.md:161
 msgid "Creates camera, LCD, audio and BOOT behavior"
 msgstr "Cria comportamento de câmera, LCD, áudio e BOOT"
 
@@ -1998,20 +1951,16 @@ msgstr "D0 / D1 / D2 / D3"
 msgid "D4 / D5 / D6 / D7"
 msgstr "D4 / D5 / D6 / D7"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "DC"
 msgstr "CC"
-
-#: ../../kits/kit11/connections.md:78
-msgid "DHT11 DATA / OUT"
-msgstr "DHT11 DADOS/SAÍDA"
 
 #: ../../kits/kit11/hardware.md:209
 msgid "DHT11 carrier"
 msgstr "Portadora DHT11"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "Dedicated Shield 3.3 V / GND"
 msgstr "Dedicado Shield 3.3 V / GND"
 
@@ -2024,7 +1973,7 @@ msgstr "Desenvolvimento"
 msgid "Device asks for a password"
 msgstr "Dispositivo pede uma senha"
 
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit7/firmware.md:161
 msgid "Device tool dispatch, including camera capture"
 msgstr "Envio de ferramenta de dispositivo, incluindo captura de câmera"
 
@@ -2063,7 +2012,7 @@ msgstr ""
 msgid "Display interfaces"
 msgstr "Interfaces de exibição"
 
-#: ../../kits/kit4/connections.md:12
+#: ../../kits/kit4/connections.md:15
 msgid "Display signal"
 msgstr "Sinal de exibição"
 
@@ -2075,20 +2024,20 @@ msgstr "Especificações de exibição"
 msgid "Distance to a flat target"
 msgstr "Distância até um alvo plano"
 
-#: ../../kits/kit3/firmware.md:173
+#: ../../kits/kit3/firmware.md:177
 msgid ""
-"Download [ESP32S3_AP_Camera_v1.3.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip). It contains the application, "
+"Download [ESP32S3_AP_Camera_v1.4.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip). It contains the application, "
 "English web UI, camera/JPEG dependencies and licenses. ESP-IDF **6.1.x** and its compiler are "
 "installed separately."
 msgstr ""
-"Baixe [ESP32S3_AP_Camera_v1.3.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip). O arquivo contém o aplicativo, a "
+"Baixe [ESP32S3_AP_Camera_v1.4.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip). O arquivo contém o aplicativo, a "
 "interface web em inglês, as dependências da câmera/JPEG e as licenças. O ESP-IDF **6.1.x** e o "
 "compilador são instalados separadamente."
 
-#: ../../kits/kit11/firmware.md:123 ../../kits/kit3/firmware.md:123 ../../kits/kit4/firmware.md:121
-#: ../../kits/kit7/firmware.md:121
+#: ../../kits/kit11/firmware.md:129 ../../kits/kit3/firmware.md:127 ../../kits/kit4/firmware.md:125
+#: ../../kits/kit7/firmware.md:125
 msgid ""
 "Download [Espressif Flash Download Tool](https://dl.espressif.com/public/flash_download_tool.zip)"
 " from the official vendor. Extract the complete ZIP to a short folder and run its executable. The"
@@ -2101,7 +2050,7 @@ msgstr ""
 "tutorial é **3.9.11**. Após obter a ferramenta e o BIN deste kit, a escrita poderá ser feita sem "
 "o site."
 
-#: ../../kits/kit11/firmware.md:141
+#: ../../kits/kit11/firmware.md:147
 msgid ""
 "Download the chosen project BIN from the Step 4.1 table. Place it in the extracted tool folder "
 "beside the executable, or browse to its download location."
@@ -2124,7 +2073,7 @@ msgstr "Manual do usuário ESP32-S3 CAM N16R8 e GC0308"
 msgid "ESP32-S3 CAM N16R8 development board with GC0308."
 msgstr "Placa de desenvolvimento ESP32-S3 CAM N16R8 com GC0308."
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "ESP32-S3 N16R8 settings and factory application layout"
 msgstr "Configurações ESP32-S3 N16R8 e layout do aplicativo de fábrica"
 
@@ -2136,10 +2085,6 @@ msgstr "ESP32-S3 N16R8, GC0308"
 #: ../../kits/kit7/hardware.md:124
 msgid "ESP32-S3, dual-core Xtensa LX7, up to 240 MHz"
 msgstr "ESP32-S3, Xtensa LX7 dual-core, até 240 MHz"
-
-#: ../../kits/kit11/connections.md:78
-msgid "Eight-pixel RGB strip DIN"
-msgstr "fita RGB DIN de oito pixels"
 
 #: ../../kits/kit11/hardware.md:209
 msgid "Eight-pixel WS2812 strip"
@@ -2237,7 +2182,7 @@ msgstr "Relógio externo configurado por projetos"
 msgid "External wiring for this project"
 msgstr "Fiação externa para este projeto"
 
-#: ../../kits/kit4/firmware.md:173
+#: ../../kits/kit4/firmware.md:177
 msgid ""
 "Extract into a short path, for example C:\\esp\\ESP32S3_Camera_Live_Preview. In an activated ESP-"
 "IDF terminal:"
@@ -2245,7 +2190,7 @@ msgstr ""
 "Extraia para um caminho curto, por exemplo C:\\esp\\ESP32S3_Camera_Live_Preview. Em um terminal "
 "ESP-IDF ativado:"
 
-#: ../../kits/kit7/firmware.md:173
+#: ../../kits/kit7/firmware.md:177
 msgid ""
 "Extract into a short path, for example C:\\esp\\ESP32S3_Xiaozhi_MCP_Control. In an activated ESP-"
 "IDF terminal:"
@@ -2253,7 +2198,7 @@ msgstr ""
 "Extraia para um caminho curto, por exemplo C:\\esp\\ESP32S3_Xiaozhi_MCP_Control. Em um terminal "
 "ESP-IDF ativado:"
 
-#: ../../kits/kit11/firmware.md:187
+#: ../../kits/kit11/firmware.md:193
 msgid ""
 "Extract the ZIP to a short path such as `C:\\esp\\ESP32S3_AIoT11`. In an activated ESP-IDF "
 "terminal, choose the variant matching the project wiring:"
@@ -2261,7 +2206,7 @@ msgstr ""
 "Extraia o ZIP para um caminho curto, como `C:\\esp\\ESP32S3_AIoT11`. Em um terminal ESP-IDF "
 "ativado, escolha a variante correspondente à fiação do projeto:"
 
-#: ../../kits/kit3/firmware.md:175
+#: ../../kits/kit3/firmware.md:179
 msgid ""
 "Extract the entire archive to a short path, for example **C:\\esp\\opendot_ap_camera**. In an "
 "activated ESP-IDF terminal:"
@@ -2269,8 +2214,7 @@ msgstr ""
 "Extraia todo o arquivo para um caminho curto, por exemplo **C:\\esp\\opendot_ap_camera**. Em um "
 "terminal ESP-IDF ativado:"
 
-#: ../../kits/kit3/connections.md:20 ../../kits/kit4/connections.md:45
-#: ../../kits/kit7/connections.md:63
+#: ../../kits/kit3/connections.md:32 ../../kits/kit7/connections.md:71
 msgid "Final connection check and USB power"
 msgstr "Verificação final da conexão e alimentação USB"
 
@@ -2282,11 +2226,13 @@ msgstr "Firmware"
 msgid "Firmware features"
 msgstr "Recursos de firmware"
 
+#: ../../kits/kit4/connections.md:13
 msgid "Fit the display to **LCD2 / GPIO38**. Match all eight signal names before pressing it into place."
 msgstr ""
 "Encaixe a tela no conector **LCD2 / GPIO38**. Confira os nomes dos oito sinais antes de "
 "pressioná-la no lugar."
 
+#: ../../kits/kit7/connections.md:32
 msgid ""
 "Fit the microphone and amplifier to their named headers. Insert the speaker's white plug into the"
 " amplifier socket. Connect USB after all modules are fitted."
@@ -2294,6 +2240,7 @@ msgstr ""
 "Encaixe o microfone e o amplificador nos conectores identificados. Insira o conector branco do "
 "alto-falante no soquete do amplificador. Conecte o USB após instalar todos os módulos."
 
+#: ../../kits/kit11/connections.md:32
 msgid ""
 "Fit the microphone and amplifier to their named headers. Insert the speaker's white plug into the"
 " amplifier socket. Keep USB disconnected until the Project 5 wiring in Section 2.3 is complete."
@@ -2302,7 +2249,7 @@ msgstr ""
 "alto-falante no soquete do amplificador. Mantenha o USB desconectado até concluir as conexões do "
 "Project 5 na seção 2.3."
 
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit7/firmware.md:161
 msgid "Fixed microphone, amplifier, display and GC0308 pins"
 msgstr "Microfone fixo, amplificador, display e pinos GC0308"
 
@@ -2363,7 +2310,7 @@ msgstr ""
 "precisar de uma imagem em movimento. Esta câmera local não grava vídeo nem funciona como uma "
 "webcam USB."
 
-#: ../../kits/kit3/firmware.md:139 ../../kits/kit4/firmware.md:137 ../../kits/kit7/firmware.md:137
+#: ../../kits/kit3/firmware.md:143 ../../kits/kit4/firmware.md:141 ../../kits/kit7/firmware.md:141
 msgid ""
 "For the illustrated setup, place the downloaded BIN in the extracted tool folder beside the "
 "executable. You can also browse to the BIN in another folder."
@@ -2371,8 +2318,8 @@ msgstr ""
 "Para a configuração ilustrada, coloque o BIN baixado na pasta da ferramenta extraída ao lado do "
 "executável. Você também pode navegar até o BIN em outra pasta."
 
-#: ../../kits/kit3/connections.md:24 ../../kits/kit4/connections.md:49
-#: ../../kits/kit7/connections.md:67
+#: ../../kits/kit3/connections.md:36 ../../kits/kit4/connections.md:52
+#: ../../kits/kit7/connections.md:74
 msgid ""
 "For the initial board setup, use USB alone. The Shield DC input is 7–12 V; verify the actual "
 "adapter polarity before any later DC use. Do not assume USB/DC power isolation."
@@ -2380,10 +2327,6 @@ msgstr ""
 "Para a configuração inicial da placa, use apenas USB. A entrada CC Shield é 7–12 V; verifique a "
 "polaridade real do adaptador antes de qualquer uso posterior de CC. Não assuma o isolamento de "
 "energia USB/DC."
-
-#: ../../kits/kit11/connections.md:78
-msgid "G"
-msgstr "G"
 
 #: ../../kits/kit11/hardware.md:151 ../../kits/kit3/hardware.md:151 ../../kits/kit4/hardware.md:151
 #: ../../kits/kit7/hardware.md:151
@@ -2400,7 +2343,7 @@ msgstr "GC0308 CMOS colorido, classe VGA"
 msgid "GC0308 is used in RGB565 mode here; JPEG is produced in software when needed"
 msgstr "GC0308 é usado no modo RGB565 aqui; JPEG é produzido em software quando necessário"
 
-#: ../../kits/kit4/firmware.md:157
+#: ../../kits/kit4/firmware.md:161
 msgid "GC0308 pins, RGB565 capture and PSRAM buffers"
 msgstr "Pinos GC0308, captura RGB565 e buffers PSRAM"
 
@@ -2408,12 +2351,12 @@ msgstr "Pinos GC0308, captura RGB565 e buffers PSRAM"
 msgid "GC0308 still-image conversation and servo MCP"
 msgstr "GC0308 conversação de imagem estática e servo MCP"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "GND"
 msgstr "GND"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "GND, left channel"
 msgstr "GND, canal esquerdo"
 
@@ -2432,7 +2375,7 @@ msgstr "GPIO/fornecimento"
 msgid "GPIO headers"
 msgstr "Cabeçalhos GPIO"
 
-#: ../../kits/kit11/firmware.md:210
+#: ../../kits/kit11/firmware.md:216
 msgid ""
 "GPIO0 remains the BOOT button and UART0 stays available through CH343. The full source ZIP "
 "includes the XiaoZhi application, models, UI assets, managed components and their licenses. ESP-"
@@ -2442,7 +2385,7 @@ msgstr ""
 " completo inclui o aplicativo XiaoZhi, modelos, ativos de UI, componentes gerenciados e suas "
 "licenças. ESP-IDF e o compilador são instalados separadamente."
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "GPIO1 / GPIO2 / GPIO42"
 msgstr "GPIO1 / GPIO2 / GPIO42"
 
@@ -2451,45 +2394,34 @@ msgstr "GPIO1 / GPIO2 / GPIO42"
 msgid "GPIO19 D−, GPIO20 D+; occupied by LCD in these projects"
 msgstr "GPIO19 D−, GPIO20 D+; ocupado por LCD nesses projetos"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "GPIO19, SPI clock"
 msgstr "GPIO19, relógio SPI"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "GPIO20, SPI data"
 msgstr "GPIO20, dados SPI"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "GPIO21"
 msgstr "GPIO21"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "GPIO41 / GPIO40 / GPIO39"
 msgstr "GPIO41 / GPIO40 / GPIO39"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "GPIO45"
 msgstr "GPIO45"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "GPIO47"
 msgstr "GPIO47"
-
-msgid ""
-"Gently lift **only the black locking bar**. The white socket stays fixed to the PCB; do not pull "
-"or lift the whole connector."
-msgstr ""
-"Levante cuidadosamente **somente a trava preta**. O conector branco deve permanecer fixo à placa;"
-" não puxe nem levante o conector inteiro."
-
-#: ../../kits/kit11/connections.md:78
-msgid "Ground"
-msgstr "Chão"
 
 #: ../../kits/kit3/firmware.md ../../kits/kit4/firmware.md ../../kits/kit7/firmware.md
 msgid "Hash manifest"
@@ -2509,7 +2441,7 @@ msgstr ""
 " o cartão TF para o display e as aulas de áudio: seu GPIO38/39/40 se sobrepõe à luz de fundo e ao"
 " áudio."
 
-#: ../../kits/kit11/firmware.md:89
+#: ../../kits/kit11/firmware.md:95
 msgid ""
 "Historical real install confirmation for the factory image, captured before it was labeled "
 "Project 5 in the firmware selector."
@@ -2517,21 +2449,7 @@ msgstr ""
 "Confirmação histórica de instalação real para a imagem de fábrica, capturada antes de ser "
 "rotulada como Projeto 5 no seletor de firmware."
 
-msgid ""
-"Hold the PCB edges and press both sides down evenly. Stop if a pin misses its hole or the board "
-"resists. Do not press on the camera lens, ribbon or ribbon connector."
-msgstr ""
-"Segure pelas bordas da placa e pressione os dois lados por igual. Pare se algum pino não entrar "
-"no encaixe ou se houver resistência. Não pressione a lente, o cabo flat nem o conector da câmera."
-
-msgid ""
-"Hold the ribbon by its reinforced end. Match its metal contacts to the socket contacts, then "
-"slide it in straight and evenly. Do not twist the ribbon or force it into a closed socket."
-msgstr ""
-"Segure o cabo flat pela ponta reforçada. Alinhe os contatos metálicos com os contatos do conector"
-" e insira a ponta reta e uniformemente. Não torça o cabo nem force a entrada com a trava fechada."
-
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "INMP441"
 msgstr "INMP441"
 
@@ -2617,8 +2535,8 @@ msgstr ""
 "Se necessário, selecione **ESP32S3 CAM** nas configurações de Wi-Fi novamente e recarregue "
 "**http://192.168.4.1**."
 
-#: ../../kits/kit11/firmware.md:81 ../../kits/kit3/firmware.md:81 ../../kits/kit4/firmware.md:79
-#: ../../kits/kit7/firmware.md:79
+#: ../../kits/kit11/firmware.md:87 ../../kits/kit3/firmware.md:85 ../../kits/kit4/firmware.md:83
+#: ../../kits/kit7/firmware.md:83
 msgid ""
 "If no compatible device appears, cancel and check the data cable, CH343 connector and driver, "
 "then retry. Close any other tab or program that already owns the port."
@@ -2642,6 +2560,8 @@ msgstr ""
 "imagem estática do serviço de visão configurado. Aponte a câmera apenas para a cena que você "
 "pretende enviar para aquele serviço e verifique você mesmo sua descrição."
 
+#: ../../kits/kit11/connections.md:7 ../../kits/kit3/connections.md:7 ../../kits/kit4/connections.md:7
+#: ../../kits/kit7/connections.md:7
 msgid "If the camera is already fitted securely, leave it connected."
 msgstr "Se a câmera já estiver bem conectada, mantenha-a assim."
 
@@ -2696,7 +2616,7 @@ msgstr "A imagem para ou reinicia a placa"
 msgid "Improve lighting, move closer, keep the antenna clear and begin with one active viewer."
 msgstr "Melhore a iluminação, aproxime-se, mantenha a antena limpa e comece com um visualizador ativo."
 
-#: ../../kits/kit11/firmware.md:52
+#: ../../kits/kit11/firmware.md:58
 msgid ""
 "In Flash Pipeline, confirm the **11-item kit** picture, then choose the intended **Project 1–5** "
 "firmware and version. Project 5 is the factory application; the other four have focused tests and"
@@ -2709,7 +2629,7 @@ msgstr ""
 "Flash. Use um projeto por vez e conecte apenas o módulo ou módulos externos nomeados para esse "
 "projeto na Etapa 3."
 
-#: ../../kits/kit4/firmware.md:139
+#: ../../kits/kit4/firmware.md:143
 msgid ""
 "In the first file row, browse to **camera-live-preview.bin**, select its row checkbox and enter "
 "**0x0** in the address field. Leave every other firmware row unchecked. Do not add separate "
@@ -2719,7 +2639,7 @@ msgstr ""
 "da linha e insira **0x0** no campo de endereço. Deixe todas as outras linhas de firmware "
 "desmarcadas. Não adicione arquivos de bootloader/partição separados ao lado deste BIN mesclado."
 
-#: ../../kits/kit3/firmware.md:141
+#: ../../kits/kit3/firmware.md:145
 msgid ""
 "In the first file row, browse to **opendot-ap-camera.bin**, select its row checkbox and enter "
 "**0x0** in the address field. Leave every other firmware row unchecked. Do not add separate "
@@ -2729,7 +2649,7 @@ msgstr ""
 " linha e insira **0x0** no campo de endereço. Deixe todas as outras linhas de firmware "
 "desmarcadas. Não adicione arquivos de bootloader/partição separados ao lado deste BIN mesclado."
 
-#: ../../kits/kit7/firmware.md:139
+#: ../../kits/kit7/firmware.md:143
 msgid ""
 "In the first file row, browse to **xiaozhi-peripheral-control.bin**, select its row checkbox and "
 "enter **0x0** in the address field. Leave every other firmware row unchecked. Do not add separate"
@@ -2739,7 +2659,7 @@ msgstr ""
 "seleção da linha e insira **0x0** no campo de endereço. Deixe todas as outras linhas de firmware "
 "desmarcadas. Não adicione arquivos de bootloader/partição separados ao lado deste BIN mesclado."
 
-#: ../../kits/kit11/firmware.md:143
+#: ../../kits/kit11/firmware.md:149
 msgid ""
 "In the first file row, browse to the selected project image, check that row and enter **0x0** in "
 "the address field. Leave all other firmware rows unchecked. Project filenames are:"
@@ -2748,26 +2668,22 @@ msgstr ""
 " insira **0x0** no campo de endereço. Deixe todas as outras linhas de firmware desmarcadas. Os "
 "nomes dos arquivos do projeto são:"
 
-#: ../../kits/kit4/firmware.md:157
+#: ../../kits/kit4/firmware.md:161
 msgid "InitializeDisplay / DisplayFrame"
 msgstr "InicializarDisplay/DisplayFrame"
 
+#: ../../kits/kit11/connections.md:19 ../../kits/kit7/connections.md:19
 msgid "Insert fully. Keep both edges level. Then fit the mainboard onto the Shield."
 msgstr "Insira até o fim, sem deixar o cabo torto. Depois, encaixe a placa principal no Shield."
 
+#: ../../kits/kit11/connections.md:10 ../../kits/kit3/connections.md:10
+#: ../../kits/kit4/connections.md:10 ../../kits/kit7/connections.md:10
 msgid ""
 "Insert the ribbon end **fully and straight**, parallel to the board. Keep both edges at the same "
 "depth; do not leave a long contact section exposed or insert it at an angle."
 msgstr ""
 "Insira a ponta do cabo flat **reta e até o fim**, paralela à placa. As duas bordas devem entrar "
 "na mesma profundidade. Não deixe uma longa área de contatos exposta nem insira o cabo torto."
-
-msgid ""
-"Inspect both rows from the side. The mainboard should sit level with both rows fully seated. Keep"
-" the antenna area clear of metal and leave the USB sockets accessible."
-msgstr ""
-"Inspecione os dois lados. A placa deve ficar nivelada, com as duas fileiras totalmente "
-"encaixadas. Mantenha a área da antena longe de metal e deixe as portas USB acessíveis."
 
 #: ../../kits/kit3/firmware.md:3
 msgid ""
@@ -2780,18 +2696,13 @@ msgstr ""
 "visualização a essa rede e abra **http://192.168.4.1**. Não é necessário LCD, microfone, "
 "amplificador, roteador nem conta na nuvem."
 
+#: ../../kits/kit4/connections.md:15 ../../kits/kit4/connections.md:20
 msgid "Install the camera and mainboard, connect the LCD to LCD2, then insert the CH343 USB-C cable."
 msgstr ""
 "Instale a câmera e a placa principal, conecte o LCD ao LCD2 e, em seguida, conecte o cabo à porta"
 " CH343 USB-C."
 
-msgid ""
-"Install the camera and mainboard, then the LCD, microphone, amplifier and white speaker plug. "
-"Insert the CH343 USB-C cable last."
-msgstr ""
-"Instale a câmera e a placa principal, depois o LCD, o microfone, o amplificador e o conector "
-"branco do alto-falante. Conecte o cabo à porta CH343 USB-C por último."
-
+#: ../../kits/kit3/connections.md:14 ../../kits/kit3/connections.md:19
 msgid "Install the camera, fit the ESP32 mainboard onto the Shield, then insert the CH343 USB-C cable."
 msgstr ""
 "Instale a câmera, encaixe a placa ESP32 no Shield e, em seguida, conecte o cabo à porta CH343 "
@@ -2834,7 +2745,7 @@ msgstr ""
 "Junte-se primeiro à rede da câmera e depois abra seu endereço. Os códigos QR fornecem os mesmos "
 "detalhes de rede e endereço de página quando suportados."
 
-#: ../../kits/kit11/firmware.md:155
+#: ../../kits/kit11/firmware.md:161
 msgid ""
 "Keep **DoNotChgBin** enabled where available so the image header is preserved. In 3.9.10 and "
 "later, SPI mode/speed normally follow the image build settings. Select the actual **COM** port "
@@ -2847,7 +2758,7 @@ msgstr ""
 "demonstra o endereço da imagem mesclada e as configurações seriais; sempre selecione o nome do "
 "arquivo que corresponde ao projeto conectado na Etapa 3."
 
-#: ../../kits/kit3/firmware.md:143 ../../kits/kit4/firmware.md:141 ../../kits/kit7/firmware.md:141
+#: ../../kits/kit3/firmware.md:147 ../../kits/kit4/firmware.md:145 ../../kits/kit7/firmware.md:145
 msgid ""
 "Keep **DoNotChgBin** enabled where available so the original image header is preserved. In 3.9.10"
 " and later, SPI mode/speed normally follow the image build settings. Select the actual **COM** "
@@ -2857,6 +2768,7 @@ msgstr ""
 "preservado. Em 3.9.10 e posterior, o modo/velocidade SPI normalmente segue as configurações de "
 "criação de imagem. Selecione a porta **COM** real e **460800 BAUD**."
 
+#: ../../kits/kit11/connections.md:76
 msgid ""
 "Keep USB disconnected while adding these jumper wires. Connect USB only after checking all nine "
 "connections."
@@ -2888,7 +2800,7 @@ msgstr ""
 "Mantenha esta rede selecionada. Se um telefone mudar automaticamente para dados móveis ou outro "
 "Wi-Fi, selecione ESP32S3 CAM novamente e opte por permanecer conectado."
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid ""
 "Keeps BOOT0 listening; initializes the camera in Projects 3 and 5 and registers servo tools in "
 "Projects 2, 3 and 5"
@@ -2896,7 +2808,7 @@ msgstr ""
 "Mantém o BOOT0 ouvindo; inicializa a câmera nos Projetos 3 e 5 e registra ferramentas servo nos "
 "Projetos 2, 3 e 5"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "L/R"
 msgstr "L/R"
 
@@ -2934,7 +2846,7 @@ msgstr "LCD2/BL38, 3.3 V e GND"
 msgid "LM1085S-5.0/TR"
 msgstr "LM1085S-5.0/TR"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "LRC / BCLK / DIN"
 msgstr "LRC/BCLK/DIN"
 
@@ -2942,13 +2854,6 @@ msgstr "LRC/BCLK/DIN"
 #: ../../kits/kit7/hardware.md:96
 msgid "Leave the PCB antenna clear of metal and cables. Do not bend or pull the camera ribbon."
 msgstr "Deixe a antena PCB livre de metais e cabos. Não dobre nem puxe a fita da câmera."
-
-msgid ""
-"Lift the black latch → insert the ribbon straight → close the latch. The enlarged view shows the "
-"locking bar; the white socket does not move."
-msgstr ""
-"Levante a trava preta → insira o cabo reto → feche a trava. A ampliação mostra a trava; o "
-"conector branco não se move."
 
 #: ../../kits/kit7/functions.md:331
 msgid "Listen for the requested language and a clear explanation."
@@ -2960,44 +2865,15 @@ msgstr ""
 "Configuração de Wi-Fi local em 192.168.4.1. Selecione sua rede doméstica, digite sua senha e "
 "clique em Conectar."
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit11/connections.md:17
-#: ../../kits/kit3/connections.md:12 ../../kits/kit3/connections.md:17
-#: ../../kits/kit4/connections.md:12 ../../kits/kit4/connections.md:17
-#: ../../kits/kit7/connections.md:12 ../../kits/kit7/connections.md:17
+#: ../../kits/kit3/connections.md:24 ../../kits/kit3/connections.md:29
 msgid "Locate CH343 USB-C, RESET, BOOT and the LCD2 / BL38 position."
 msgstr "Localize CH343 USB-C, RESET, BOOT e a posição LCD2/BL38."
-
-#: ../../kits/kit11/connections.md:92
-msgid "Locate GPIO3, GPIO14 and GPIO48"
-msgstr "Localize GPIO3, GPIO14 e GPIO48"
-
-msgid ""
-"Locate its two long mainboard sockets. Match the ESP32 mainboard **5V, 3V3 and GND** labels with "
-"the corresponding Shield labels. The mainboard antenna points toward the Shield display "
-"connectors."
-msgstr ""
-"Localize os dois conectores longos da placa principal. Alinhe as marcações **5V, 3V3 e GND** da "
-"placa ESP32 com as marcações correspondentes do Shield. A antena aponta para os conectores de "
-"visor do Shield."
-
-#: ../../kits/kit11/connections.md:7 ../../kits/kit3/connections.md:7 ../../kits/kit4/connections.md:7
-#: ../../kits/kit7/connections.md:7
-msgid "Locate the mainboard sockets on the Shield."
-msgstr "Localize os soquetes da placa-mãe no Shield."
 
 #: ../../kits/kit4/functions.md:10
 msgid "Look for that object on the 240 × 240 display."
 msgstr "Procure esse objeto no display 240 × 240."
 
-msgid ""
-"Lower the black bar evenly until it lies flat. Check that both ribbon edges are level and the "
-"ribbon is secured. Support the camera module; do not pull on the ribbon or press the lens."
-msgstr ""
-"Abaixe a trava preta por igual até ficar plana. Confira se as duas bordas do cabo estão na mesma "
-"profundidade e se o cabo ficou preso. Apoie o módulo da câmera; não puxe o cabo nem pressione a "
-"lente."
-
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "MAX98357A"
 msgstr "MAX98357A"
 
@@ -3033,13 +2909,6 @@ msgstr "MIC VDD / GND / L-R"
 msgid "MIC WS / SCK / SD"
 msgstr "MIC WS/SCK/SD"
 
-msgid ""
-"Mainboard installation animation: move the ESP32-S3 CAM over the empty Shield, align both 20-pin "
-"rows and seat the board."
-msgstr ""
-"Animação de instalação da placa: mova a ESP32-S3 CAM sobre o Shield vazio, alinhe as duas "
-"fileiras de 20 pinos e encaixe a placa."
-
 #: ../../kits/kit11/hardware.md:168 ../../kits/kit11/hardware.md:173 ../../kits/kit3/hardware.md:168
 #: ../../kits/kit3/hardware.md:173 ../../kits/kit4/hardware.md:168 ../../kits/kit4/hardware.md:173
 #: ../../kits/kit7/hardware.md:168 ../../kits/kit7/hardware.md:173
@@ -3065,6 +2934,8 @@ msgstr ""
 "idioma escolhido. Diga também os comandos de exemplo nesse idioma. Consulte o [guia oficial de "
 "configuração de papel, voz e modelo](https://docs.xiaozhi.me/en/console/)."
 
+#: ../../kits/kit11/connections.md:12 ../../kits/kit3/connections.md:12
+#: ../../kits/kit4/connections.md:12 ../../kits/kit7/connections.md:12
 msgid ""
 "Match **5V, 3V3 and GND** and align **both 20-pin rows**, then press the ESP32 mainboard evenly "
 "into the Shield."
@@ -3082,17 +2953,12 @@ msgstr ""
 " ambas as linhas possuem o mesmo número de pinos. Neste display SPI, os rótulos SCL/SDA não "
 "significam I²C."
 
-#: ../../kits/kit11/connections.md:8 ../../kits/kit3/connections.md:8 ../../kits/kit4/connections.md:8
-#: ../../kits/kit7/connections.md:8
-msgid "Match the mainboard 5V, 3V3 and GND labels with their corresponding sockets."
-msgstr "Combine as etiquetas 5V, 3V3 e GND da placa-mãe com seus soquetes correspondentes."
-
 #: ../../kits/kit11/hardware.md:124 ../../kits/kit3/hardware.md:124 ../../kits/kit4/hardware.md:124
 #: ../../kits/kit7/hardware.md:124
 msgid "Maximum array/output resolution in driver"
 msgstr "Resolução máxima de array/saída no driver"
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "Merged BIN"
 msgstr "BIN mesclado"
 
@@ -3119,7 +2985,7 @@ msgstr ""
 msgid "Model capabilities, role, firmware and actual hardware"
 msgstr "Capacidades do modelo, função, firmware e hardware real"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "Module"
 msgstr "Módulo"
 
@@ -3127,25 +2993,9 @@ msgstr "Módulo"
 msgid "Move a lightweight horn"
 msgstr "Movimentar um braço leve do servo"
 
-msgid ""
-"Move into position → check both 20-pin rows → press down evenly. The camera stays connected "
-"throughout."
-msgstr ""
-"Mova para a posição → confira as duas fileiras de 20 pinos → pressione por igual. A câmera "
-"permanece conectada durante todo o processo."
-
 #: ../../kits/kit3/functions.md:72
 msgid "Move it slowly, then move your hand into and out of view."
 msgstr "Mova-o lentamente e, em seguida, mova sua mão para dentro e fora de vista."
-
-msgid ""
-"Move the camera-equipped mainboard directly over both sockets, keeping the camera ribbon "
-"connected. Check **all 20 pins on each side** before pressing. No pin should be outside a socket "
-"or shifted by one position."
-msgstr ""
-"Mova a placa com a câmera para cima dos dois conectores, mantendo o cabo flat conectado. Antes de"
-" pressionar, confira **os 20 pinos de cada lado**. Nenhum pino pode ficar fora do conector ou "
-"deslocado em uma posição."
 
 #: ../../kits/kit4/functions.md:23
 msgid "Move the object closer and farther away without touching the lens."
@@ -3163,7 +3013,7 @@ msgstr "Mova o alvo para uma segunda distância, meça com uma régua e pergunte
 msgid "Move your hand slowly from one side of the camera view to the other."
 msgstr "Mova sua mão lentamente de um lado para o outro da visão da câmera."
 
-#: ../../kits/kit4/firmware.md:157
+#: ../../kits/kit4/firmware.md:161
 msgid "N16R8 settings and flash layout"
 msgstr "Configurações N16R8 e layout de flash"
 
@@ -3209,8 +3059,8 @@ msgstr "Não fornecido; isso é normal"
 msgid "Obtain a fresh code from this device"
 msgstr "Obtenha um novo código deste dispositivo"
 
-#: ../../kits/kit3/connections.md:25 ../../kits/kit4/connections.md:50
-#: ../../kits/kit7/connections.md:68
+#: ../../kits/kit3/connections.md:37 ../../kits/kit4/connections.md:53
+#: ../../kits/kit7/connections.md:75
 msgid ""
 "On Windows, note the newly appearing CH343 port under Device Manager → Ports (COM & LPT). A "
 "charge-only cable can supply power without creating a serial port."
@@ -3275,41 +3125,41 @@ msgstr ""
 "Abra as configurações de Wi-Fi no seu telefone e entre no ponto de acesso nomeado na tela do seu "
 "dispositivo. Fique conectado se o telefone avisar que esta rede temporária não tem internet."
 
-#: ../../kits/kit3/firmware.md:35
+#: ../../kits/kit3/firmware.md:39
 msgid ""
 "Open [the preselected 3-item opendot installer](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit3&demo=ap-camera). In Flash Pipeline, confirm your package "
-"picture under **Select device**, the matched **Firmware**, and version **1.3.0-apcam**. Open "
+"picture under **Select device**, the matched **Firmware**, and version **1.4.0-apcam**. Open "
 "Version Notes to review the hardware requirements."
 msgstr ""
 "Abra o [gravador opendot com o kit de 3 itens já selecionado](https://leo266.github.io/opendot-"
 "web-flasher/?product=s3-shield&kit=kit3&demo=ap-camera). Em Flash Pipeline, confira a imagem do "
-"kit em **Select device**, o firmware correspondente em **Firmware** e a versão **1.3.0-apcam**. "
+"kit em **Select device**, o firmware correspondente em **Firmware** e a versão **1.4.0-apcam**. "
 "Abra Version Notes para consultar os requisitos de hardware."
 
-#: ../../kits/kit4/firmware.md:33
+#: ../../kits/kit4/firmware.md:37
 msgid ""
 "Open [the preselected 4-item opendot installer](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit4&demo=camera-preview). In Flash Pipeline, confirm your package"
-" picture under **Select device**, the matched **Firmware**, and version **1.0.0**. Open Version "
+" picture under **Select device**, the matched **Firmware**, and version **1.1.0**. Open Version "
 "Notes to review the hardware requirements."
 msgstr ""
 "Abra o [gravador opendot com o kit de 4 itens já selecionado](https://leo266.github.io/opendot-"
 "web-flasher/?product=s3-shield&kit=kit4&demo=camera-preview). Em Flash Pipeline, confira a imagem"
-" do kit em **Select device**, o firmware correspondente em **Firmware** e a versão **1.0.0**. "
+" do kit em **Select device**, o firmware correspondente em **Firmware** e a versão **1.1.0**. "
 "Abra Version Notes para consultar os requisitos de hardware."
 
-#: ../../kits/kit7/firmware.md:33
+#: ../../kits/kit7/firmware.md:37
 msgid ""
 "Open [the preselected 7-item opendot installer](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit7&demo=voice-vision). In Flash Pipeline, confirm your package "
-"picture under **Select device**, the matched **Firmware**, and version **2.5.3**. Open Version "
-"Notes to review the hardware requirements."
+"picture under **Select device**, the matched **Firmware**, and version **2.5.4-factory**. Open "
+"Version Notes to review the hardware requirements."
 msgstr ""
 "Abra o [gravador opendot com o kit de 7 itens já selecionado](https://leo266.github.io/opendot-"
 "web-flasher/?product=s3-shield&kit=kit7&demo=voice-vision). Em Flash Pipeline, confira a imagem "
-"do kit em **Select device**, o firmware correspondente em **Firmware** e a versão **2.5.3**. Abra"
-" Version Notes para consultar os requisitos de hardware."
+"do kit em **Select device**, o firmware correspondente em **Firmware** e a versão "
+"**2.5.4-factory**. Abra Version Notes para consultar os requisitos de hardware."
 
 #: ../../kits/kit11/functions.md:250 ../../kits/kit7/functions.md:246
 msgid ""
@@ -3322,7 +3172,7 @@ msgstr ""
 "disponíveis. Descreva o comportamento desejado do assistente. Os exemplos de comandos desta "
 "versão do tutorial estão em português."
 
-#: ../../kits/kit11/firmware.md:44
+#: ../../kits/kit11/firmware.md:50
 msgid "Open the matching Project link in the opendot installer:"
 msgstr "Abra o link do projeto correspondente no instalador opendot:"
 
@@ -3334,18 +3184,6 @@ msgstr "Abra a lista de downloads do seu navegador ou a pasta de downloads do di
 #: ../../kits/kit7/hardware.md:124
 msgid "Optical format in driver reference"
 msgstr "Formato óptico na referência do driver"
-
-#: ../../kits/kit11/connections.md:94
-msgid ""
-"Orient the Shield with LCD1/LCD2 at the top and the DC socket at the bottom. In the **left** "
-"bank, columns run **G / 3V3 / S** from left to right. In the **right** bank, columns run **S / "
-"3V3 / G**. Blue identifies the numbered signal, red is 3.3 V, and black is ground. Read the "
-"printed row and pin labels before inserting jumpers."
-msgstr ""
-"Oriente o Shield com LCD1/LCD2 na parte superior e o soquete DC na parte inferior. No banco "
-"**esquerdo**, as colunas correm **G / 3V3 / S** da esquerda para a direita. No banco **direito**,"
-" as colunas correm **S / 3V3 / G**. Azul identifica o sinal numerado, vermelho é 3.3 V e preto é "
-"terra. Leia as etiquetas impressas das linhas e dos pinos antes de inserir os jumpers."
 
 #: ../../kits/kit11/hardware.md:124 ../../kits/kit3/hardware.md:124 ../../kits/kit4/hardware.md:124
 #: ../../kits/kit7/hardware.md:124
@@ -3416,20 +3254,6 @@ msgstr ""
 msgid "Place a recognizable object in even light and keep it still in front of the camera."
 msgstr "Coloque um objeto reconhecível sob luz uniforme e mantenha-o imóvel na frente da câmera."
 
-msgid ""
-"Place the empty Shield with **LCD1/LCD2 at the top** and the **DC input at the bottom**. Keep USB"
-" and the DC adapter disconnected."
-msgstr ""
-"Posicione o Shield vazio com **LCD1/LCD2 na parte superior** e a **entrada DC na parte "
-"inferior**. Mantenha o USB e o adaptador DC desconectados."
-
-msgid ""
-"Place the unpowered ESP32-S3 mainboard on a clean, nonconductive surface. Locate the **white "
-"camera ribbon socket** and its **black locking bar**."
-msgstr ""
-"Coloque a placa ESP32-S3 desligada sobre uma superfície limpa e não condutora. Localize o "
-"**conector branco do cabo flat da câmera** e a **trava preta**."
-
 #: ../../kits/kit4/functions.md:30
 msgid ""
 "Point the camera at red, green and blue objects. If the byte order produces incorrect colors, "
@@ -3444,10 +3268,6 @@ msgstr ""
 #: ../../kits/kit3/functions.md:95
 msgid "Point the camera at the object to save."
 msgstr "Aponte a câmera para o objeto a ser salvo."
-
-#: ../../kits/kit11/connections.md:78
-msgid "Power"
-msgstr "Poder"
 
 #: ../../kits/kit11/functions.md:526
 msgid ""
@@ -3483,8 +3303,8 @@ msgstr ""
 "conexão com a Internet. Não segure BOOT durante uma reinicialização normal porque isso solicita o"
 " downloader da ROM."
 
-#: ../../kits/kit11/firmware.md:181 ../../kits/kit3/firmware.md:169 ../../kits/kit4/firmware.md:167
-#: ../../kits/kit7/firmware.md:167
+#: ../../kits/kit11/firmware.md:187 ../../kits/kit3/firmware.md:173 ../../kits/kit4/firmware.md:171
+#: ../../kits/kit7/firmware.md:171
 msgid ""
 "Press RESET with BOOT released. Return to [Step 3](functions.md) and repeat this kit's actual "
 "function tests."
@@ -3500,15 +3320,6 @@ msgstr ""
 "Pressione RESET com BOOT liberado. O ponto de acesso desaparece brevemente e inicia novamente; a "
 "página tenta novamente enquanto o quadro é reiniciado."
 
-#: ../../kits/kit11/connections.md:10 ../../kits/kit3/connections.md:10
-#: ../../kits/kit4/connections.md:10 ../../kits/kit7/connections.md:10
-msgid ""
-"Press down evenly and keep the PCB antenna clear of metal. Leave the camera ribbon seated; do not"
-" pull it while powered."
-msgstr ""
-"Pressione uniformemente e mantenha a antena PCB livre de metal. Deixe a fita da câmera encaixada;"
-" não puxe enquanto estiver ligado."
-
 #: ../../kits/kit11/firmware.md
 msgid "Project"
 msgstr "Projeto"
@@ -3519,7 +3330,7 @@ msgstr ""
 "Ligações do Projeto 1: DIN da fita RGB → GPIO48, alimentação da fita → 3V3 e GND → G. Conecte "
 "somente a fita como periférico externo."
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "Project 1 — RGB strip"
 msgstr "Projeto 1 — fita RGB"
 
@@ -3530,18 +3341,6 @@ msgstr "Projeto 1 — somente fita RGB. Confirme a entrada DIN antes de conectar
 #: ../../kits/kit11/functions.md:412
 msgid "Project 1 — Test the RGB strip"
 msgstr "Projeto 1 — Teste a fita RGB"
-
-#: ../../kits/kit11/firmware.md:17
-msgid ""
-"Project 1–4 binaries are build-verified release images; each focused image has not been "
-"separately written and observed on the development kit. The same supplied hardware types were "
-"exercised previously using combined firmware. Project 5 keeps the exact factory integrated image "
-"that was physically tested and is installed in the shipped kit."
-msgstr ""
-"Os binários do projeto 1–4 são imagens de lançamento verificadas pela compilação; cada imagem "
-"focada não foi escrita e observada separadamente no kit de desenvolvimento. Os mesmos tipos de "
-"hardware fornecidos foram exercidos anteriormente usando firmware combinado. O Projeto 5 mantém "
-"exatamente a imagem integrada de fábrica que foi testada fisicamente e instalada no kit enviado."
 
 #: ../../kits/kit11/functions.md:468
 msgid ""
@@ -3567,7 +3366,7 @@ msgstr "Fiação do projeto 2: sinal servo para GPIO14, alimentação para Shiel
 msgid "Project 2 — SG90 servo only. Keep the horn unloaded during the first test."
 msgstr "Projeto 2 — somente o servo SG90. No primeiro teste, deixe o braço do servo sem carga."
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "Project 2 — Servo"
 msgstr "Projeto 2 - Servo"
 
@@ -3583,7 +3382,7 @@ msgstr ""
 "Fiação do projeto 3: o único módulo de projeto externo é o servo em GPIO14, 3V3 e GND. A câmera "
 "permanece encaixada na placa S3 CAM."
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "Project 3 — Camera conversation + servo"
 msgstr "Projeto 3 — Conversa de câmera + servo"
 
@@ -3607,7 +3406,7 @@ msgstr ""
 msgid "Project 4 — Test the ultrasonic sensor"
 msgstr "Projeto 4 — Teste o sensor ultrassônico"
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "Project 4 — Ultrasonic"
 msgstr "Projeto 4 – Ultrassônico"
 
@@ -3703,10 +3502,17 @@ msgstr ""
 "um aplicativo mesclado diferente substitui o atual e pode substituir as configurações/Wi-Fi "
 "salvas. Combine a fiação externa do projeto na Etapa 3 antes de atualizar."
 
-#: ../../kits/kit11/connections.md:78
-msgid "Project 5 module"
-msgstr "Módulo do projeto 5"
+#: ../../kits/kit11/firmware.md:17
+msgid ""
+"Project 5 is the current integrated factory release with Wi-Fi/camera status blinking. Projects "
+"1–4 keep their existing focused firmware and wiring; the new status blink applies only to Project"
+" 5."
+msgstr ""
+"O Project 5 é a versão integrada de fábrica atual, com indicação intermitente do estado do Wi-Fi "
+"e da câmera. Os Project 1–4 mantêm seus firmwares e ligações individuais; a nova indicação se "
+"aplica apenas ao Project 5."
 
+#: ../../kits/kit11/connections.md:102 ../../kits/kit11/connections.md:107
 msgid ""
 "Project 5 peripherals connected and USB power applied. The display shows the XiaoZhi Wi-Fi "
 "hotspot name."
@@ -3727,7 +3533,7 @@ msgstr ""
 "indisponibilidade, nunca um valor inventado. O ângulo solicitado ao servo não é uma medição do "
 "eixo. Ao terminar, desligue a fita e corte a alimentação antes de alterar os fios."
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "Project 5 — Integrated factory firmware"
 msgstr "Projeto 5 — Firmware de fábrica integrado"
 
@@ -3735,7 +3541,7 @@ msgstr "Projeto 5 — Firmware de fábrica integrado"
 msgid "Project 5 — Quick start: test all integrated functions"
 msgstr "Projeto 5 — Início rápido: teste todas as funções integradas"
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid "Project-specific behavior"
 msgstr "Comportamento específico do projeto"
 
@@ -3755,7 +3561,7 @@ msgstr ""
 "Projetos 2, 3 e 5: teste descarregado da unidade fornecida 3.3 V; GPIO14, 50Hz PWM; Os comandos "
 "de grau 0–180 são mapeados para 500–2500 µs; comece a descarregar em graus 60/90/120"
 
-#: ../../kits/kit4/firmware.md:157 ../../kits/kit7/firmware.md:157
+#: ../../kits/kit4/firmware.md:161 ../../kits/kit7/firmware.md:161
 msgid "Purpose"
 msgstr "Propósito"
 
@@ -3796,8 +3602,8 @@ msgstr "RGB565 240 × 240, dois framebuffers PSRAM"
 msgid "RGB565 640 × 480, one PSRAM framebuffer; software JPEG encoding for vision"
 msgstr "RGB565 640 × 480, um framebuffer PSRAM; software de codificação JPEG para visão"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "RST / RES"
 msgstr "RST/RES"
 
@@ -3820,7 +3626,7 @@ msgstr ""
 msgid "Read the hotspot name on your own screen. This example shows Xiaozhi-8701."
 msgstr "Leia o nome do ponto de acesso em sua própria tela. Este exemplo mostra Xiaozhi-8701."
 
-#: ../../kits/kit4/firmware.md:143 ../../kits/kit4/firmware.md:148
+#: ../../kits/kit4/firmware.md:147 ../../kits/kit4/firmware.md:152
 msgid ""
 "Real setup capture for camera-live-preview.bin. Select your own detected COM port; this capture "
 "stops before writing."
@@ -3828,7 +3634,7 @@ msgstr ""
 "Captura de configuração real para camera-live-preview.bin. Selecione sua própria porta COM "
 "detectada; esta captura para antes de escrever."
 
-#: ../../kits/kit3/firmware.md:145 ../../kits/kit3/firmware.md:150
+#: ../../kits/kit3/firmware.md:149 ../../kits/kit3/firmware.md:154
 msgid ""
 "Real setup capture for opendot-ap-camera.bin. Select your own detected COM port; this capture "
 "stops before writing."
@@ -3836,7 +3642,7 @@ msgstr ""
 "Captura de configuração real para opendot-ap-camera.bin. Selecione sua própria porta COM "
 "detectada; esta captura para antes de escrever."
 
-#: ../../kits/kit7/firmware.md:143 ../../kits/kit7/firmware.md:148
+#: ../../kits/kit7/firmware.md:147 ../../kits/kit7/firmware.md:152
 msgid ""
 "Real setup capture for xiaozhi-peripheral-control.bin. Select your own detected COM port; this "
 "capture stops before writing."
@@ -3854,11 +3660,11 @@ msgstr ""
 "Escolha de acesso de referência. Leia os termos de serviço atuais antes de escolher Começar a "
 "usar."
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid "Registers RGB tools in Projects 1 and 5, ultrasonic in Project 4, and DHT11 in Project 5"
 msgstr "Registra ferramentas RGB nos Projetos 1 e 5, ultrassônica no Projeto 4 e DHT11 no Projeto 5"
 
-#: ../../kits/kit11/firmware.md:30 ../../kits/kit4/firmware.md:21 ../../kits/kit7/firmware.md:21
+#: ../../kits/kit11/firmware.md:36 ../../kits/kit4/firmware.md:25 ../../kits/kit7/firmware.md:25
 msgid ""
 "Remove the TF card, confirm the Step 2 wiring, and use CH343 USB-C with a data cable. Close other"
 " serial monitors. Open desktop Chrome or Edge over HTTPS."
@@ -3874,7 +3680,7 @@ msgstr "Repita com 90 graus e depois com 120 graus. Mantenha os dedos longe do b
 msgid "Repeat with green, then blue."
 msgstr "Repita com verde e depois azul."
 
-#: ../../kits/kit3/firmware.md:182
+#: ../../kits/kit3/firmware.md:186
 msgid ""
 "Replace COM9 with the actual CH343 port. The build produces **opendot-ap-camera.bin**, a merged "
 "image for address **0x0**. Keep the complete components and tools folders; copying only main.cc "
@@ -3884,7 +3690,7 @@ msgstr ""
 "mesclada para o endereço **0x0**. Mantenha as pastas completas de componentes e ferramentas; "
 "copiar apenas main.cc em um projeto vazio é insuficiente."
 
-#: ../../kits/kit4/firmware.md:180 ../../kits/kit7/firmware.md:180
+#: ../../kits/kit4/firmware.md:184 ../../kits/kit7/firmware.md:184
 msgid ""
 "Replace COM9 with the actual port. The supplied script selects the matching board configuration; "
 "do not copy only one .cc file into an empty project."
@@ -3892,7 +3698,7 @@ msgstr ""
 "Substitua COM9 pela porta real. O script fornecido seleciona a configuração da placa "
 "correspondente; não copie apenas um arquivo .cc em um projeto vazio."
 
-#: ../../kits/kit11/firmware.md:201
+#: ../../kits/kit11/firmware.md:207
 msgid ""
 "Replace `COM9` with your CH343 port and `project1` with the selected project. The matching board "
 "builds are `gotry-shield-aiot11-project1` through `gotry-shield-aiot11-project5`. Outputs go to "
@@ -3928,19 +3734,17 @@ msgstr "Campos de perfil obrigatórios e botão Confirmar"
 msgid "Restore the live-preview image in Step 4"
 msgstr "Restaure a imagem de visualização ao vivo na Etapa 4"
 
-#: ../../kits/kit11/firmware.md:94
+#: ../../kits/kit11/firmware.md:100
 msgid ""
 "Review the selected project and wiring notes, select the acknowledgment, then Install. This "
-"actual capture used the factory image's former **RGB + servo + DHT11** label; the download is the"
-" byte-identical Project 5 factory image. The current selector uses the **Project 1–5** labels "
-"listed above."
+"workflow screenshot uses the earlier **RGB + servo + DHT11** label. Select **Project 5**, version"
+" **2.5.3-aiot11.5**, for the current integrated factory application."
 msgstr ""
-"Revise o projeto selecionado e as notas de fiação, selecione a confirmação e, em seguida, "
-"Instalar. Esta captura real usou o antigo rótulo **RGB + servo + DHT11** da imagem de fábrica; o "
-"download é a imagem de fábrica do Projeto 5 com bytes idênticos. O seletor atual usa os rótulos "
-"**Projeto 1–5** listados acima."
+"Confira o projeto selecionado e as observações de ligação, marque a confirmação e clique em "
+"Install. Esta captura do procedimento usa o nome anterior **RGB + servo + DHT11**. Para o "
+"aplicativo integrado de fábrica atual, selecione **Project 5**, versão **2.5.3-aiot11.5**."
 
-#: ../../kits/kit3/firmware.md:89 ../../kits/kit3/firmware.md:94
+#: ../../kits/kit3/firmware.md:93 ../../kits/kit3/firmware.md:98
 msgid ""
 "Review the selected release and hardware notes, select the acknowledgment, then Install. This "
 "real capture shows the 3-item AP Camera application."
@@ -3948,7 +3752,7 @@ msgstr ""
 "Revise as notas de lançamento e hardware selecionadas, selecione a confirmação e, em seguida, "
 "Instalar. Esta captura real mostra o aplicativo 3 do item AP Camera."
 
-#: ../../kits/kit4/firmware.md:87 ../../kits/kit4/firmware.md:92
+#: ../../kits/kit4/firmware.md:91 ../../kits/kit4/firmware.md:96
 msgid ""
 "Review the selected release and hardware notes, select the acknowledgment, then Install. This "
 "real capture shows the 4-item application."
@@ -3956,7 +3760,7 @@ msgstr ""
 "Revise as notas de lançamento e hardware selecionadas, selecione a confirmação e, em seguida, "
 "Instalar. Esta captura real mostra o aplicativo do item 4."
 
-#: ../../kits/kit7/firmware.md:87 ../../kits/kit7/firmware.md:92
+#: ../../kits/kit7/firmware.md:91 ../../kits/kit7/firmware.md:96
 msgid ""
 "Review the selected release and hardware notes, select the acknowledgment, then Install. This "
 "real capture shows the 7-item application."
@@ -3977,13 +3781,13 @@ msgstr "A conexão do roteador falha"
 msgid "SCCB SDA / SCL"
 msgstr "SCCB SDA/SCL"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "SCL / SCK"
 msgstr "SCL/SCK"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "SDA / MOSI"
 msgstr "SDA/MOSI"
 
@@ -3996,19 +3800,15 @@ msgstr "SDA GPIO8, SCL GPIO9; estes já são pinos de dados da câmera neste kit
 msgid "SG90"
 msgstr "SG90"
 
-#: ../../kits/kit11/connections.md:78
-msgid "SG90 servo signal"
-msgstr "Sinal servo SG90"
-
 #: ../../kits/kit4/functions.md:12
 msgid "SPI pin names, connector orientation and matched application"
 msgstr "Nomes de pinos SPI, orientação do conector e aplicação correspondente"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "ST7789 LCD"
 msgstr "ST7789 LCD"
 
-#: ../../kits/kit4/firmware.md:157
+#: ../../kits/kit4/firmware.md:161
 msgid "ST7789 configuration and image transfer"
 msgstr "Configuração ST7789 e transferência de imagem"
 
@@ -4102,15 +3902,15 @@ msgstr ""
 "Selecione **Start live view**. Novas imagens aparecem novamente e o contador de quadros da sessão"
 " é reiniciado."
 
-#: ../../kits/kit11/firmware.md:129 ../../kits/kit11/firmware.md:134 ../../kits/kit3/firmware.md:129
-#: ../../kits/kit3/firmware.md:134 ../../kits/kit4/firmware.md:127 ../../kits/kit4/firmware.md:132
-#: ../../kits/kit7/firmware.md:127 ../../kits/kit7/firmware.md:132
+#: ../../kits/kit11/firmware.md:135 ../../kits/kit11/firmware.md:140 ../../kits/kit3/firmware.md:133
+#: ../../kits/kit3/firmware.md:138 ../../kits/kit4/firmware.md:131 ../../kits/kit4/firmware.md:136
+#: ../../kits/kit7/firmware.md:131 ../../kits/kit7/firmware.md:136
 msgid "Select ESP32-S3, Develop and UART in the official download tool."
 msgstr "Selecione ESP32-S3, Develop e UART na ferramenta oficial de download."
 
-#: ../../kits/kit11/firmware.md:65 ../../kits/kit11/firmware.md:70 ../../kits/kit3/firmware.md:65
-#: ../../kits/kit3/firmware.md:70 ../../kits/kit4/firmware.md:63 ../../kits/kit4/firmware.md:68
-#: ../../kits/kit7/firmware.md:63 ../../kits/kit7/firmware.md:68
+#: ../../kits/kit11/firmware.md:71 ../../kits/kit11/firmware.md:76 ../../kits/kit3/firmware.md:69
+#: ../../kits/kit3/firmware.md:74 ../../kits/kit4/firmware.md:67 ../../kits/kit4/firmware.md:72
+#: ../../kits/kit7/firmware.md:67 ../../kits/kit7/firmware.md:72
 msgid ""
 "Select the actual CH343 serial port, then confirm. COM9 and the Chinese system dialog are "
 "examples from the test computer; your port number and language may differ."
@@ -4140,11 +3940,11 @@ msgstr ""
 "Atualize a lista de redes, se necessário. Se uma opção SSID manual estiver disponível, insira o "
 "nome exatamente, incluindo letras maiúsculas/minúsculas."
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "Selected project"
 msgstr "Projeto selecionado"
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid ""
 "Selects the GPIO48 owner and enables only the selected strip, servo, DHT11, ultrasonic and camera"
 " features"
@@ -4168,13 +3968,13 @@ msgstr ""
 "Pergunte separadamente “Quais são as leituras reais de temperatura e umidade do DHT11 deste "
 "dispositivo?”"
 
-#: ../../kits/kit11/firmware.md:73 ../../kits/kit11/firmware.md:78 ../../kits/kit3/firmware.md:73
-#: ../../kits/kit3/firmware.md:78 ../../kits/kit4/firmware.md:71 ../../kits/kit4/firmware.md:76
-#: ../../kits/kit7/firmware.md:71 ../../kits/kit7/firmware.md:76
+#: ../../kits/kit11/firmware.md:79 ../../kits/kit11/firmware.md:84 ../../kits/kit3/firmware.md:77
+#: ../../kits/kit3/firmware.md:82 ../../kits/kit4/firmware.md:75 ../../kits/kit4/firmware.md:80
+#: ../../kits/kit7/firmware.md:75 ../../kits/kit7/firmware.md:80
 msgid "Serial connected confirms the port is open and Flash is available."
 msgstr "A conexão serial confirma que a porta está aberta e o Flash está disponível."
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "Serve the complete browser UI, stream status, pause/resume, reconnect and photo download"
 msgstr ""
 "Servir a interface completa do navegador, status da transmissão, pausar/retomar, reconectar e "
@@ -4188,7 +3988,7 @@ msgstr "Somente servo: sinal14, 3V3, G"
 msgid "Setting"
 msgstr "Contexto"
 
-#: ../../kits/kit4/connections.md:12
+#: ../../kits/kit4/connections.md:15
 msgid "Shield connection"
 msgstr "Conexão Shield"
 
@@ -4197,10 +3997,6 @@ msgstr "Conexão Shield"
 #: ../../kits/kit7/hardware.md:22 ../../kits/kit7/hardware.md:27
 msgid "Shield connector map. Match the actual signal labels before connecting a module."
 msgstr "Mapa do conector Shield. Combine as etiquetas de sinal reais antes de conectar um módulo."
-
-#: ../../kits/kit11/connections.md:78
-msgid "Shield signal"
-msgstr "Sinal Shield"
 
 #: ../../kits/kit11/hardware.md:51 ../../kits/kit11/hardware.md:56 ../../kits/kit3/hardware.md:51
 #: ../../kits/kit3/hardware.md:56 ../../kits/kit4/hardware.md:51 ../../kits/kit4/hardware.md:56
@@ -4214,8 +4010,8 @@ msgstr "Tamanho Shield: 92 × 60 × 13 mm, incluindo os conectores."
 msgid "Shield specification overview. The detailed tables explain the limits and occupied signals."
 msgstr "Visão geral da especificação Shield. As tabelas detalhadas explicam os limites e sinais ocupados."
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit11/hardware.md:168 ../../kits/kit3/hardware.md:168
-#: ../../kits/kit4/hardware.md:168 ../../kits/kit7/connections.md:12 ../../kits/kit7/hardware.md:168
+#: ../../kits/kit11/connections.md:14 ../../kits/kit11/hardware.md:168 ../../kits/kit3/hardware.md:168
+#: ../../kits/kit4/hardware.md:168 ../../kits/kit7/connections.md:14 ../../kits/kit7/hardware.md:168
 msgid "Signal"
 msgstr "Sinal"
 
@@ -4227,12 +4023,12 @@ msgstr "Formulário de ativação de dispositivo de seis dígitos"
 msgid "Slow or dark picture"
 msgstr "Imagem lenta ou escura"
 
-#: ../../kits/kit11/firmware.md:171 ../../kits/kit3/firmware.md:159 ../../kits/kit4/firmware.md:157
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit11/firmware.md:177 ../../kits/kit3/firmware.md:163 ../../kits/kit4/firmware.md:161
+#: ../../kits/kit7/firmware.md:161
 msgid "Source entry"
 msgstr "Entrada de origem"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "Speaker"
 msgstr "Palestrante"
 
@@ -4256,8 +4052,8 @@ msgstr "Especificação e uso"
 msgid "Specifications"
 msgstr "Especificações"
 
-#: ../../kits/kit11/firmware.md:85 ../../kits/kit3/firmware.md:85 ../../kits/kit4/firmware.md:83
-#: ../../kits/kit7/firmware.md:83
+#: ../../kits/kit11/firmware.md:91 ../../kits/kit3/firmware.md:89 ../../kits/kit4/firmware.md:87
+#: ../../kits/kit7/firmware.md:87
 msgid ""
 "Start at **460800** flash baud; reduce it if the connection is unreliable. Decide whether to "
 "select **Erase Flash**. Full erase removes all settings; a merged image can also overwrite "
@@ -4373,11 +4169,7 @@ msgstr ""
 msgid "The **opendot Wi-Fi Camera** page opens and the picture starts automatically."
 msgstr "A página **opendot Câmera Wi-Fi** é aberta e a imagem começa automaticamente."
 
-#: ../../kits/kit11/connections.md:55
-msgid "The 11-item kit base assembly with the display, microphone, amplifier and speaker connected."
-msgstr "Conjunto básico do kit 11 com display, microfone, amplificador e alto-falante conectados."
-
-#: ../../kits/kit11/connections.md:66
+#: ../../kits/kit11/connections.md:74
 msgid ""
 "The 11-item kit is shipped with **Project 5 integrated firmware installed**. Connect the **RGB "
 "strip, SG90 servo and DHT11** as shown in the complete wiring diagram below. Keep the camera "
@@ -4418,10 +4210,6 @@ msgstr ""
 "A Shield é uma placa de expansão e distribuição de energia. A placa-mãe ESP32-S3 executa o "
 "programa; o Shield leva seus sinais para conectores convenientes. Não possui processador Wi-Fi, "
 "câmera ou tomada USB separada."
-
-#: ../../kits/kit7/connections.md:55
-msgid "The assembled 7-item kit with the display, microphone, amplifier and speaker connected."
-msgstr "O kit de item 7 montado com display, microfone, amplificador e alto-falante conectados."
 
 #: ../../kits/kit7/functions.md:7
 msgid ""
@@ -4502,15 +4290,6 @@ msgstr ""
 "selecionado da conta suporta imagens. Uma questão de imagem estática não é o modo de exibição "
 "contínua da câmera. Aponte a câmera apenas para a cena que você pretende enviar ao serviço "
 "escolhido e verifique você mesmo a resposta."
-
-msgid ""
-"The camera may arrive already connected. If its ribbon is straight and securely locked, leave it "
-"fitted and continue with **B. Fit the mainboard** below. The animation shows how to connect it "
-"when installation is needed."
-msgstr ""
-"A câmera pode vir conectada de fábrica. Se o cabo flat estiver reto e bem travado, mantenha-o "
-"instalado e siga para **B. Encaixe a placa principal** abaixo. A animação mostra como conectar a "
-"câmera quando necessário."
 
 #: ../../kits/kit11/hardware.md:187 ../../kits/kit3/hardware.md:187 ../../kits/kit4/hardware.md:187
 #: ../../kits/kit7/hardware.md:187
@@ -4609,7 +4388,7 @@ msgstr ""
 msgid "The kit screen shows Activation, xiaozhi.me and a six-digit device activation code."
 msgstr "A tela do kit mostra Ativação, xiaozhi.me e um código de ativação do dispositivo de seis dígitos."
 
-#: ../../kits/kit4/connections.md:35
+#: ../../kits/kit4/connections.md:38
 msgid ""
 "The labels SCL/SDA are SPI signals on this display. Remove the TF card because GPIO38/39/40 "
 "overlap with the display/audio projects. Do not use the mainboard's native USB port: GPIO19/20 "
@@ -4631,6 +4410,15 @@ msgstr ""
 msgid "The marked controls show the verification and sign-in sequence."
 msgstr "Os controles marcados mostram a sequência de verificação e login."
 
+#: ../../kits/kit11/firmware.md:29
+msgid ""
+"The onboard RGB and the strip’s first pixel share GPIO48 and blink together. Your first RGB strip"
+" command takes priority and stops the status blink until the next restart."
+msgstr ""
+"O RGB integrado e o primeiro LED da fita compartilham GPIO48 e piscam juntos. O primeiro comando "
+"de controle da fita RGB tem prioridade e interrompe a indicação intermitente até a próxima "
+"reinicialização."
+
 #: ../../kits/kit11/firmware.md:25
 msgid ""
 "The online and offline tools install the same merged BIN at offset **0x0**. The LCD on LCD2/BL38,"
@@ -4641,7 +4429,7 @@ msgstr ""
 "LCD2/BL38, áudio, fita da câmera GC0308 e botão GPIO0 BOOT permanecem fixos. A câmera é "
 "inicializada apenas nos Projetos 3 e 5; DHT11 é inicializado apenas no Projeto 5."
 
-#: ../../kits/kit3/firmware.md:192
+#: ../../kits/kit3/firmware.md:196
 msgid ""
 "The preview is **320 × 240 color** at JPEG quality 60. HTTP GET **/** serves the page, "
 "**/stream** provides continuous MJPEG on port 81, **/status** reports the stream frame counter "
@@ -4678,18 +4466,8 @@ msgstr ""
 "placa. Mantenha as cargas externas dentro da capacidade real de fornecimento e térmica. Use uma "
 "fonte 5 V regulada separada para SG90 e fita RGB, com aterramento comum."
 
-#: ../../kits/kit11/firmware.md:153
-msgid ""
-"The screenshot below was captured with the factory file's original name, `opendot-"
-"aiot11-rgb.bin`. The downloadable Project 5 file uses the Project 5 name and contains the same "
-"verified bytes."
-msgstr ""
-"A captura de tela abaixo foi capturada com o nome original do arquivo de fábrica, `opendot-"
-"aiot11-rgb.bin`. O arquivo do Projeto 5 para download usa o nome do Projeto 5 e contém os mesmos "
-"bytes verificados."
-
-#: ../../kits/kit11/firmware.md:169 ../../kits/kit3/firmware.md:157 ../../kits/kit4/firmware.md:155
-#: ../../kits/kit7/firmware.md:155
+#: ../../kits/kit11/firmware.md:175 ../../kits/kit3/firmware.md:161 ../../kits/kit4/firmware.md:159
+#: ../../kits/kit7/firmware.md:159
 msgid ""
 "The separate **ERASE** action removes all flash contents. Use it only when you intend a clean "
 "recovery and have recorded settings you need. Close the online flasher and other serial monitors "
@@ -4712,7 +4490,7 @@ msgstr ""
 "visualização usa SPI 40 MHz, uma rotação de imagem em graus 180 e um deslocamento do controlador "
 "de linha 80 correspondente a este painel."
 
-#: ../../kits/kit7/firmware.md:189
+#: ../../kits/kit7/firmware.md:193
 msgid ""
 "The supplied build uses English resources, the Hi ESP wake model and the GC0308 board "
 "configuration. Do not substitute an older OV3660 camera project."
@@ -4734,6 +4512,16 @@ msgid "The three supplied items are enough for AP Camera; your phone or computer
 msgstr ""
 "Os três itens fornecidos são suficientes para AP Camera; seu telefone ou computador é o "
 "visualizador."
+
+#: ../../kits/kit11/firmware.md:159
+msgid ""
+"The workflow screenshot below uses the earlier filename `opendot-aiot11-rgb.bin`. For the current"
+" integrated factory application, select the downloaded `opendot-aiot11-project5.bin` listed "
+"above."
+msgstr ""
+"A captura do procedimento abaixo usa o nome anterior `opendot-aiot11-rgb.bin`. Para o aplicativo "
+"integrado de fábrica atual, selecione o arquivo baixado `opendot-aiot11-project5.bin` indicado "
+"acima."
 
 #: ../../kits/kit11/hardware.md:118 ../../kits/kit3/hardware.md:118 ../../kits/kit4/hardware.md:118
 #: ../../kits/kit7/hardware.md:118
@@ -4789,16 +4577,15 @@ msgstr ""
 "documentado pelo [Driver da câmera "
 "Expressif](https://components.espressif.com/components/espressif/esp32-camera/versions/2.1.8/readme)."
 
-#: ../../kits/kit11/firmware.md:162
+#: ../../kits/kit11/firmware.md:122
 msgid ""
-"This actual screenshot shows the Project 5 factory file under its original name; the downloaded "
-"Project 5 image is byte-identical. For Projects 1–4, select the matching filename in the table "
-"above; the merged-image address, port and baud steps are the same."
+"This earlier COM9 capture illustrates 100%, Flash write verified, and Flashing complete. Select "
+"the current version listed above before writing. Projects 1–4 use the same write and verification"
+" sequence with their own firmware selection and wiring."
 msgstr ""
-"Esta captura de tela real mostra o arquivo de fábrica do Projeto 5 com seu nome original; a "
-"imagem baixada do Projeto 5 é idêntica em bytes. Para Projetos 1–4, selecione o nome do arquivo "
-"correspondente na tabela acima; o endereço da imagem mesclada, a porta e as etapas de transmissão"
-" são iguais."
+"Esta captura anterior em COM9 ilustra 100%, Flash write verified e Flashing complete. Antes de "
+"gravar, selecione a versão atual indicada acima. Os Project 1–4 usam a mesma sequência de "
+"gravação e verificação com o firmware e a ligação correspondentes."
 
 #: ../../kits/kit11/hardware.md:3
 msgid ""
@@ -4836,6 +4623,16 @@ msgstr ""
 msgid "This kit"
 msgstr "Este kit"
 
+#: ../../kits/kit11/firmware.md:168
+msgid ""
+"This workflow screenshot shows the earlier factory filename. Select the current Project 5 "
+"download, or the matching Project 1–4 file from the table above. The merged-image address, port "
+"and baud steps are the same."
+msgstr ""
+"Esta captura do procedimento mostra o nome anterior do arquivo de fábrica. Selecione o download "
+"atual do Project 5 ou o arquivo correspondente dos Project 1–4 na tabela acima. O endereço da "
+"imagem unificada e as etapas de seleção da porta e da velocidade são os mesmos."
+
 #: ../../kits/kit11/hardware.md:22 ../../kits/kit3/hardware.md:22 ../../kits/kit4/hardware.md:22
 #: ../../kits/kit7/hardware.md:22
 msgid "Through the mainboard USB-C interface"
@@ -4852,7 +4649,7 @@ msgstr ""
 "Dois grupos de conectores SPI de pinos 8; sinais de dados/controle compartilhados, diferentes "
 "pinos de luz de fundo"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "Two speaker leads"
 msgstr "Dois cabos de alto-falante"
 
@@ -4901,20 +4698,13 @@ msgstr "Módulo ultrassônico, variante compatível com 3.3–5 V"
 msgid "Ultrasonic sensor only: TRIG48, ECHO46, 3V3, G"
 msgstr "Somente sensor ultrassônico: TRIG48, ECHO46, 3V3, G"
 
-msgid ""
-"Unplug USB before adding these jumper wires. Reconnect USB only after checking all nine "
-"connections."
-msgstr ""
-"Desconecte o USB antes de adicionar estes fios jumper. Reconecte o USB somente após verificar "
-"todas as nove conexões."
-
 #: ../../kits/kit3/functions.md:22 ../../kits/kit3/functions.md:27
 msgid "Use CH343 USB-C. Release BOOT before pressing RESET to start the installed application."
 msgstr "Utilize CH343 USB-C. Solte BOOT antes de pressionar RESET para iniciar o aplicativo instalado."
 
-#: ../../kits/kit11/firmware.md:32 ../../kits/kit11/firmware.md:37 ../../kits/kit3/firmware.md:25
-#: ../../kits/kit3/firmware.md:30 ../../kits/kit4/firmware.md:23 ../../kits/kit4/firmware.md:28
-#: ../../kits/kit7/firmware.md:23 ../../kits/kit7/firmware.md:28
+#: ../../kits/kit11/firmware.md:38 ../../kits/kit11/firmware.md:43 ../../kits/kit3/firmware.md:29
+#: ../../kits/kit3/firmware.md:34 ../../kits/kit4/firmware.md:27 ../../kits/kit4/firmware.md:32
+#: ../../kits/kit7/firmware.md:27 ../../kits/kit7/firmware.md:32
 msgid "Use CH343 for either installation method; BOOT and RESET are used only if download mode is needed."
 msgstr ""
 "Use CH343 para qualquer método de instalação; BOOT e RESET serão usados somente se o modo de "
@@ -4941,8 +4731,8 @@ msgstr ""
 "No primeiro teste, use apenas uma fonte de alimentação. Não conecte o USB e a fonte DC externa ao"
 " mesmo tempo sem verificar o circuito de isolamento de alimentação da placa."
 
-#: ../../kits/kit11/connections.md:26 ../../kits/kit4/connections.md:22
-#: ../../kits/kit7/connections.md:26
+#: ../../kits/kit11/connections.md:30 ../../kits/kit4/connections.md:25
+#: ../../kits/kit7/connections.md:30
 msgid ""
 "Use the connector row marked **LCD2**, whose backlight pin is **GPIO38**. Match each signal name "
 "instead of relying on wire color or reversing an eight-pin connector."
@@ -4958,12 +4748,12 @@ msgstr ""
 "Use o código de ativação atual de seis dígitos em seu próprio dispositivo. O código nesta imagem "
 "é um exemplo."
 
-#: ../../kits/kit11/connections.md:28 ../../kits/kit7/connections.md:28
+#: ../../kits/kit11/connections.md:34 ../../kits/kit7/connections.md:34
 msgid "Use the following table to connect the LCD, microphone, amplifier and speaker."
 msgstr "Use a tabela a seguir para conectar o LCD, microfone, amplificador e alto-falante."
 
-#: ../../kits/kit11/connections.md:47 ../../kits/kit11/connections.md:52
-#: ../../kits/kit7/connections.md:47 ../../kits/kit7/connections.md:52
+#: ../../kits/kit11/connections.md:53 ../../kits/kit11/connections.md:58
+#: ../../kits/kit7/connections.md:53 ../../kits/kit7/connections.md:58
 msgid "Use the named microphone and amplifier headers. Keep the display on LCD2 / BL38."
 msgstr "Use os conectores de microfone e amplificador nomeados. Mantenha o display em LCD2 / BL38."
 
@@ -5009,12 +4799,12 @@ msgstr "Usado para"
 msgid "User controls"
 msgstr "Controles de usuário"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit4/connections.md:12
-#: ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit4/connections.md:15
+#: ../../kits/kit7/connections.md:14
 msgid "VCC"
 msgstr "CCV"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "VDD / GND"
 msgstr "VDD/GND"
 
@@ -5039,7 +4829,7 @@ msgstr ""
 msgid "Voice works but camera/tools do not"
 msgstr "A voz funciona, mas a câmera/ferramentas não"
 
-#: ../../kits/kit11/connections.md:12 ../../kits/kit7/connections.md:12
+#: ../../kits/kit11/connections.md:14 ../../kits/kit7/connections.md:14
 msgid "WS / SCK / SD"
 msgstr "WS/SCK/SD"
 
@@ -5048,8 +4838,8 @@ msgstr "WS/SCK/SD"
 msgid "WS2812 on GPIO48; shared with the external strip in the 11-item firmware"
 msgstr "WS2812 em GPIO48; compartilhado com a faixa externa no firmware do item 11"
 
-#: ../../kits/kit11/firmware.md:55 ../../kits/kit3/firmware.md:55 ../../kits/kit4/firmware.md:53
-#: ../../kits/kit7/firmware.md:53
+#: ../../kits/kit11/firmware.md:61 ../../kits/kit3/firmware.md:59 ../../kits/kit4/firmware.md:57
+#: ../../kits/kit7/firmware.md:57
 msgid ""
 "Wait for **Firmware verified**; the site checks file size and SHA-256. Click **Connect** under "
 "Device Actions. Choose the real CH343 port in the browser prompt and confirm. A COM number such "
@@ -5111,8 +4901,8 @@ msgstr ""
 "Internet antes de abrir o console da nuvem novamente. A senha do roteador e a senha da conta "
 "XiaoZhi são credenciais diferentes."
 
-#: ../../kits/kit11/firmware.md:107 ../../kits/kit3/firmware.md:107 ../../kits/kit4/firmware.md:105
-#: ../../kits/kit7/firmware.md:105
+#: ../../kits/kit11/firmware.md:113 ../../kits/kit3/firmware.md:111 ../../kits/kit4/firmware.md:109
+#: ../../kits/kit7/firmware.md:109
 msgid ""
 "Wait for the final **Flashing complete! Write verified** message or the verified/manual-reset "
 "instruction. A progress percentage alone is not completion. Before writing, the installer checks "
@@ -5155,7 +4945,7 @@ msgstr ""
 "Exemplo de conversa sobre o clima. Os valores da arte são exemplos, não uma captura de sensor "
 "local."
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "What it does"
 msgstr "O que isso faz"
 
@@ -5188,6 +4978,8 @@ msgstr "Sem fio"
 msgid "With power disconnected, inspect the camera ribbon and latch"
 msgstr "Com a energia desconectada, inspecione a fita e a trava da câmera"
 
+#: ../../kits/kit11/connections.md:9 ../../kits/kit3/connections.md:9 ../../kits/kit4/connections.md:9
+#: ../../kits/kit7/connections.md:9
 msgid "With power disconnected, open the camera connector latch."
 msgstr "Com a alimentação desligada, abra a trava do conector da câmera."
 
@@ -5252,7 +5044,7 @@ msgstr ""
 msgid "YUV/YCbCr422, raw Bayer, RGB565, grayscale"
 msgstr "YUV/YCbCr422, Bayer bruto, RGB565, escala de cinza"
 
-#: ../../kits/kit11/connections.md:81
+#: ../../kits/kit11/connections.md:113
 msgid ""
 "You can **skip Projects 1–4** for this first experience. Projects 1–4 are optional standalone "
 "tests for individual peripherals and camera/servo functions. We provide their source code so you "
@@ -5264,7 +5056,7 @@ msgstr ""
 "código-fonte para que você possa aprender como cada função funciona e modificá-la para seus "
 "próprios projetos; consulte [Etapa 4 – downloads de firmware e fontes](firmware.md)."
 
-#: ../../kits/kit11/firmware.md:185
+#: ../../kits/kit11/firmware.md:191
 msgid ""
 "You do not need to compile to use the factory firmware or a prebuilt BIN. For development, "
 "download the complete source ZIP above, retain its bundled components, models, display assets and"
@@ -5274,7 +5066,7 @@ msgstr ""
 "desenvolvimento, baixe o ZIP de origem completo acima, guarde seus componentes incluídos, "
 "modelos, ativos de exibição e avisos de licença e instale ESP-IDF **6.1.x** separadamente."
 
-#: ../../kits/kit4/firmware.md:171 ../../kits/kit7/firmware.md:171
+#: ../../kits/kit4/firmware.md:175 ../../kits/kit7/firmware.md:175
 msgid ""
 "You do not need to compile to use the factory program or the prebuilt BIN. For development, "
 "download the complete source ZIP above, keep its bundled components/resources/licenses, and "
@@ -5300,30 +5092,31 @@ msgstr "Seu kit de itens 4. Combine essas peças com o pacote que você recebeu.
 msgid "Your 7-item kit. Match these parts with the package you received."
 msgstr "Seu kit de itens 7. Combine essas peças com o pacote que você recebeu."
 
+#: ../../kits/kit3/firmware.md
+msgid ""
+"[Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip)"
+msgstr ""
+"[Baixe o ZIP da fonte](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip)"
+
 #: ../../kits/kit4/firmware.md
 msgid ""
 "[Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.0.0/ESP32S3_Camera_Live_Preview_v1.0.0.zip)"
+"shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip)"
 msgstr ""
 "[Baixe o ZIP da fonte](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.0.0/ESP32S3_Camera_Live_Preview_v1.0.0.zip)"
+"shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip)"
 
 #: ../../kits/kit7/firmware.md
 msgid ""
 "[Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.0.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.3.zip)"
+"shield/releases/download/v1.6.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip)"
 msgstr ""
 "[Baixe o ZIP da fonte](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.0.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.3.zip)"
+"shield/releases/download/v1.6.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip)"
 
-#: ../../kits/kit3/firmware.md
-msgid ""
-"[Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip)"
-msgstr ""
-"[Baixe o ZIP da fonte](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip)"
-
+#: ../../kits/kit11/connections.md:22 ../../kits/kit7/connections.md:22
 msgid ""
 "[Open the animation with playback controls](../../_static/assembly/camera-and-shield-"
 "install-v3.mp4)."
@@ -5331,6 +5124,7 @@ msgstr ""
 "[Abra a animação com controles de reprodução](../../_static/assembly/camera-and-shield-"
 "install-v3.mp4)."
 
+#: ../../kits/kit11/connections.md:69
 msgid ""
 "[Open the animation with playback controls](../../_static/assembly/kit11-step22-display-"
 "audio-v1.mp4)."
@@ -5338,15 +5132,15 @@ msgstr ""
 "[Abra a animação com controles de reprodução](../../_static/assembly/kit11-step22-display-"
 "audio-v1.mp4)."
 
+#: ../../kits/kit3/connections.md:22
 msgid "[Open the animation with playback controls](../../_static/assembly/kit3-assembly-v1.mp4)."
 msgstr "[Abra a animação com controles de reprodução](../../_static/assembly/kit3-assembly-v1.mp4)."
 
+#: ../../kits/kit4/connections.md:23
 msgid "[Open the animation with playback controls](../../_static/assembly/kit4-assembly-v1.mp4)."
 msgstr "[Abra a animação com controles de reprodução](../../_static/assembly/kit4-assembly-v1.mp4)."
 
-msgid "[Open the animation with playback controls](../../_static/assembly/kit7-assembly-v1.mp4)."
-msgstr "[Abra a animação com controles de reprodução](../../_static/assembly/kit7-assembly-v1.mp4)."
-
+#: ../../kits/kit7/connections.md:69
 msgid ""
 "[Open the animation with playback controls](../../_static/assembly/kit7-step22-display-audio-"
 "usb-v1.mp4)."
@@ -5354,13 +5148,7 @@ msgstr ""
 "[Abra a animação com controles de reprodução](../../_static/assembly/kit7-step22-display-audio-"
 "usb-v1.mp4)."
 
-msgid ""
-"[Open the wiring animation with playback controls](../../_static/assembly/kit11-sensor-"
-"wiring-v1.mp4)."
-msgstr ""
-"[Abra a animação de conexão com controles de reprodução](../../_static/assembly/kit11-sensor-"
-"wiring-v1.mp4)."
-
+#: ../../kits/kit11/connections.md:86
 msgid ""
 "[Open the wiring animation with playback controls](../../_static/assembly/kit11-step23-sensors-"
 "usb-v1.mp4)."
@@ -5368,17 +5156,7 @@ msgstr ""
 "[Abra a animação de conexão com controles de reprodução](../../_static/assembly/kit11-step23"
 "-sensors-usb-v1.mp4)."
 
-msgid "[Open this animation with playback controls](../../_static/assembly/camera-ribbon-install.mp4)."
-msgstr ""
-"[Abra esta animação com controles de reprodução](../../_static/assembly/camera-ribbon-"
-"install.mp4)."
-
-msgid "[Open this animation with playback controls](../../_static/assembly/mainboard-shield-install.mp4)."
-msgstr ""
-"[Abra esta animação com controles de reprodução](../../_static/assembly/mainboard-shield-"
-"install.mp4)."
-
-#: ../../kits/kit11/firmware.md:46
+#: ../../kits/kit11/firmware.md:52
 msgid ""
 "[Project 1 — RGB strip](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project1)."
@@ -5386,7 +5164,7 @@ msgstr ""
 "[Projeto 1 — fita RGB](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project1)."
 
-#: ../../kits/kit11/firmware.md:47
+#: ../../kits/kit11/firmware.md:53
 msgid ""
 "[Project 2 — Servo](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project2)."
@@ -5394,7 +5172,7 @@ msgstr ""
 "[Projeto 2 - Servo](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project2)."
 
-#: ../../kits/kit11/firmware.md:48
+#: ../../kits/kit11/firmware.md:54
 msgid ""
 "[Project 3 — Camera conversation + servo](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project3)."
@@ -5402,7 +5180,7 @@ msgstr ""
 "[Projeto 3 — Conversa de câmera + servo](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project3)."
 
-#: ../../kits/kit11/firmware.md:49
+#: ../../kits/kit11/firmware.md:55
 msgid ""
 "[Project 4 — Ultrasonic sensor](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project4)."
@@ -5410,7 +5188,7 @@ msgstr ""
 "[Projeto 4 — Sensor ultrassônico](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project4)."
 
-#: ../../kits/kit11/firmware.md:50
+#: ../../kits/kit11/firmware.md:56
 msgid ""
 "[Project 5 — Integrated factory firmware](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project5)."
@@ -5418,47 +5196,47 @@ msgstr ""
 "[Projeto 5 — Firmware de fábrica integrado](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit11&demo=aiot11-project5)."
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid "`aiot_peripherals.h / .cc`"
 msgstr "`aiot_peripherals.h / .cc`"
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid "`compact_wifi_board_s3cam.cc`"
 msgstr "`compact_wifi_board_s3cam.cc`"
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid "`main/boards/gotry-shield-aiot11/config.h`"
 msgstr "`main/boards/gotry-shield-aiot11/config.h`"
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "`opendot-aiot11-project1.bin`"
 msgstr "`opendot-aiot11-project1.bin`"
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "`opendot-aiot11-project2.bin`"
 msgstr "`opendot-aiot11-project2.bin`"
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "`opendot-aiot11-project3.bin`"
 msgstr "`opendot-aiot11-project3.bin`"
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "`opendot-aiot11-project4.bin`"
 msgstr "`opendot-aiot11-project4.bin`"
 
-#: ../../kits/kit11/firmware.md:129
+#: ../../kits/kit11/firmware.md:135
 msgid "`opendot-aiot11-project5.bin` (the preinstalled Project 5 release)"
 msgstr "`opendot-aiot11-project5.bin` (a versão pré-instalada do Projeto 5)"
 
-#: ../../kits/kit11/firmware.md:171
+#: ../../kits/kit11/firmware.md:177
 msgid "`sensor_decode.h`"
 msgstr "`sensor_decode.h`"
 
-#: ../../kits/kit4/firmware.md:157
+#: ../../kits/kit4/firmware.md:161
 msgid "app_main"
 msgstr "app_main"
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "components"
 msgstr "componentes"
 
@@ -5470,35 +5248,35 @@ msgstr "visualização da câmera ao vivo"
 msgid "local Wi-Fi browser camera"
 msgstr "câmera do navegador Wi-Fi local"
 
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit7/firmware.md:161
 msgid "main/application.*"
 msgstr "principal/aplicativo.*"
 
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit7/firmware.md:161
 msgid "main/boards/bread-compact-wifi-s3cam/config.h"
 msgstr "main/boards/bread-compact-wifi-s3cam/config.h"
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "main/index.html"
 msgstr "principal/index.html"
 
-#: ../../kits/kit4/firmware.md:157
+#: ../../kits/kit4/firmware.md:161
 msgid "main/main.cc — InitializeCamera"
 msgstr "main/main.cc — InicializarCamera"
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "main/main.cc — initialize_camera / capture_jpeg"
 msgstr "main/main.cc — inicialize_camera / capture_jpeg"
 
-#: ../../kits/kit7/firmware.md:157
+#: ../../kits/kit7/firmware.md:161
 msgid "main/mcp_server.*"
 msgstr "principal/mcp_server.*"
 
-#: ../../kits/kit3/firmware.md:159 ../../kits/kit4/firmware.md:157
+#: ../../kits/kit3/firmware.md:163 ../../kits/kit4/firmware.md:161
 msgid "sdkconfig.defaults / partitions.csv"
 msgstr "sdkconfig.defaults/partições.csv"
 
-#: ../../kits/kit3/firmware.md:159
+#: ../../kits/kit3/firmware.md:163
 msgid "start_ap / start_web / stream_handler"
 msgstr "start_ap/start_web/stream_handler"
 
@@ -5506,7 +5284,7 @@ msgstr "start_ap/start_web/stream_handler"
 msgid "voice and camera conversation"
 msgstr "conversa por voz e câmera"
 
-#: ../../kits/kit11/connections.md:76
+#: ../../kits/kit11/connections.md:96
 #, python-brace-format
 msgid ""
 "{download}`Open the full-resolution Project 5 wiring diagram "

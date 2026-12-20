@@ -9,12 +9,16 @@ If this application is already installed, use [Step 3](functions.md). Installing
 | Item | This kit |
 |---|---|
 | Application | local Wi-Fi browser camera |
-| Version | 1.3.0-apcam |
+| Version | 1.4.0-apcam |
 | Target | ESP32-S3 N16R8, GC0308 |
 | Firmware | {download}`opendot-ap-camera.bin <../../_static/downloads/opendot-ap-camera.bin>` |
 | Write address | **0x0**, merged image |
 | Hash manifest | {download}`SHA256SUMS.txt <../../_static/downloads/SHA256SUMS.txt>` |
-| Complete source | [Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip) |
+| Complete source | [Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip) |
+
+```{tip}
+After Wi-Fi is ready, the onboard RGB slowly blinks **blue** if no usable camera is detected, or **purple** after the camera captures a valid frame. Both colors use **50% brightness**, **1 second on / 1 second off**.
+```
 
 ## 4.2 Method A — Install online with opendot
 
@@ -32,7 +36,7 @@ Use CH343 for either installation method; BOOT and RESET are used only if downlo
 
 ### A2. Select this device, firmware and version
 
-Open [the preselected 3-item opendot installer](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit3&demo=ap-camera). In Flash Pipeline, confirm your package picture under **Select device**, the matched **Firmware**, and version **1.3.0-apcam**. Open Version Notes to review the hardware requirements.
+Open [the preselected 3-item opendot installer](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit3&demo=ap-camera). In Flash Pipeline, confirm your package picture under **Select device**, the matched **Firmware**, and version **1.4.0-apcam**. Open Version Notes to review the hardware requirements.
 
 ```{figure} ../../_static/annotated/opendot-device-kit3.svg
 :alt: Choose this kit by its package picture.
@@ -170,7 +174,7 @@ Press RESET with BOOT released. Return to [Step 3](functions.md) and repeat this
 
 ## 4.4 Understand and build the complete source
 
-Download [ESP32S3_AP_Camera_v1.3.0.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.4.0/ESP32S3_AP_Camera_v1.3.0.zip). It contains the application, English web UI, camera/JPEG dependencies and licenses. ESP-IDF **6.1.x** and its compiler are installed separately.
+Download [ESP32S3_AP_Camera_v1.4.0.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip). It contains the application, English web UI, camera/JPEG dependencies and licenses. ESP-IDF **6.1.x** and its compiler are installed separately.
 
 Extract the entire archive to a short path, for example **C:\esp\opendot_ap_camera**. In an activated ESP-IDF terminal:
 

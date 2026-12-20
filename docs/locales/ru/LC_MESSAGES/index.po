@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: opendot ESP32-S3 CAM Kits VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-17 00:00+0000\n"
-"PO-Revision-Date: 2026-12-17 00:00+0000\n"
+"POT-Creation-Date: 2026-12-20 00:00+0000\n"
+"PO-Revision-Date: 2026-12-20 00:00+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
 "Language-Team: ru <LL@li.org>\n"
@@ -19,6 +19,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#: ../../index.md:52
+msgid "**[Firmware and complete source downloads](firmware-downloads.md)**"
+msgstr "**[Загрузка прошивок и полного исходного кода](firmware-downloads.md)**"
 
 #: ../../index.md:41
 msgid "11 items"
@@ -60,7 +64,7 @@ msgstr "Требуется дополнительный экран"
 msgid "Camera live view on ST7789"
 msgstr "Просмотр с камеры в режиме реального времени на ST7789"
 
-#: ../../index.md:67
+#: ../../index.md:63
 msgid "Choose your kit"
 msgstr "Выберите свой набор"
 
@@ -80,32 +84,13 @@ msgstr ""
 "Подключите своего помощника к Wi-Fi и XiaoZhi, разговаривайте с ним и спрашивайте о реальных "
 "объектах."
 
+#: ../../index.md:5
 msgid ""
 "Each kit has its own complete four-step path: **1. Hardware specifications → 2. Hardware "
 "connections → 3. Function tests → 4. Firmware restoration and source**."
 msgstr ""
 "Для каждого набора предусмотрены четыре полных шага: **1. Характеристики оборудования → 2. "
 "Подключение оборудования → 3. Проверка функций → 4. Восстановление прошивки и исходный код**."
-
-#: ../../index.md:5
-msgid ""
-"Each kit has its own complete four-step path: **1. Hardware specifications → 2. Hardware "
-"connections → 3. Function tests → 4. Firmware restoration and source**. Kits 4, 7 and 11 ship "
-"with firmware already installed. Use Steps 1–3 first; Step 4 is for recovery or development."
-msgstr ""
-"Каждый набор содержит полный курс из четырёх шагов: **1. Характеристики оборудования → 2. "
-"Подключение → 3. Проверка функций → 4. Восстановление прошивки и исходный код**. Наборы из 4, 7 и"
-" 11 компонентов поставляются с установленной прошивкой. Сначала выполните шаги 1–3; шаг 4 нужен "
-"для восстановления или разработки."
-
-#: ../../index.md:63
-msgid ""
-"Each kit includes its own online/offline flashing instructions and matched source downloads in "
-"Step 4. Select the package above and follow that tutorial in order."
-msgstr ""
-"В шаге 4 каждого набора приведены полные инструкции по прошивке через браузер и с помощью "
-"локальной программы, а также ссылки на соответствующий исходный код. Выберите свой набор выше и "
-"выполняйте шаги по порядку."
 
 #: ../../index.md:41
 msgid "Five selectable project firmwares"
@@ -174,32 +159,6 @@ msgid ""
 msgstr ""
 "Начните с предустановленного проекта 5: голос, камера, RGB-лента, сервопривод и DHT11. Изучите "
 "четыре отдельных проекта, если захотите изучить каждую функцию."
-
-#: ../../index.md:65
-msgid ""
-"The 11-item kit ships with integrated **Project 5**. Its optional Projects 1–4 let you test "
-"individual functions with their own wiring and source code. GPIO48 is used for strip DIN in "
-"Projects 1 and 5, or ultrasonic TRIG in Project 4; connect only the peripherals listed for your "
-"selected project. BOOT remains available. The live-preview and cloud-assistant programs are "
-"separate applications. Installing one replaces the other. In the assistant, a camera question "
-"takes a still image for analysis; the assistant screen does not continuously show the preview "
-"application."
-msgstr ""
-"Набор из 11 компонентов поставляется с интегрированным **проектом 5**. Дополнительные проекты 1–4"
-" предназначены для изучения отдельных функций; для каждого даны своя схема и исходный код. GPIO48"
-" используется как DIN ленты в проектах 1 и 5 либо как TRIG ультразвукового датчика в проекте 4. "
-"Подключайте только модули выбранного проекта. Кнопка BOOT сохраняет свою функцию. Просмотр камеры"
-" на экране и облачный ассистент — отдельные программы: установка одной заменяет другую. Во время "
-"вопроса о камере ассистент делает отдельный снимок для анализа, а не выводит непрерывное видео."
-
-#: ../../index.md:61
-msgid ""
-"The 3-item AP Camera program creates **ESP32S3 CAM** with **no password**. Join its Wi-Fi and "
-"open **http://192.168.4.1**; install the matched program from its Step 4 if needed."
-msgstr ""
-"Приложение AP Camera для набора из 3 компонентов создаёт точку доступа **ESP32S3 CAM** **без "
-"пароля**. Подключитесь к ней и откройте **http://192.168.4.1**. При необходимости сначала "
-"установите соответствующую прошивку по шагу 4."
 
 #: ../../index.md:41
 msgid "What you can use"

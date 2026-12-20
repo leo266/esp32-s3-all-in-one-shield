@@ -4,8 +4,8 @@
  # "Trim" the build. Include the minimal set of components, main, and anything it depends on.
  idf_build_set_property(MINIMAL_BUILD ON)
  
--set(PROJECT_VER "2.5.3")
-+set(PROJECT_VER "2.5.3-aiot11.4")
+-set(PROJECT_VER "2.5.4-factory")
++set(PROJECT_VER "2.5.3-aiot11.5")
  project(xiaozhi)
 --- a/main/CMakeLists.txt
 +++ b/main/CMakeLists.txt
@@ -59,7 +59,7 @@
 +rsource "boards/gotry-shield-aiot11/Kconfig.projbuild"
 --- a/build.ps1
 +++ b/build.ps1
-@@ -1,20 +1,17 @@
+@@ -1,24 +1,20 @@
 +param([ValidateSet('project1','project2','project3','project4','project5')][string]$Variant = 'project5')
  $ErrorActionPreference = 'Stop'
  . (Join-Path $PSScriptRoot 'tools\idf_common.ps1')
@@ -75,6 +75,11 @@
 +if ([string]::IsNullOrWhiteSpace($env:CCACHE_DIR)) { $env:CCACHE_DIR = Join-Path $PSScriptRoot '.ccache' }
  Push-Location -LiteralPath $PSScriptRoot
  try {
+-    # Generate before compilation: the upstream ALL target can race C++ sources
+-    # on a clean offline build when this generated header is absent.
++    # Generate before compilation to avoid an upstream clean-build race.
+     & $idf.Python (Join-Path $PSScriptRoot 'scripts\gen_lang.py') --language en-US --output (Join-Path $PSScriptRoot 'main\assets\lang_config.h')
+     if ($LASTEXITCODE -ne 0) { throw 'Language header generation failed' }
 -    & $idf.Python (Join-Path $PSScriptRoot 'scripts\build.py') bread-compact-wifi-s3cam --name xiaozhi-peripheral-control --language en-US --wake-word hiesp
 -    if ($LASTEXITCODE -ne 0) { throw "Canonical XiaoZhi build failed: $LASTEXITCODE" }
 -
@@ -87,7 +92,7 @@
      New-Item -ItemType Directory -Path $firmwarePath -Force | Out-Null
      $images = [ordered]@{
          'bootloader\bootloader.bin' = 'bootloader.bin'
-@@ -22,17 +19,14 @@
+@@ -26,17 +22,14 @@
          'ota_data_initial.bin' = 'ota_data_initial.bin'
          'xiaozhi.bin' = 'xiaozhi.bin'
          'generated_assets.bin' = 'assets.bin'

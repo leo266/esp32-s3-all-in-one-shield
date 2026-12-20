@@ -14,15 +14,21 @@ Project 5 is already installed at the factory. Start with {ref}`Project 5 in Ste
 | **Project 4 — Ultrasonic** | MCP distance measurement | Ultrasonic sensor only: TRIG48, ECHO46, 3V3, G | {download}`opendot-aiot11-project4.bin <../../_static/downloads/opendot-aiot11-project4.bin>` |
 | **Project 5 — Integrated factory firmware** | RGB + servo + DHT11 + GC0308 conversation + regular XiaoZhi dialogue | Strip DIN48 + servo14 + DHT11 DATA3, all 3V3/G | {download}`opendot-aiot11-project5.bin <../../_static/downloads/opendot-aiot11-project5.bin>` |
 
-Project 1–4 binaries are build-verified release images; each focused image has not been separately written and observed on the development kit. The same supplied hardware types were exercised previously using combined firmware. Project 5 keeps the exact factory integrated image that was physically tested and is installed in the shipped kit.
+Project 5 is the current integrated factory release with Wi-Fi/camera status blinking. Projects 1–4 keep their existing focused firmware and wiring; the new status blink applies only to Project 5.
 
 - **Project 1–4 version:** 2.5.3-aiot11.4, ESP32-S3 N16R8 with GC0308.
-- **Project 5 factory version:** 2.5.3-aiot11.3.
+- **Project 5 factory version:** 2.5.3-aiot11.5.
 - **Checksums:** {download}`SHA256SUMS.txt <../../_static/downloads/SHA256SUMS.txt>`.
-- **Complete five-project source:** [ESP32S3_AIoT11_Five_Project_Source.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.5.0/ESP32S3_AIoT11_Five_Project_Source.zip).
+- **Complete five-project source:** [ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip).
 - **Hardware wiring:** [Step 2 — standard Project 5 connections](connections.md); each focused project has its wiring directly in [Step 3](functions.md).
 
 The online and offline tools install the same merged BIN at offset **0x0**. The LCD on LCD2/BL38, audio, GC0308 camera ribbon and GPIO0 BOOT button remain fixed. The camera is initialized only in Projects 3 and 5; DHT11 is initialized only in Project 5.
+```{tip}
+After Wi-Fi is ready, the onboard RGB slowly blinks **blue** if no usable camera is detected, or **purple** after the camera captures a valid frame. Both colors use **50% brightness**, **1 second on / 1 second off**.
+
+The onboard RGB and the strip’s first pixel share GPIO48 and blink together. Your first RGB strip command takes priority and stops the status blink until the next restart.
+```
+
 ## 4.2 Method A — Install online with opendot
 
 ### A1. Prepare the USB connection
@@ -91,7 +97,7 @@ Click **Flash**, read the selected release and connector requirements, select th
 :width: 760px
 :align: center
 
-Review the selected project and wiring notes, select the acknowledgment, then Install. This actual capture used the factory image's former **RGB + servo + DHT11** label; the download is the byte-identical Project 5 factory image. The current selector uses the **Project 1–5** labels listed above.
+Review the selected project and wiring notes, select the acknowledgment, then Install. This workflow screenshot uses the earlier **RGB + servo + DHT11** label. Select **Project 5**, version **2.5.3-aiot11.5**, for the current integrated factory application.
 ```
 
 ```{figure} ../../_static/annotated/opendot-progress.svg
@@ -113,7 +119,7 @@ Allow the automatic reset or press RESET with BOOT released if requested. Then r
 :width: 760px
 :align: center
 
-Actual COM9 write of the factory image version 2.5.3-aiot11.3: 100%, Flash write verified, and Flashing complete. This same image is now listed as **Project 5**. Projects 1–4 use the same write and verification sequence with their own firmware selection and wiring.
+This earlier COM9 capture illustrates 100%, Flash write verified, and Flashing complete. Select the current version listed above before writing. Projects 1–4 use the same write and verification sequence with their own firmware selection and wiring.
 ```
 
 ## 4.3 Method B — Install offline with ESP Flash Download Tool
@@ -150,7 +156,7 @@ In the first file row, browse to the selected project image, check that row and 
 | Project 4 — Ultrasonic | `opendot-aiot11-project4.bin` |
 | Project 5 — Integrated factory firmware | `opendot-aiot11-project5.bin` (the preinstalled Project 5 release) |
 
-The screenshot below was captured with the factory file's original name, `opendot-aiot11-rgb.bin`. The downloadable Project 5 file uses the Project 5 name and contains the same verified bytes.
+The workflow screenshot below uses the earlier filename `opendot-aiot11-rgb.bin`. For the current integrated factory application, select the downloaded `opendot-aiot11-project5.bin` listed above.
 
 Keep **DoNotChgBin** enabled where available so the image header is preserved. In 3.9.10 and later, SPI mode/speed normally follow the image build settings. Select the actual **COM** port and **460800 BAUD**. The offline screenshot demonstrates the merged-image address and serial settings; always select the filename that matches the project wired in Step 3.
 
@@ -159,7 +165,7 @@ Keep **DoNotChgBin** enabled where available so the image header is preserved. I
 :width: 760px
 :align: center
 
-This actual screenshot shows the Project 5 factory file under its original name; the downloaded Project 5 image is byte-identical. For Projects 1–4, select the matching filename in the table above; the merged-image address, port and baud steps are the same.
+This workflow screenshot shows the earlier factory filename. Select the current Project 5 download, or the matching Project 1–4 file from the table above. The merged-image address, port and baud steps are the same.
 ```
 
 ### B4. Start writing and wait for FINISH

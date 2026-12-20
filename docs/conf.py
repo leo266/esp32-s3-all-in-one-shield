@@ -1,7 +1,7 @@
 project = 'opendot ESP32-S3 CAM Kits'
 author = 'opendot'
 copyright = '2026, opendot'
-release = '1.5.0'
+release = '1.6.0'
 import sys
 from pathlib import Path
 
@@ -28,7 +28,7 @@ html_title = 'opendot ESP32-S3 CAM Kit Tutorials'
 kit_redirects = {
     'guides/assembly': 'index', 'guides/web-flash': 'index',
     'guides/flash': 'index', 'guides/xiaozhi': 'index',
-    'guides/vision': 'index', 'guides/troubleshooting': 'index', 'downloads': 'index',
+    'guides/vision': 'index', 'guides/troubleshooting': 'index', 'downloads': 'firmware-downloads',
     'kits/kit3/basics': 'kits/kit3/functions',
     'kits/kit4/preview': 'kits/kit4/functions',
     'kits/kit7/conversation': 'kits/kit7/functions',

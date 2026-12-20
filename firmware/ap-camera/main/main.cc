@@ -18,6 +18,7 @@
 #include "esp_psram.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
+#include "factory_status_led.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
@@ -29,6 +30,8 @@
 namespace {
 constexpr char kTag[] = "opendot_ap";
 constexpr char kSsid[] = "ESP32S3 CAM";
+FactoryStatusLed factory_led;
+std::atomic<bool> ap_started{false}, web_ready{false};
 constexpr int kWidth = 320;
 constexpr int kHeight = 240;
 constexpr framesize_t kFrameSize = FRAMESIZE_QVGA;
@@ -155,6 +158,7 @@ bool capture_jpeg(uint8_t **jpeg, size_t *length) {
     ++failures;
     ok = false;
   }
+  factory_led.SetCameraReady(ok);
   return ok;
 }
 
@@ -304,6 +308,11 @@ void start_web() {
 }
 
 void wifi_event(void *, esp_event_base_t base, int32_t event, void *data) {
+  if (base == WIFI_EVENT &&
+      (event == WIFI_EVENT_AP_START || event == WIFI_EVENT_AP_STOP)) {
+    ap_started = event == WIFI_EVENT_AP_START;
+    factory_led.SetNetworkReady(ap_started.load() && web_ready.load());
+  }
   if (base == IP_EVENT && event == IP_EVENT_ASSIGNED_IP_TO_CLIENT) {
     ++leases;
     ESP_LOGI(kTag, "DHCP assigned an address to a camera viewer");
@@ -473,6 +482,7 @@ void serial_diagnostics(void *) {
 } // namespace
 
 extern "C" void app_main() {
+  factory_led.Initialize(GPIO_NUM_48);
   esp_err_t error = nvs_flash_init();
   if (error == ESP_ERR_NVS_NO_FREE_PAGES ||
       error == ESP_ERR_NVS_NEW_VERSION_FOUND) {
@@ -488,6 +498,18 @@ extern "C" void app_main() {
   // Keep the hotspot and recovery page available even if the ribbon is loose.
   start_ap();
   start_web();
+  web_ready = true;
+  factory_led.SetNetworkReady(ap_started.load());
+  // Blue means the AP/web application is up. Purple additionally confirms a
+  // real captured/encoded GC0308 frame; a missing camera must still allow blue.
+  uint8_t *probe = nullptr;
+  size_t probe_size = 0;
+  const bool frame_ok = capture_jpeg(&probe, &probe_size);
+  free(probe);
+  factory_led.SetCameraReady(frame_ok);
+  factory_led.SetHardwareReady(true);
+  ESP_LOGI(kTag, "Factory probe: camera=%s; AP/HTTP=%s",
+           frame_ok ? "PASS" : "FAIL", ap_started.load() ? "PASS" : "WAIT");
   if (xTaskCreate(serial_diagnostics, "ap_diagnostics", 8192, nullptr, 3,
                   nullptr) != pdPASS)
     ESP_LOGE(kTag, "Could not start serial diagnostics");

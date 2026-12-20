@@ -1,0 +1,222 @@
+# Portuguese (Brazil) translations for opendot ESP32-S3 CAM Kits.
+# Copyright (C) 2026 opendot
+# This file is distributed under the same license as the opendot ESP32-S3 CAM Kits project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: opendot ESP32-S3 CAM Kits VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-20 00:00+0000\n"
+"PO-Revision-Date: 2026-12-20 00:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pt_BR\n"
+"Language-Team: pt_BR <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../firmware-downloads.md
+msgid "1.1.0"
+msgstr "1.1.0"
+
+#: ../../firmware-downloads.md
+msgid "1.4.0-apcam"
+msgstr "1.4.0-apcam"
+
+#: ../../firmware-downloads.md
+msgid "2.5.3-aiot11.5"
+msgstr "2.5.3-aiot11.5"
+
+#: ../../firmware-downloads.md
+msgid "2.5.4-factory"
+msgstr "2.5.4-factory"
+
+#: ../../firmware-downloads.md:24
+msgid ""
+"After Wi-Fi is ready, the onboard RGB slowly blinks **blue** if no usable camera is detected, or "
+"**purple** after the camera captures a valid frame. Both colors use **50% brightness**, **1 "
+"second on / 1 second off**."
+msgstr ""
+"Quando o Wi-Fi estiver pronto, o RGB integrado pisca lentamente em **azul** se nenhuma câmera "
+"funcional for detectada, ou em **roxo** após a câmera capturar um quadro válido. As duas cores "
+"usam **50% de brilho**, com **1 segundo aceso / 1 segundo apagado**."
+
+#: ../../firmware-downloads.md:26
+msgid ""
+"After the camera captures a valid frame and sends it to the LCD, the onboard RGB slowly blinks "
+"**blue** at **50% brightness**, **1 second on / 1 second off**. This application does not need "
+"Wi-Fi."
+msgstr ""
+"Após a câmera capturar um quadro válido e enviá-lo ao LCD, o RGB integrado pisca lentamente em "
+"**azul**, com **50% de brilho** e **1 segundo aceso / 1 segundo apagado**. Este aplicativo não "
+"precisa de Wi-Fi."
+
+#: ../../firmware-downloads.md:30
+msgid "Check file integrity"
+msgstr "Verifique a integridade dos arquivos"
+
+#: ../../firmware-downloads.md:22
+msgid "Check the startup light"
+msgstr "Verifique o LED de inicialização"
+
+#: ../../firmware-downloads.md:3
+msgid ""
+"Choose the program for your kit. Each source ZIP contains the complete project, required "
+"components, license notices, build scripts and its matching prebuilt firmware."
+msgstr ""
+"Escolha o programa do seu kit. Cada ZIP de código-fonte contém o projeto completo, os componentes"
+" necessários, as licenças, os scripts de compilação e o firmware correspondente já compilado."
+
+#: ../../firmware-downloads.md
+msgid "Complete source"
+msgstr "Código-fonte completo"
+
+#: ../../firmware-downloads.md
+msgid "Current version"
+msgstr "Versão atual"
+
+#: ../../firmware-downloads.md:12
+msgid "Download all four complete source projects"
+msgstr "Baixar os quatro projetos completos de código-fonte"
+
+#: ../../firmware-downloads.md:1
+msgid "Firmware and complete source downloads"
+msgstr "Downloads de firmware e código-fonte completo"
+
+#: ../../firmware-downloads.md
+msgid "Firmware, merged BIN at 0x0"
+msgstr "Firmware: BIN unificado no endereço 0x0"
+
+#: ../../firmware-downloads.md
+msgid "Kit"
+msgstr "Kit"
+
+#: ../../firmware-downloads.md:18
+msgid "Optional 11-item learning projects"
+msgstr "Projetos opcionais de aprendizagem do kit de 11 itens"
+
+#: ../../firmware-downloads.md:16
+msgid ""
+"The combined ZIP contains the four individual source archives listed above. Extract the selected "
+"project completely, then follow that kit’s Step 4 to build it with ESP-IDF 6.1.x. Flash each "
+"merged BIN at **0x0** using the online or offline steps in its tutorial."
+msgstr ""
+"O ZIP combinado contém os quatro arquivos individuais de código-fonte listados acima. Extraia "
+"completamente o projeto escolhido e siga a Etapa 4 do kit para compilá-lo com ESP-IDF 6.1.x. "
+"Grave cada BIN unificado em **0x0**, seguindo as instruções online ou offline do tutorial."
+
+#: ../../firmware-downloads.md:20
+msgid ""
+"The integrated factory application is Project 5. The separate Project 1–4 firmware remains "
+"version **2.5.3-aiot11.4**. Their source is included in the current five-project archive. Choose "
+"the matching wiring and firmware in [11-item Step 3](kits/kit11/functions.md) and [Step "
+"4](kits/kit11/firmware.md)."
+msgstr ""
+"O aplicativo integrado de fábrica é o Project 5. Os firmwares separados dos Project 1–4 mantêm a "
+"versão **2.5.3-aiot11.4**. O código-fonte está incluído no arquivo atual dos cinco projetos. "
+"Escolha a ligação e o firmware correspondentes na [Etapa 3 do kit de 11 "
+"itens](kits/kit11/functions.md) e na [Etapa 4](kits/kit11/firmware.md)."
+
+#: ../../firmware-downloads.md:28
+msgid ""
+"The onboard RGB and the strip’s first pixel share GPIO48 and blink together. Your first RGB strip"
+" command takes priority and stops the status blink until the next restart."
+msgstr ""
+"O RGB integrado e o primeiro LED da fita compartilham GPIO48 e piscam juntos. O primeiro comando "
+"de controle da fita RGB tem prioridade e interrompe a indicação intermitente até a próxima "
+"reinicialização."
+
+#: ../../firmware-downloads.md
+msgid "[11-item kit — Project 5](kits/kit11/firmware.md)"
+msgstr "[Kit de 11 itens — Project 5](kits/kit11/firmware.md)"
+
+#: ../../firmware-downloads.md
+msgid "[3-item kit](kits/kit3/firmware.md)"
+msgstr "[Kit de 3 itens](kits/kit3/firmware.md)"
+
+#: ../../firmware-downloads.md
+msgid "[4-item kit](kits/kit4/firmware.md)"
+msgstr "[Kit de 4 itens](kits/kit4/firmware.md)"
+
+#: ../../firmware-downloads.md
+msgid "[7-item kit](kits/kit7/firmware.md)"
+msgstr "[Kit de 7 itens](kits/kit7/firmware.md)"
+
+#: ../../firmware-downloads.md
+msgid ""
+"[ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip](https://github.com/leo266/esp32-s3-all-"
+"in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip)"
+msgstr ""
+"[ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip](https://github.com/leo266/esp32-s3-all-"
+"in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip)"
+
+#: ../../firmware-downloads.md
+msgid ""
+"[ESP32S3_AP_Camera_v1.4.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip)"
+msgstr ""
+"[ESP32S3_AP_Camera_v1.4.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip)"
+
+#: ../../firmware-downloads.md
+msgid ""
+"[ESP32S3_Camera_Live_Preview_v1.1.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip)"
+msgstr ""
+"[ESP32S3_Camera_Live_Preview_v1.1.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip)"
+
+#: ../../firmware-downloads.md:14
+msgid ""
+"[ESP32S3_Four_Kits_Final_Source_v1.6.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_Four_Kits_Final_Source_v1.6.0.zip)"
+msgstr ""
+"[ESP32S3_Four_Kits_Final_Source_v1.6.0.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_Four_Kits_Final_Source_v1.6.0.zip)"
+
+#: ../../firmware-downloads.md
+msgid ""
+"[ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip)"
+msgstr ""
+"[ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.6.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip)"
+
+#: ../../firmware-downloads.md:34
+msgid "[Open the opendot online installer](https://leo266.github.io/opendot-web-flasher/)."
+msgstr "[Abrir o instalador online opendot](https://leo266.github.io/opendot-web-flasher/)."
+
+#: ../../firmware-downloads.md:32
+#, python-brace-format
+msgid ""
+"{download}`SHA256SUMS.txt <_static/downloads/SHA256SUMS.txt>` lists the firmware and source "
+"archive checksums for this release. The online installer checks the selected firmware’s byte "
+"length and SHA-256 before writing."
+msgstr ""
+"{download}`SHA256SUMS.txt <_static/downloads/SHA256SUMS.txt>` lista as somas de verificação dos "
+"firmwares e arquivos de código-fonte desta versão. O instalador online verifica o tamanho em "
+"bytes e o SHA-256 do firmware selecionado antes da gravação."
+
+#: ../../firmware-downloads.md
+#, python-brace-format
+msgid "{download}`camera-live-preview.bin <_static/downloads/camera-live-preview.bin>`"
+msgstr "{download}`camera-live-preview.bin <_static/downloads/camera-live-preview.bin>`"
+
+#: ../../firmware-downloads.md
+#, python-brace-format
+msgid "{download}`opendot-aiot11-project5.bin <_static/downloads/opendot-aiot11-project5.bin>`"
+msgstr "{download}`opendot-aiot11-project5.bin <_static/downloads/opendot-aiot11-project5.bin>`"
+
+#: ../../firmware-downloads.md
+#, python-brace-format
+msgid "{download}`opendot-ap-camera.bin <_static/downloads/opendot-ap-camera.bin>`"
+msgstr "{download}`opendot-ap-camera.bin <_static/downloads/opendot-ap-camera.bin>`"
+
+#: ../../firmware-downloads.md
+#, python-brace-format
+msgid "{download}`xiaozhi-peripheral-control.bin <_static/downloads/xiaozhi-peripheral-control.bin>`"
+msgstr "{download}`xiaozhi-peripheral-control.bin <_static/downloads/xiaozhi-peripheral-control.bin>`"

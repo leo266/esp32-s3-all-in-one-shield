@@ -1,7 +1,7 @@
 project = 'opendot ESP32-S3 CAM Kits'
 author = 'opendot'
 copyright = '2026, opendot'
-release = '1.6.0'
+release = '1.7.0'
 import sys
 from pathlib import Path
 

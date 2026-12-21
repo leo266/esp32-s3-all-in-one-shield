@@ -163,7 +163,7 @@ void InitializeDisplay() {
   ESP_LOGI(kTag, "ST7789 ready: 240x240, rotation=180, y_gap=%d", kDisplayGapY);
 }
 
-void InitializeCamera() {
+bool InitializeCamera() {
   camera_config_t config = {};
   config.pin_d0 = kCameraD0;
   config.pin_d1 = kCameraD1;
@@ -192,24 +192,35 @@ void InitializeCamera() {
   config.fb_location = CAMERA_FB_IN_PSRAM;
   config.grab_mode = CAMERA_GRAB_LATEST;
 
-  ESP_ERROR_CHECK(esp_camera_init(&config));
+  const esp_err_t result = esp_camera_init(&config);
+  if (result != ESP_OK) {
+    ESP_LOGW(kTag,
+             "Camera unavailable: %s. Application stays running with BLUE "
+             "heartbeat.",
+             esp_err_to_name(result));
+    return false;
+  }
   sensor_t *sensor = esp_camera_sensor_get();
   if (sensor == nullptr) {
     ESP_LOGE(kTag, "Camera sensor handle is null");
-    abort();
+    esp_camera_deinit();
+    return false;
   }
   sensor->set_hmirror(sensor, 0);
   sensor->set_vflip(sensor, 0);
   ESP_LOGI(kTag, "Camera ready: PID=0x%04x, RGB565 240x240, two frame buffers",
            sensor->id.PID);
+  return true;
+}
+
+bool IsUsableFrame(const camera_fb_t *frame) {
+  return frame && frame->buf && frame->format == PIXFORMAT_RGB565 &&
+         frame->width == kDisplayWidth && frame->height == kDisplayHeight &&
+         frame->len >= static_cast<size_t>(kDisplayWidth * kDisplayHeight * 2);
 }
 
 bool DisplayFrame(const camera_fb_t *frame) {
-  if (frame->format != PIXFORMAT_RGB565 || frame->width != kDisplayWidth ||
-      frame->height != kDisplayHeight ||
-      frame->len < static_cast<size_t>(kDisplayWidth * kDisplayHeight * 2)) {
-    ESP_LOGE(kTag, "Unexpected frame: %ux%u format=%d len=%u", frame->width,
-             frame->height, frame->format, static_cast<unsigned>(frame->len));
+  if (!IsUsableFrame(frame)) {
     return false;
   }
 
@@ -256,7 +267,11 @@ extern "C" void app_main() {
   ESP_LOGI(kTag, "Requirement 02: camera live preview");
   ConfigureBootButton();
   InitializeDisplay();
-  InitializeCamera();
+  const bool camera_initialized = InitializeCamera();
+  // No camera is a supported factory-test state. Application readiness is
+  // independent of capture/display success; camera readiness selects the color.
+  factory_led.SetHardwareReady(true);
+  bool camera_frame_ready = false;
 
   uint32_t displayed_frames = 0;
   uint32_t capture_failures = 0;
@@ -266,23 +281,28 @@ extern "C" void app_main() {
 
   while (true) {
     CheckColorModeButton();
-    camera_fb_t *frame = esp_camera_fb_get();
-    if (frame == nullptr) {
-      factory_led.SetHardwareReady(false);
-      ++capture_failures;
-      ESP_LOGW(kTag, "Camera capture failed (%u)", capture_failures);
-      vTaskDelay(pdMS_TO_TICKS(10));
-      continue;
-    }
-
-    if (DisplayFrame(frame)) {
-      factory_led.SetHardwareReady(true);
-      ++displayed_frames;
+    if (camera_initialized) {
+      camera_fb_t *frame = esp_camera_fb_get();
+      camera_frame_ready = IsUsableFrame(frame);
+      factory_led.SetCameraReady(camera_frame_ready);
+      if (!camera_frame_ready) {
+        ++capture_failures;
+        ESP_LOGW(kTag, "Camera capture invalid or unavailable (%u)",
+                 capture_failures);
+        vTaskDelay(pdMS_TO_TICKS(10));
+      } else if (DisplayFrame(frame)) {
+        ++displayed_frames;
+      } else {
+        ++display_failures;
+      }
+      if (frame != nullptr) {
+        esp_camera_fb_return(frame);
+      }
     } else {
-      factory_led.SetHardwareReady(false);
-      ++display_failures;
+      // Do not call the camera driver after a failed initialization. The
+      // application and status task remain alive until the next power cycle.
+      vTaskDelay(pdMS_TO_TICKS(100));
     }
-    esp_camera_fb_return(frame);
 
     const int64_t now_us = esp_timer_get_time();
     if (now_us - report_start_us >= 5000000) {
@@ -290,10 +310,11 @@ extern "C" void app_main() {
           static_cast<float>(now_us - report_start_us) / 1000000.0f;
       const float fps =
           static_cast<float>(displayed_frames - report_start_frames) / seconds;
-      ESP_LOGI(
-          kTag,
-          "Live preview: %.1f FPS, frames=%u, capture_errors=%u, lcd_errors=%u",
-          fps, displayed_frames, capture_failures, display_failures);
+      ESP_LOGI(kTag,
+               "Live preview: %.1f FPS, frames=%u, capture_errors=%u, "
+               "lcd_errors=%u, camera=%s",
+               fps, displayed_frames, capture_failures, display_failures,
+               camera_frame_ready ? "ready" : "unavailable");
       report_start_us = now_us;
       report_start_frames = displayed_frames;
     }

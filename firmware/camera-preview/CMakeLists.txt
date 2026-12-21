@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
 
-# This delivery includes its two external components as local source.
+# This delivery includes its external components as local source.
 # Do not resolve or download anything from the component registry.
 set(ENV{IDF_COMPONENT_MANAGER} "0")
 set(IDF_TARGET "esp32s3" CACHE STRING "Target chip")
-set(PROJECT_VER "1.1.0")
+set(PROJECT_VER "1.2.0")
 
 set(CMAKE_NINJA_FORCE_RESPONSE_FILE ON CACHE BOOL "Use response files on Windows" FORCE)
 set(CMAKE_C_USE_RESPONSE_FILE_FOR_INCLUDES 1)

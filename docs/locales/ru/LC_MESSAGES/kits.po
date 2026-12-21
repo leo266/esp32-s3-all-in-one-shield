@@ -544,8 +544,8 @@ msgid "1 / 2 / 42"
 msgstr "1 / 2 / 42"
 
 #: ../../kits/kit4/firmware.md
-msgid "1.1.0"
-msgstr "1.1.0"
+msgid "1.2.0"
+msgstr "1.2.0"
 
 #: ../../kits/kit3/firmware.md
 msgid "1.4.0-apcam"
@@ -1329,13 +1329,15 @@ msgstr "После установки прошивки отпустите BOOT �
 
 #: ../../kits/kit4/firmware.md:18
 msgid ""
-"After the camera captures a valid frame and sends it to the LCD, the onboard RGB slowly blinks "
-"**blue** at **50% brightness**, **1 second on / 1 second off**. This application does not need "
-"Wi-Fi."
+"After the application starts, the onboard RGB slowly blinks **blue** if no usable camera is "
+"detected, or **purple** after the camera captures a valid frame. Both colors use **50% "
+"brightness**, **1 second on / 1 second off**. This offline preview application does not need Wi-"
+"Fi."
 msgstr ""
-"После захвата корректного кадра и его передачи на LCD встроенный RGB-индикатор медленно мигает "
-"**синим** с **яркостью 50%**: **1 секунда включён / 1 секунда выключен**. Этой программе Wi-Fi не"
-" требуется."
+"После запуска программы встроенный RGB-индикатор медленно мигает **синим**, если исправная камера"
+" не обнаружена, или **фиолетовым** после успешного захвата кадра. Для обоих цветов: **яркость "
+"50%**, **1 секунда включён / 1 секунда выключен**. Этой автономной программе предварительного "
+"просмотра Wi-Fi не требуется."
 
 #: ../../kits/kit11/functions.md:202 ../../kits/kit7/functions.md:198
 msgid "Agents console after signing in"
@@ -3168,13 +3170,13 @@ msgstr ""
 msgid ""
 "Open [the preselected 4-item opendot installer](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit4&demo=camera-preview). In Flash Pipeline, confirm your package"
-" picture under **Select device**, the matched **Firmware**, and version **1.1.0**. Open Version "
+" picture under **Select device**, the matched **Firmware**, and version **1.2.0**. Open Version "
 "Notes to review the hardware requirements."
 msgstr ""
 "Откройте [opendot для набора из 4 компонентов](https://leo266.github.io/opendot-web-"
 "flasher/?product=s3-shield&kit=kit4&demo=camera-preview). В разделе Flash Pipeline проверьте "
 "изображение своего набора в **Select device**, соответствующую прошивку в **Firmware** и версию "
-"**1.1.0**. В Version Notes указаны требования к оборудованию."
+"**1.2.0**. В Version Notes указаны требования к оборудованию."
 
 #: ../../kits/kit7/firmware.md:37
 msgid ""
@@ -5142,14 +5144,6 @@ msgstr ""
 "[Скачать исходный ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
 "shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip)"
 
-#: ../../kits/kit4/firmware.md
-msgid ""
-"[Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip)"
-msgstr ""
-"[Скачать исходный ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
-"shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip)"
-
 #: ../../kits/kit7/firmware.md
 msgid ""
 "[Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
@@ -5157,6 +5151,14 @@ msgid ""
 msgstr ""
 "[Скачать исходный ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
 "shield/releases/download/v1.6.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip)"
+
+#: ../../kits/kit4/firmware.md
+msgid ""
+"[Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.7.0/ESP32S3_Camera_Live_Preview_v1.2.0.zip)"
+msgstr ""
+"[Скачать исходный ZIP](https://github.com/leo266/esp32-s3-all-in-one-"
+"shield/releases/download/v1.7.0/ESP32S3_Camera_Live_Preview_v1.2.0.zip)"
 
 #: ../../kits/kit11/connections.md:22 ../../kits/kit7/connections.md:22
 msgid ""

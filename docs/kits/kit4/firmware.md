@@ -7,15 +7,15 @@
 | Item | This kit |
 |---|---|
 | Application | live camera preview |
-| Version | 1.1.0 |
+| Version | 1.2.0 |
 | Target | ESP32-S3 N16R8, GC0308 |
 | Firmware | {download}`camera-live-preview.bin <../../_static/downloads/camera-live-preview.bin>` |
 | Write address | **0x0**, merged image |
 | Hash manifest | {download}`SHA256SUMS.txt <../../_static/downloads/SHA256SUMS.txt>` |
-| Complete source | [Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip) |
+| Complete source | [Download source ZIP](https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.7.0/ESP32S3_Camera_Live_Preview_v1.2.0.zip) |
 
 ```{tip}
-After the camera captures a valid frame and sends it to the LCD, the onboard RGB slowly blinks **blue** at **50% brightness**, **1 second on / 1 second off**. This application does not need Wi-Fi.
+After the application starts, the onboard RGB slowly blinks **blue** if no usable camera is detected, or **purple** after the camera captures a valid frame. Both colors use **50% brightness**, **1 second on / 1 second off**. This offline preview application does not need Wi-Fi.
 ```
 
 ## 4.2 Method A — Install online with opendot
@@ -34,7 +34,7 @@ Use CH343 for either installation method; BOOT and RESET are used only if downlo
 
 ### A2. Select this device, firmware and version
 
-Open [the preselected 4-item opendot installer](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit4&demo=camera-preview). In Flash Pipeline, confirm your package picture under **Select device**, the matched **Firmware**, and version **1.1.0**. Open Version Notes to review the hardware requirements.
+Open [the preselected 4-item opendot installer](https://leo266.github.io/opendot-web-flasher/?product=s3-shield&kit=kit4&demo=camera-preview). In Flash Pipeline, confirm your package picture under **Select device**, the matched **Firmware**, and version **1.2.0**. Open Version Notes to review the hardware requirements.
 
 ```{figure} ../../_static/annotated/opendot-device-kit4.svg
 :alt: Choose this kit by its package picture.
